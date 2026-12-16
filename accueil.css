@@ -1,0 +1,134 @@
+/* Av0X — accueil : deux moitiés (Pro à gauche, Gaming à droite) qui montrent le vrai panneau de l'appli.
+   Une seule langue visuelle pour les deux : mêmes formes, mêmes courbes, même rythme ; seule la matière change
+   (ardoise sobre à gauche, noir et jaune vif à droite). On n'anime que transform, opacity et clip-path. */
+
+/* ===== RÉGLAGES (à ajuster ici) =====
+   --s multiplie les durées de l'arrivée et du survol (1 = normal, 2 = deux fois plus lent, .5 = rapide).
+   Part du survol : --part (55 % pour la moitié survolée, 45 % pour l'autre).
+   Couper l'effet : bouton « Animations » en bas de page, ou retirer la classe intro-on dans accueil.js. */
+:root{--s:1;--out:cubic-bezier(.22,1,.36,1);--part:55;
+  --bg:#0a0908;--fb:"Space Grotesk","Segoe UI",system-ui,sans-serif;--fd:"Doto","Consolas",monospace;
+  /* Pro : ardoise + bleu pétrole éclairci */
+  --pro-bg:#110f0d;--pro-ac:#e15501;--pro-tx:#f4efea;--pro-sub:#b5aba2;
+  /* Gaming : noir violacé + jaune */
+  --g-bg:#0a0908;--g-ac:#e15501;--g-tx:#f4efea;--g-sub:#b5aba2}
+
+/* Polices auto-hébergées (licence OFL, voir fonts/) */
+@font-face{font-family:"Doto";font-weight:900;font-display:swap;src:url(fonts/doto-900.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/space-grotesk-400.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-500.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-700.woff2) format("woff2")}
+
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:1fr auto;background:var(--bg);color:#eef0f7;font:16px/1.6 var(--fb);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:8px;top:-60px;z-index:30;background:#fff;color:#111;padding:8px 14px;border-radius:6px;font-weight:700}
+.skip:focus{top:8px}
+main:focus{outline:none}
+main{position:relative;display:flex;flex-direction:column;min-width:0}
+
+/* --- Titre : posé au centre, au-dessus des deux moitiés --- */
+.intro{position:absolute;z-index:6;left:50%;top:clamp(16px,4vh,40px);translate:-50% 0;width:min(92vw,640px);text-align:center;color:#fff;pointer-events:none}
+h1{margin:0;font:900 clamp(3.4rem,8vw,5.6rem)/.9 var(--fd);letter-spacing:.02em}
+h1 img{display:block;margin:0 auto;height:auto;max-width:60vw}
+.intro p{margin:10px auto 0;text-wrap:balance;font:500 clamp(1rem,1.8vw,1.2rem)/1.3 var(--fb);color:#dfe3ea}
+
+/* --- Scène : deux articles pleine largeur superposés ; Pro est découpé à 50 % (clip-path) --- */
+.choices{position:relative;flex:1;min-height:760px;overflow:hidden}
+.choice{position:absolute;inset:0;color:var(--g-tx);overflow:clip}
+.game{z-index:1;background:radial-gradient(circle,#e1550130 1.2px,#0000 1.7px) 0 0/20px 20px,radial-gradient(ellipse 60% 55% at 78% 55%,#e1550114,#0000),var(--g-bg)}
+.pro{z-index:2;color:var(--pro-tx);clip-path:inset(0 50% 0 0);transition:clip-path calc(.45s*var(--s)) var(--out);
+  background:radial-gradient(circle,#e1550130 1.2px,#0000 1.7px) 0 0/20px 20px,radial-gradient(ellipse 60% 55% at 22% 55%,#e155011c,#0000),var(--pro-bg)}
+/* Fine ligne centrale, statique : elle suit la découpe */
+.seam{position:absolute;z-index:5;inset:200px 0 0;border-right:1px solid #ffffff2e;transform:translateX(-50%);pointer-events:none;transition:transform calc(.45s*var(--s)) var(--out)}
+
+/* Contenu de chaque moitié : centré dans une zone de 45 % de large, donc jamais coupé quand la découpe bouge (45 à 55 %) */
+.c-body{position:absolute;top:0;bottom:0;width:45%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;text-align:center;padding:clamp(215px,27vh,255px) 24px 28px;transition:opacity calc(.45s*var(--s)) var(--out)}
+.pro .c-body{left:0}.game .c-body{right:0}
+.c-body:has(h2 a:focus-visible){outline:3px solid #fff;outline-offset:-12px;border-radius:14px}
+.c-k{margin:0;font:500 .85rem/1 var(--fb);letter-spacing:.16em;text-transform:uppercase}
+.pro .c-k{color:var(--pro-ac)}.game .c-k{color:var(--g-ac)}
+.c-last{font:500 .8rem/1 var(--fb);border:1px solid currentColor;border-radius:12px;padding:3px 10px;margin:0}
+.pro .c-last{color:var(--pro-ac)}.game .c-last{color:var(--g-ac)}
+h2{margin:0;font:700 clamp(2.6rem,4.6vw,4.2rem)/.95 var(--fb);letter-spacing:-.04em}
+.game h2{font-family:var(--fd);font-weight:900;letter-spacing:.01em;color:var(--g-ac);text-shadow:0 0 28px #e1550155}
+.pro h2{background:linear-gradient(180deg,#fff 30%,#ffc9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Lien étiré : toute la moitié est cliquable (la découpe limite la zone de Pro à ce qu'on voit) */
+h2 a{text-decoration:none;color:inherit}
+h2 a::after{content:"";position:absolute;inset:0}
+h2 a:focus-visible{outline:none}
+.c-d{margin:0;max-width:36ch;text-wrap:balance;font-size:1rem;line-height:1.45}
+.c-d b{display:block;font-size:1.25rem;font-weight:700;margin-bottom:2px}
+.pro .c-d b{color:var(--pro-tx)}.game .c-d b{color:var(--g-tx)}
+/* Trois points forts en pastilles : lisibles en un coup d’œil */
+.c-pts{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0;padding:0;list-style:none;font:500 .85rem/1 var(--fb)}
+.c-pts li{padding:6px 11px;border-radius:999px;border:1px solid}
+.pro .c-pts li{color:var(--pro-ac);border-color:#e1550166;background:#e1550114}.game .c-pts li{color:var(--g-ac);border-color:#e1550166;background:#e1550112}
+.pro .c-d{color:var(--pro-sub)}.game .c-d{color:var(--g-sub)}
+/* Aperçu : largeur bornée par la largeur de la zone ET par la hauteur de l'écran (pas de défilement sur un portable) */
+.ap-w{position:relative;width:min(100%,380px,max(250px,calc(56svh - 120px)));margin-block:6px}
+/* Halo de la couleur de l’édition derrière le panneau : le panneau « sort » du fond */
+.ap-w::before{content:"";position:absolute;inset:-18% -14%;z-index:-1;border-radius:50%;filter:blur(30px);opacity:.55;pointer-events:none}
+.pro .ap-w::before{background:radial-gradient(#e1550155,#0000 65%)}.game .ap-w::before{background:radial-gradient(#e1550044,#e1550018 40%,#0000 68%)}
+.c-go{pointer-events:none;display:inline-flex;align-items:center;gap:10px;margin-top:6px;font:700 1.08rem/1 var(--fb);padding:15px 26px;border-radius:10px;box-shadow:0 10px 30px -10px currentColor;transition:translate .25s var(--out)}
+.c-go svg{width:18px;height:18px;transition:translate .25s var(--out)}
+.pro .c-go{background:#e15501;color:#0a0908}
+.game .c-go{background:var(--g-ac);color:#0a0908}
+.choice:is(:hover,:focus-within) .c-go{translate:0 -2px}
+.choice:is(:hover,:focus-within) .c-go svg{translate:5px 0}
+
+/* --- Survol (souris) : la moitié visée passe à 55 %, l'autre se calme (plus pâle, boucles en pause). Pas de suivi continu. --- */
+@media (hover:hover) and (min-width:860px){
+  .choices:has(.pro:hover,.pro:focus-within) .pro{clip-path:inset(0 calc(100% - var(--part)*1%) 0 0)}
+  .choices:has(.pro:hover,.pro:focus-within) .seam{transform:translateX(calc(var(--part)*1% - 100%))}
+  .choices:has(.game:hover,.game:focus-within) .pro{clip-path:inset(0 calc(var(--part)*1%) 0 0)}
+  .choices:has(.game:hover,.game:focus-within) .seam{transform:translateX(calc(-1*var(--part)*1%))}
+  .choices:has(.pro:hover,.pro:focus-within) .game .c-body,.choices:has(.game:hover,.game:focus-within) .pro .c-body{opacity:.95}
+  .choices:has(.pro:hover,.pro:focus-within) .game .ap-fx :is(.rf,.li,.fa),.choices:has(.game:hover,.game:focus-within) .pro .ap-fx :is(.rf,.li,.fa){animation-play-state:paused}
+}
+/* Clic : la moitié choisie envahit l'écran, l'autre s'efface (accueil.js ajoute la classe, puis change de page) */
+.choices.sort-pro .pro{clip-path:inset(0)}.choices.sort-pro .game .c-body,.choices.sort-pro .seam{opacity:0}
+.choices.sort-gaming .pro{clip-path:inset(0 100% 0 0)}.choices.sort-gaming .seam{opacity:0}.choices.sort-gaming .pro .c-body{opacity:0}
+.choices.sort-pro .seam,.choices.sort-gaming .seam{transition:opacity calc(.3s*var(--s)) ease}
+
+/* --- Arrivée (≤ 1,5 s lisible) : chaque moitié se découpe/apparaît avec la même courbe, le texte monte en cascade, le panneau se monte (panneau.css) --- */
+@keyframes rise{from{opacity:0;translate:0 14px}}
+@keyframes fade{from{opacity:0}}
+@keyframes ouvre{from{clip-path:inset(0 100% 0 0)}}
+.intro-on h1{animation:rise calc(.5s*var(--s)) var(--out) backwards}
+.intro-on .intro p{animation:rise calc(.5s*var(--s)) var(--out) calc(.1s*var(--s)) backwards}
+.intro-on .pro{animation:ouvre calc(.6s*var(--s)) var(--out) backwards}
+.intro-on .game{animation:fade calc(.5s*var(--s)) ease calc(.1s*var(--s)) backwards}
+.intro-on .c-body>:is(.c-k,h2,.c-d,.c-pts,.c-go){animation:rise calc(.5s*var(--s)) var(--out) calc((.15s + var(--j,0)*.06s)*var(--s)) backwards}
+.c-body>.c-k{--j:0}.c-body>h2{--j:1}.c-body>.c-d{--j:2}.c-body>.c-pts{--j:3}.c-body>.c-go{--j:5}
+.intro-on .c-body>.ap-w{--rk:2.2}
+.intro-on .pro,.intro-on .game{animation-fill-mode:backwards}
+/* Le panneau (panneau.css) démarre après le texte : .ap-w retarde son animation via animation-delay hérité */
+.intro-on .ap{animation-delay:calc(.3s*var(--s)),calc(.3s*var(--s))}
+.intro-on .ap-g>.ap-c,.intro-on .ap-b>.ap-bt{animation-delay:calc((.34s + var(--i,0)*.015s*var(--rk))*var(--s))}
+.intro-on .ap-i.vue{animation-delay:calc(.6s*var(--s))}
+
+/* --- Bas de page --- */
+footer{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));background:var(--bg);color:#a7acc0;font-size:.9rem;border-top:1px solid #1d2030;position:relative;z-index:7}
+footer a{color:#dfe3ea}
+footer .studio{display:flex;align-items:center;gap:8px}
+footer .studio img{display:block;height:50px;width:auto}
+.anim-toggle{font:500 .85rem/1 var(--fb);color:#c3c8d8;background:#0006;border:1px solid #3a3e52;border-radius:6px;padding:6px 12px;cursor:pointer}
+.anim-toggle:hover{color:#fff;border-color:#a7acc0}
+
+/* --- Téléphone et petite fenêtre : moitiés empilées, pas de découpe, défilement normal --- */
+@media (max-width:859px){
+  .intro{position:relative;left:auto;top:auto;translate:none;width:auto;padding:22px 16px 16px;background:var(--pro-bg)}
+  .choices{min-height:0;overflow:visible;display:block}
+  .choice{position:relative;inset:auto;clip-path:none!important}
+  .seam{display:none}
+  .c-body{position:relative;width:auto;padding:36px 20px 40px;inset:auto}
+  .ap-w{width:min(100%,340px)}
+  .ap-c.x,.ap-bt.x{display:none}
+  .choice:not(.pro) .c-body{background:none}
+  .intro-on .pro{animation:fade calc(.5s*var(--s)) ease backwards}
+}
+.anim-off *,.anim-off *::before,.anim-off *::after{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}body{animation:fade .3s!important}.anim-toggle{display:none}}

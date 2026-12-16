@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Plan du site :
+Sitemap: https://av0xstudio.github.io/av0x/sitemap.xml

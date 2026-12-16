@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Av0X Core : panneau de widgets gratuit pour Windows, version Pro ou Gaming</title>
+<meta name="description" content="Av0X Core, panneau de widgets gratuit pour Windows 10 et 11 (version bêta). Choisis ta version : Professionnel (bureau, administratif, commercial, photo, ingénierie) ou Gaming (mode jeu, thèmes animés, mascottes).">
+<link rel="canonical" href="https://av0xstudio.github.io/av0x/core.html">
+<meta property="og:url" content="https://av0xstudio.github.io/av0x/core.html">
+<meta property="og:title" content="Av0X Core — ton PC en un coup d'œil">
+<meta property="og:description" content="Panneau de widgets gratuit pour Windows 10 et 11 : une version Professionnelle et une version Gaming.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Av0X Studio">
+<meta property="og:image" content="https://av0xstudio.github.io/av0x/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Av0X Studio : logo Av0X, moitié clair avec des widgets, moitié sombre avec un X orange">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Polices préchargées : sans ça, le changement de police au chargement décalerait les titres -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/doto-900.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-400.woff2" crossorigin>
+<!-- Lit la préférence « animations en pause » AVANT l'affichage, pour ne pas jouer l'intro puis la couper -->
+<script src="accueil.js"></script>
+<link rel="stylesheet" href="panneau.css">
+<link rel="stylesheet" href="accueil.css">
+</head>
+<body>
+<!-- Icônes des aperçus (contour, couleur du texte). Décoratives : les aperçus sont masqués aux lecteurs d'écran. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-vue" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-outils" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-minuteur" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-convertir" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-jeux" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/></symbol>
+  <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</defs></svg>
+<a class="skip" href="#choix">Aller aux deux choix</a>
+
+<main id="main" tabindex="-1">
+  <div class="intro">
+    <h1><img src="images/av0x-core-blanc.webp" width="200" height="123" alt="Av0X Core"></h1>
+    <p>Ton PC en un coup d'œil. Tu l'utilises pour quoi&nbsp;?</p>
+  </div>
+
+  <!-- Deux moitiés superposées : Gaming dessous (pleine largeur), Pro dessus, découpée par clip-path à 50 %.
+       Au survol, la découpe passe à 55/45 (accueil.css). Sans JS : deux vrais liens, partage 50/50 fixe. -->
+  <div class="choices" id="choix">
+    <article class="choice pro" data-c="pro">
+      <div class="c-body">
+        <p class="c-k">Pour travailler</p>
+        <h2><a href="pro.html">Professionnel</a></h2>
+        <p class="c-d"><b>Votre journée sous contrôle.</b> Pour le bureau, l’administratif, le commercial, la photo et l’ingénierie.</p>
+        <ul class="c-pts" aria-label="Points forts"><li>Agenda</li><li>Fuseaux horaires</li><li>Mode concentration</li></ul>
+        <!-- Aperçu décoratif : le vrai panneau de l'édition Pro (thème Papier, vue Développé), valeurs d'exemple -->
+        <div class="ap-w" aria-hidden="true">
+          <div class="ap" data-t="marque">
+            <div class="ap-fx"><i class="vo"></i><i class="rf"></i></div>
+            <div class="ap-h"><span class="ap-t">Av0X Core Pro</span><time>14:32</time>
+              <span class="ap-i vue"><svg><use href="#i-vue"/></svg></span><span class="ap-i"><svg><use href="#i-pin"/></svg></span><span class="ap-i"><svg><use href="#i-x"/></svg></span></div>
+            <div class="ap-dev">
+              <div class="ap-g">
+                <div class="ap-c"><small>Réunion</small><strong class="s1">15:00</strong><em>Point d'équipe</em></div>
+                <div class="ap-c"><small>Fuseaux</small><strong class="s3">Tokyo 22:32</strong><em>Paris 14:32</em></div>
+                <div class="ap-c x"><small>Heure dorée</small><strong class="s3">08:30 - 16:55</strong><em>dorée 16:05 à 16:55</em></div>
+                <div class="ap-c x"><small>Suivi du temps</small><strong class="s2">1:12:00</strong><em>Projet · en cours</em></div>
+              </div>
+              <div class="ap-b"><span class="ap-bt"><svg><use href="#i-outils"/></svg>Outils</span><span class="ap-bt"><svg><use href="#i-minuteur"/></svg>25:00</span><span class="ap-bt"><svg><use href="#i-notes"/></svg>Notes</span><span class="ap-bt x"><svg><use href="#i-convertir"/></svg>Convertir</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="c-go" aria-hidden="true">Voir Pro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+
+    <article class="choice game" data-c="gaming">
+      <div class="c-body">
+        <p class="c-k">Pour jouer</p>
+        <h2><a href="gaming.html">Gaming</a></h2>
+        <p class="c-d"><b>Ton PC prêt à jouer.</b> Un panneau qui suit ta machine pendant la partie.</p>
+        <ul class="c-pts" aria-label="Points forts"><li>Mode jeu</li><li>Ping en direct</li><li>58 mascottes</li></ul>
+        <!-- Aperçu décoratif : le vrai panneau en thème Cyberpunk (liseré néon, faisceau jaune) -->
+        <div class="ap-w" aria-hidden="true">
+          <div class="ap" data-t="marque">
+            <div class="ap-fx"><i class="ha"></i><i class="fa"></i><i class="li"></i></div>
+            <div class="ap-h"><span class="ap-t">Av0X Core</span><time>14:32</time>
+              <span class="ap-i vue"><svg><use href="#i-vue"/></svg></span><span class="ap-i"><svg><use href="#i-pin"/></svg></span><span class="ap-i"><svg><use href="#i-x"/></svg></span></div>
+            <div class="ap-dev">
+              <div class="ap-g">
+                <div class="ap-c"><small>Météo · Paris</small><strong class="s1">12°</strong><em>nuageux</em></div>
+                <div class="ap-c"><small>Processeur</small><strong class="s1">16 %</strong><span class="jauge" style="--v:.16"><i></i></span></div>
+                <div class="ap-c x"><small>Mémoire</small><strong class="s1">36 %</strong><span class="jauge" style="--v:.36"><i></i></span></div>
+                <div class="ap-c x"><small>Réseau</small><strong class="s2">↓ 3 Ko/s</strong><em>↑ 1 Ko/s</em></div>
+              </div>
+              <div class="ap-b"><span class="ap-bt"><svg><use href="#i-outils"/></svg>Outils</span><span class="ap-bt"><svg><use href="#i-jeux"/></svg>Jeux</span><span class="ap-bt x"><svg><use href="#i-eclair"/></svg>Mode jeu</span></div>
+            </div>
+          </div>
+        </div>
+        <span class="c-go" aria-hidden="true">Voir Gaming <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </article>
+    <!-- Fine ligne centrale : suit la découpe (55/45 au survol), purement décorative -->
+    <span class="seam" aria-hidden="true"></span>
+  </div>
+</main>
+
+<footer>
+  <span class="studio"><img src="images/av0x-studio-blanc.webp" width="88" height="50" loading="lazy" alt="Av0X Studio"></span>
+  <span>Av0X Core · fait maison · version bêta · gratuit, sans compte, sans traceur · <a href="./">Av0X Studio</a> · <a href="gaming.html">Gaming</a> · <a href="pro.html">Pro</a> · <a href="impact.html">Impact</a> · <a href="mentions-legales.html">Mentions légales</a></span>
+  <button class="anim-toggle" id="animBtn" type="button" hidden>❚❚ Animations</button>
+</footer>
+</body>
+</html>

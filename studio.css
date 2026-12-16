@@ -1,0 +1,45 @@
+/* Av0X Studio : pages hub (index.html) et Impact (impact.html). Même identité que accueil.css : noir, orange, Doto, Space Grotesk. */
+@font-face{font-family:"Doto";font-weight:900;font-display:swap;src:url(fonts/doto-900.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/space-grotesk-400.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-500.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-700.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#0a0908;--panel:#161311;--line:#2e2824;--tx:#f4efea;--sub:#b5aba2;--ac:#e15501;
+  --fb:"Space Grotesk","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle,#e1550118 1.2px,#0000 1.7px) 0 0/20px 20px,var(--bg);color:var(--tx);font:16px/1.6 var(--fb);overflow-x:hidden}
+a{color:#ff8a4d}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:4px}
+img{max-width:100%;height:auto}
+.skip{position:absolute;left:8px;top:-60px;z-index:30;background:var(--ac);color:#17140a;padding:8px 14px;border-radius:6px;font-weight:700}
+.skip:focus{top:8px}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header{padding:20px 0 4px;text-align:center}
+.wordmark{display:block;width:min(300px,80%);height:auto;margin:0 auto}
+h1{margin:0}
+h2{margin:0 0 8px;font:700 clamp(1.4rem,5vw,1.8rem)/1.2 var(--fb)}
+.lead{color:var(--sub);text-align:center;margin:8px auto 20px;max-width:56ch;text-wrap:balance}
+.banner{display:block;width:100%;height:auto;border-radius:12px;margin:12px 0 0}
+.cards{display:grid;gap:16px;grid-template-columns:1fr;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.card .wordmark{width:min(220px,70%)}
+.card p{margin:0;color:var(--sub)}
+.eyebrow{margin:0;color:var(--ac);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+.btn{display:inline-block;margin-top:6px;padding:12px 22px;background:var(--ac);color:#17140a;font-weight:700;text-decoration:none;border-radius:8px}
+.btn:hover{filter:brightness(1.1)}
+.badge{display:inline-block;padding:2px 10px;border:1px solid var(--ac);color:#ff8a4d;border-radius:99px;font-size:.85rem;font-weight:700}
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:8px;padding:12px 16px;margin:16px 0}
+.note p{margin:0}
+.hero-impact{text-align:center}
+.hero-impact .logo{display:block;margin:12px auto;width:200px;max-width:60%;border-radius:24px}
+ul.pts{padding-left:20px}
+footer{margin-top:32px;padding:20px 16px 32px;border-top:1px solid var(--line);text-align:center;color:var(--sub);font-size:.9rem}
+footer p{margin:4px 0}
+/* Arrivée douce : seulement transform et opacity, coupée si l'utilisateur réduit les animations */
+@media (prefers-reduced-motion:no-preference){
+  .card,.banner{animation:arrive .5s cubic-bezier(.22,1,.36,1) both}
+  .card+.card{animation-delay:.1s}
+}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}}
+@media (min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.eyebrow a{color:inherit}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

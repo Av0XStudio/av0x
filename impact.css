@@ -1,0 +1,146 @@
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow_condensed_semibold.ttf) format("truetype")}
+/* Av0X Impact : page de l'appli. S'ajoute à studio.css (noir #0a0908, orange #e15501, crème #f4efea). */
+:root{--ac-dk:#8a3300;--or-tx:#ff8a4d}
+html{scroll-behavior:smooth}
+main>section.wrap{padding-block:28px}
+h2{text-align:center;margin-bottom:6px}
+h3{margin:0 0 6px;font:700 1.1rem/1.3 var(--fb)}
+.sous{color:var(--sub);text-align:center;margin:0 0 16px}
+.topnav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+.topnav a{color:var(--sub);text-decoration:none;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px;font-weight:500}
+.topnav a:hover,.topnav a[aria-current]{color:var(--tx)}
+.topnav a[aria-current]{border-bottom:2px solid var(--ac)}
+
+/* Héros */
+.hero{display:grid;gap:24px;align-items:center;padding-top:16px}
+.hero-txt{text-align:center}
+.hero .wordmark{width:min(380px,90%);margin:10px auto}
+.accroche{font:600 clamp(1.5rem,6vw,2.3rem)/1.15 "Barlow Condensed",var(--fb);margin:6px 0 0;color:var(--tx)}
+.accroche span{color:var(--or-tx)}
+.hero .lead{margin:14px auto 18px}
+.actions{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0}
+.btn{min-height:44px}
+.btn-grand{padding:14px 26px;font-size:1.05rem;box-shadow:inset 0 -6px 0 var(--ac-dk),inset 0 3px 0 #fff3;transition:transform .08s,box-shadow .08s,filter .2s}
+.btn-grand:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 var(--ac-dk),inset 0 3px 0 #fff3}
+.lien-sec{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+.meta{color:var(--sub);font-size:.9rem;margin:4px 0 0}
+.hero-vis{display:flex;flex-direction:column;align-items:center;gap:12px}
+.viseur{width:min(320px,80vw);height:auto;overflow:visible;filter:drop-shadow(0 0 30px #e1550122)}
+.viseur .r{fill:none;stroke:#f4efea;stroke-opacity:.45;stroke-width:1.5}
+.viseur .noir{fill:#161311;stroke:#f4efea;stroke-opacity:.6;stroke-width:1.5}
+.viseur .clair{stroke-opacity:.6}
+.viseur .mouche{fill:var(--ac)}
+.viseur .dash{fill:none;stroke:var(--ac);stroke-width:1.5;stroke-dasharray:3 9;opacity:.8}
+.viseur .tour{transform-box:fill-box;transform-origin:center}
+.viseur .croix{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linecap:round}
+.viseur .trou{fill:#0a0908;stroke:var(--ac);stroke-width:2}
+.viseur .imp path{stroke:#fff;stroke-width:2.5;stroke-linecap:round}
+.viseur .onde{fill:none;stroke:var(--ac);stroke-width:2;opacity:0}
+.viseur .imp{transform-box:fill-box;transform-origin:center}
+/* cible jouable (activée par impact.js) */
+.viseur.jouable{cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:50%}
+.viseur.jouable:focus-visible{outline:3px solid var(--ac);outline-offset:6px}
+.viseur.joue .demo{display:none}
+.viseur .coup{transform-box:fill-box;transform-origin:center}
+.viseur .coup path{stroke:#fff;stroke-width:2;stroke-linecap:round}
+.viseur .coup.dernier .trou{fill:var(--ac)}
+.jeu{text-align:center;min-height:5.5em}
+.jeu-aide{margin:0;color:var(--sub);font-size:.95rem}
+.jeu-score{margin:4px 0 8px;display:flex;gap:16px;justify-content:center;align-items:baseline;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+#jeuDernier{font-size:2rem;color:var(--ac);min-width:2.5em}
+#jeuTotal{font-size:1.25rem}
+
+/* Bande de chiffres */
+.chiffres{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.chiffres li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center;color:var(--sub)}
+.chiffres b{display:block;font:600 2.4rem/1.1 "Barlow Condensed",var(--fb);color:var(--or-tx)}
+
+/* Galerie : défilement horizontal dans le bloc, jamais dans la page */
+.galerie{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 20px;scrollbar-color:var(--ac) var(--panel);overscroll-behavior-x:contain}
+.tel{flex:0 0 min(230px,64vw);margin:0;scroll-snap-align:center;text-align:center}
+.tel{padding:0}
+.tel .ecran{padding:0;border:6px solid #2e2824;border-radius:30px;background:#000;overflow:hidden;aspect-ratio:1/2;box-shadow:0 24px 40px -18px #000,0 0 0 1px #0008}
+.tel .ecran img{display:block;width:100%;height:auto;border-radius:0}
+.tel figcaption{color:var(--sub);font-size:.9rem;margin-top:10px;text-wrap:balance}
+.defile{--dec:-67%}
+.defile-b{--dec:-34%}
+
+/* Cartes de fonctions */
+.fonctions{display:grid;gap:14px;margin-top:16px}
+.fn{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;transition:transform .2s,border-color .2s}
+.fn:hover{transform:translateY(-3px);border-color:var(--ac)}
+.fn p{margin:0;color:var(--sub)}
+.fn h3::before{content:"";display:inline-block;width:10px;height:10px;margin-right:10px;background:var(--ac);border-radius:50%;box-shadow:0 0 10px var(--ac)}
+
+/* Étapes */
+.etapes{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;counter-reset:e}
+.etapes li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;text-align:center}
+.etapes p{margin:0;color:var(--sub)}
+.num{display:inline-grid;place-items:center;width:52px;height:52px;border:2px solid var(--ac);border-radius:50%;font:600 1.8rem/1 "Barlow Condensed",var(--fb);color:var(--or-tx);margin-bottom:8px}
+
+/* Confidentialité */
+.conf{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:12px;padding:8px 20px;max-width:680px;margin:12px auto 0}
+.conf ul{margin:8px 0}
+
+/* Téléchargement */
+.dl-carte{background:var(--panel);border:1px solid var(--ac);border-radius:16px;padding:20px;text-align:center;max-width:560px;margin:14px auto;box-shadow:0 0 40px -12px #e1550166}
+.dl-tete{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+.dl-tete img{width:72px;height:72px;border-radius:16px}
+.dl-nom{margin:0;font-weight:700;font-size:1.2rem}
+.sha-lib{margin:12px 0 4px;color:var(--sub);font-size:.9rem}
+.sha{margin:0}
+code{background:#0a0908;border:1px solid var(--line);border-radius:6px;padding:2px 6px;font:.85rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;word-break:break-all}
+.copier{min-height:44px;min-width:44px;padding:8px 16px;background:none;color:var(--tx);border:1px solid var(--ac);border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.copier:hover{background:#e1550126}
+.sous-titre{margin-top:24px}
+.install{padding-left:22px}
+.install li{margin:10px 0;padding-left:4px}
+.note.attention{border-left-color:#ffb224}
+.hash,.faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;padding:6px 0}
+details p{margin:0 0 14px;color:var(--sub)}
+details[open]{border-color:var(--ac)}
+.faq{max-width:720px;margin:12px auto 0}
+.fin{text-align:center}
+.legal{color:var(--sub);font-size:.9rem}
+
+/* Apparition au défilement : seulement avec JS (classe .js), sinon tout est visible */
+.js .rev{opacity:0;transform:translateY(18px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.js .rev.vu{opacity:1;transform:none}
+.js .fn.vu:hover{transform:translateY(-3px)}
+
+@media (prefers-reduced-motion:no-preference){
+  .viseur .tour{animation:tourne 40s linear infinite}
+  .viseur .coup{animation:coup .35s ease-out}
+  .viseur .croix{animation:pose 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  .viseur .imp{animation:tir 7s ease-out infinite both}
+  .viseur .i2{animation-delay:.9s}.viseur .i3{animation-delay:1.8s}
+  .viseur .onde{animation:onde 7s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  .viseur .i2 .onde{animation-delay:.9s}.viseur .i3 .onde{animation-delay:1.8s}
+  .defile img{animation:defile 14s ease-in-out infinite alternate}
+  .btn-grand#dl-haut{animation:glow 2.6s ease-in-out infinite}
+  .hero-txt>*{animation:arrive .6s cubic-bezier(.22,1,.36,1) both}
+  .hero-txt>*:nth-child(2){animation-delay:.08s}.hero-txt>*:nth-child(3){animation-delay:.16s}.hero-txt>*:nth-child(4){animation-delay:.24s}.hero-txt>*:nth-child(5){animation-delay:.32s}.hero-txt>*:nth-child(6){animation-delay:.4s}
+}
+@keyframes coup{0%{opacity:0;transform:scale(2.2)}60%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes pose{0%,100%{transform:scale(1.12)}50%{transform:scale(1)}}
+/* chaque impact apparaît, reste, puis tous s'effacent avant la boucle */
+@keyframes tir{0%,4%{opacity:0;transform:scale(2)}9%{opacity:1;transform:scale(.9)}12%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}
+@keyframes onde{0%,4%{opacity:0;transform:scale(.6)}6%{opacity:.9}20%{opacity:0;transform:scale(5)}100%{opacity:0;transform:scale(5)}}
+@keyframes defile{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(var(--dec))}}
+@keyframes glow{50%{filter:drop-shadow(0 0 16px #e1550199)}}
+
+@media (min-width:760px){
+  .hero{grid-template-columns:1.1fr .9fr;padding-top:32px}
+  .hero-txt{text-align:left}
+  .hero .wordmark{margin-left:0}
+  .hero .lead{margin-left:0;text-align:left}
+  .actions{flex-direction:row;gap:12px}
+  .chiffres{grid-template-columns:repeat(3,1fr)}
+  .fonctions{grid-template-columns:1fr 1fr}
+  .etapes{grid-template-columns:repeat(3,1fr)}
+  .tel{flex-basis:230px}
+  .galerie{justify-content:flex-start}
+}
+@media (min-width:1100px){.galerie{justify-content:safe center}}

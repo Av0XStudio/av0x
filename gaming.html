@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="fr" data-theme="braise">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Av0X Core Gaming : panneau de widgets gratuit pour joueurs sous Windows</title>
+<meta name="description" content="Av0X Core Gaming : panneau de widgets gratuit pour Windows 10 et 11 (version bêta). CPU, ping, mode jeu, 10 thèmes animés, 58 mascottes pixel art. Sans pub.">
+<link rel="canonical" href="https://av0xstudio.github.io/av0x/gaming.html">
+<meta property="og:url" content="https://av0xstudio.github.io/av0x/gaming.html">
+<meta property="og:title" content="Av0X Core Gaming : ton PC prêt à jouer">
+<meta property="og:description" content="Panneau de widgets gratuit pour Windows 10 et 11, avec 58 mascottes 8 bits.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Av0X Studio">
+<meta property="og:image" content="https://av0xstudio.github.io/av0x/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Av0X Studio : logo Av0X, moitié clair avec des widgets, moitié sombre avec un X orange">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Transition douce entre l'accueil, Gaming et Pro (navigateurs récents ; sinon navigation normale) -->
+<style>
+/* Polices auto-hébergées (licence OFL, voir fonts/), sous-ensemble latin seulement */
+@font-face{font-family:"Doto";font-weight:900;font-display:swap;src:url(fonts/doto-900.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/space-grotesk-400.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url(fonts/space-grotesk-500.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-700.woff2) format("woff2")}
+@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(fonts/vt323-400.woff2) format("woff2")}
+/* Écran d'arcade sombre assumé (un seul thème) : grille de points comme la police Doto de l'appli, accent jaune « pièce » */
+:root{color-scheme:dark;
+  --bg:#0a0908;--panel:#161311;--panel2:#1e1a17;--line:#2e2824;--tx:#f4efea;--sub:#b5aba2;
+  --alt:#11121b;--ac:#e15501;--ac-dk:#a33d00;--blue:#ffb48a;--ok:#4cd97b;
+  --fd:"Doto","Consolas",monospace;--fb:"Space Grotesk","Segoe UI",system-ui,sans-serif;--fm:"VT323","Consolas",monospace;
+  --px:4px}
+/* Thème de toute la page (choisi dans « Aperçu ») : seules les couleurs changent. Braise = valeurs de :root. Contrastes texte/fond >= 4,5 verifies */
+html[data-theme=neotokyo]{--bg:#080915;--alt:#0c0d1c;--line:#2e3256;--tx:#fff;--sub:#b3b8da;--ac:#3fe0d0;--ac-dk:#1f8a80;--blue:#ff4fa0}
+html[data-theme=terminal]{--bg:#040804;--alt:#070d07;--line:#1f3a1f;--tx:#c8ffc8;--sub:#6fcf6f;--ac:#33ff66;--ac-dk:#1a8a36;--blue:#33ff66}
+html[data-theme=abysses]{--bg:#03101a;--alt:#05161f;--line:#173a52;--tx:#e6f7ff;--sub:#9cc6da;--ac:#4fd8ff;--ac-dk:#1f7f9c;--blue:#7cf0c8}
+html[data-theme=cyberpunk]{--bg:#0d0817;--alt:#120b1e;--line:#3a2457;--tx:#fff;--sub:#c2a8e0;--ac:#fcee0a;--ac-dk:#9a9106;--blue:#ff2e88}
+html[data-theme=glitch]{--bg:#07070c;--alt:#0b0b12;--line:#2b2b3d;--tx:#fff;--sub:#8fa3b8;--ac:#00f0ff;--ac-dk:#00909a;--blue:#ff00c8}
+html[data-theme=warfare]{--bg:#12140e;--alt:#171a12;--line:#3b4230;--tx:#e8e6d9;--sub:#a8a88c;--ac:#c8a14a;--ac-dk:#7d6425;--blue:#8a9a5b}
+html[data-theme=girly]{--bg:#1f1219;--alt:#271721;--line:#57364c;--tx:#fff;--sub:#f2bfd8;--ac:#ff8fc7;--ac-dk:#b04f86;--blue:#b57bff}
+html[data-theme=classique]{--bg:#14111f;--alt:#1a1627;--line:#3a3350;--tx:#fff;--sub:#b4accb;--ac:#8f7bff;--ac-dk:#5a47c4;--blue:#a395ff}
+html[data-theme=dot]{--bg:#070707;--alt:#0d0d0d;--line:#2a2a2a;--tx:#fff;--sub:#9a9a9a;--ac:#ee3a40;--ac-dk:#8f1218;--blue:#fff}
+*{box-sizing:border-box}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 var(--fb);overflow-x:hidden}
+a{color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:4px}
+/* clip-path rogne le contour du bouton pixel : on le dessine à l'intérieur, en sombre sur le jaune */
+.dl:focus-visible{outline-color:#17140a;outline-offset:-10px;border-radius:0}
+.skip{position:absolute;left:8px;top:-60px;z-index:30;background:var(--ac);color:#17140a;padding:8px 14px;border-radius:6px;font-weight:700}
+.skip:focus{top:8px}
+main:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:var(--fd);font-weight:900;letter-spacing:.02em;text-wrap:balance;margin:0}
+h2{font:700 clamp(1.9rem,4.4vw,2.8rem)/1.1 var(--fb);letter-spacing:-.025em}
+h3{font:700 1.15rem var(--fb);margin:0}
+.eyebrow{font:1.35rem var(--fm);color:var(--ac);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.lead{color:var(--sub);max-width:60ch;margin:10px 0 0;font-size:1.05rem}
+section{padding-block:72px}
+section + section{border-top:1px solid var(--line)}
+section:nth-of-type(odd):not(:first-of-type){background:var(--alt)}
+
+/* --- Barre du haut --- */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d0e14e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
+header .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-block:10px}
+nav{margin-inline:auto}
+.mini-dl{margin-left:auto}
+.brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:900 1.5rem var(--fd)}
+.brand .sp{width:30px;height:30px}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--sub);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--tx)}
+nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
+.mini-dl{font:700 .9rem var(--fb);color:#14120a;background:var(--ac);padding:7px 14px;border-radius:6px;text-decoration:none;white-space:nowrap}
+@media (max-width:900px){nav{display:none}}
+
+/* --- Héros --- */
+.hero{position:relative;overflow:hidden;padding-block:56px 0;text-align:center;border-top:0}
+#dots{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.hero .wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.star-wrap{position:relative;margin-bottom:8px}
+.star{position:relative;width:168px;height:168px;cursor:pointer}
+.star canvas{width:100%;height:100%}
+.star::after{content:"";position:absolute;left:50%;bottom:-6px;width:96px;height:12px;margin-left:-48px;border-radius:50%;background:#0008;animation:shadow 2.4s ease-in-out infinite;z-index:-1}
+.bubble{position:absolute;left:calc(100% - 10px);top:6px;font:1.35rem/1.1 var(--fm);background:var(--tx);color:var(--bg);padding:6px 10px;border-radius:4px;white-space:nowrap;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none}
+.bubble::before{content:"";position:absolute;left:-8px;top:12px;border:5px solid transparent;border-right:8px solid var(--tx);border-left:0}
+.bubble.show{opacity:1;transform:none}
+/* Téléphone : la bulle passe au-dessus de la mascotte (à droite elle sortirait de l'écran) */
+@media (max-width:560px){
+  .bubble{left:50%;top:-30px;translate:-50% 0}
+  .bubble::before{left:50%;top:auto;bottom:-8px;margin-left:-5px;border:5px solid transparent;border-top:8px solid var(--tx);border-bottom:0}
+}
+.hero h1{font-size:clamp(4.5rem,16vw,9.5rem);line-height:.9;color:var(--tx);text-shadow:0 0 28px #e1550133}
+.hero h1 span{color:var(--ac)}
+.hero h1 small{display:block;margin-top:.15em;font-size:.3em;letter-spacing:.35em;color:var(--sub)}
+.tagline{font-size:clamp(1.1rem,2.6vw,1.4rem);color:var(--sub);max-width:34ch;margin:14px auto 30px}
+.tagline b{color:var(--tx);font-weight:500}
+
+/* Bouton pixel : bord en escalier, ombre portée en bloc, s'enfonce au clic */
+.dl{position:relative;display:inline-flex;align-items:center;gap:14px;font:900 clamp(1.4rem,4vw,1.9rem)/1 var(--fd);letter-spacing:.03em;color:#17140a;background:var(--ac);text-decoration:none;
+  padding:22px 34px 20px;border:0;cursor:pointer;
+  clip-path:polygon(0 var(--px),var(--px) var(--px),var(--px) 0,calc(100% - var(--px)) 0,calc(100% - var(--px)) var(--px),100% var(--px),100% calc(100% - var(--px)),calc(100% - var(--px)) calc(100% - var(--px)),calc(100% - var(--px)) 100%,var(--px) 100%,var(--px) calc(100% - var(--px)),0 calc(100% - var(--px)));
+  box-shadow:inset 0 -8px 0 var(--ac-dk),inset 0 4px 0 #fff3;transition:transform .08s,box-shadow .08s,filter .2s;animation:glow 2.6s ease-in-out infinite}
+.dl-shell{position:relative;display:inline-block;padding:0 0 8px}
+.dl-shell::before{content:"";position:absolute;inset:8px 0 0;background:#000;opacity:.55;clip-path:inherit}
+.dl:hover{filter:brightness(1.08)}
+.dl:active{transform:translateY(6px);box-shadow:inset 0 -2px 0 var(--ac-dk),inset 0 4px 0 #fff3}
+.dl svg{width:28px;height:28px;flex:none}
+@keyframes glow{50%{filter:drop-shadow(0 0 18px #e1550188)}}
+.dl-meta{font:1.3rem var(--fm);color:var(--sub);margin-top:16px;letter-spacing:.04em}
+.dl-meta b{color:var(--ok);font-weight:400}
+.os-note{margin:10px auto 0;max-width:46ch;color:var(--blue);font-size:.95rem}
+/* Preuves de confiance sous le bouton : puces sobres, texte lisible (contraste AA) */
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:18px auto 0;padding:0;list-style:none;max-width:760px}
+.trust li{border:1px solid var(--line);border-radius:20px;padding:4px 12px;font-size:.9rem;color:var(--tx);background:#161824cc}
+.trust li::before{content:"✓ ";color:var(--ok)}
+.trust a{color:var(--tx)}
+.todo{color:var(--ac);font-style:italic}
+
+/* Défilé de mascottes */
+.parade{position:relative;z-index:1;margin-top:46px;height:92px;overflow:hidden;border-top:1px solid var(--line);background:linear-gradient(#0000,#000a)}
+.parade .track{display:flex;gap:34px;width:max-content;padding:14px 0 0;animation:walk 70s linear infinite}
+.parade:hover .track{animation-play-state:paused}
+.parade .sp{width:60px;height:60px}
+@keyframes walk{to{transform:translateX(-50%)}}
+
+/* --- Sprites et mouvements (repris de la maquette des mascottes) --- */
+.sp{position:relative;display:inline-block}
+.sp canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+/* Flamme vivante : la pointe vacille par à-coups (look pixel) et des braises montent */
+.star>.bob{transform-origin:50% 100%;animation:bob 2.4s ease-in-out infinite,flick .7s steps(1,end) infinite}
+@keyframes flick{0%{scale:1 1}20%{scale:.96 1.05}40%{scale:1.03 .98}60%{scale:.97 1.04}80%{scale:1.02 1}}
+.braise{position:absolute;left:var(--x);top:42%;width:6px;height:6px;background:#e15501;opacity:0;pointer-events:none;animation:braise var(--d) steps(8,end) var(--t) infinite}
+@keyframes braise{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-110px);opacity:0}}
+.anim-off .braise{display:none}
+.hop{animation:hop 1.6s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes hop{0%,60%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(-14px) scale(.95,1.06)}55%{transform:translateY(0) scale(1.08,.92)}}
+.float{animation:float 3.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0)}33%{transform:translate(4px,-8px)}66%{transform:translate(-4px,-4px)}}
+.sway{animation:sway 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.buzz{animation:buzz .9s ease-in-out infinite}
+@keyframes buzz{25%{transform:translate(2px,-3px)}50%{transform:translate(-1px,-6px)}75%{transform:translate(-2px,-2px)}}
+.squish{animation:squish 2s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes squish{50%{transform:scale(1.08,.9)}}
+.flip{animation:flip 2.2s linear infinite}
+@keyframes flip{0%,100%{transform:scaleX(1)}25%{transform:scaleX(.15)}50%{transform:scaleX(-1)}75%{transform:scaleX(.15)}}
+@keyframes shadow{50%{transform:scale(.8);opacity:.6}}
+.jump{animation:jump .55s cubic-bezier(.3,0,.4,1)!important}
+@keyframes jump{40%{transform:translateY(-26px) rotate(-6deg)}70%{transform:translateY(0) scale(1.1,.9)}}
+
+/* --- Aperçu du panneau --- */
+.demo{display:grid;grid-template-columns:1fr minmax(0,380px);gap:48px;align-items:center}
+.demo > div{min-width:0}
+@media (max-width:860px){.demo{grid-template-columns:1fr}}
+.panel{--r:14px;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:0 30px 60px -20px #000c;position:relative;overflow:hidden;
+  transition:background-color .6s,border-color .6s,border-radius .6s,color .6s}
+.panel-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;position:relative;z-index:1}
+/* Sélecteur de thèmes : la vitrine change d'ambiance toute seule jusqu'au premier clic */
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tchips button{display:flex;align-items:center;gap:7px;font:500 .9rem var(--fb);color:var(--sub);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:6px 12px 6px 9px;cursor:pointer}
+.tchips button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.tchips button[aria-pressed="true"]{color:var(--tx);border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);font-weight:700}
+.tchips button[aria-pressed="true"]::after{content:"✓"}
+.th-desc{font:1.3rem var(--fm);color:var(--ac);margin:14px 0 0;min-height:1.6em}
+/* Couche d'effet animé, propre à chaque thème (reprend les effets de l'appli) */
+.fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.fx::before,.fx::after{content:"";position:absolute}
+.fx.fade{animation:fade .6s}
+@keyframes fade{from{opacity:0}}
+/* Effets recalés sur l'appli (ThemeFx.cs) : mêmes calques, mêmes rythmes */
+@keyframes glare9{0%{background-position:150% 0}24%,100%{background-position:-100% 0}}
+@keyframes band7{0%{-webkit-mask-position:-90px 0;mask-position:-90px 0}26%,100%{-webkit-mask-position:calc(100% + 90px) 0;mask-position:calc(100% + 90px) 0}}
+@keyframes pulse{to{opacity:.35}}
+@keyframes scan{to{background-position:0 4px}}
+@keyframes slice{0%{top:12%}20%{top:64%}40%{top:30%}60%{top:84%}80%{top:48%}}
+@keyframes rgb{0%,90%,100%{transform:none;text-shadow:none}92%{transform:translateX(3px);text-shadow:-2px 0 #ff00c8,2px 0 #00f0ff}95%{transform:translateX(-2px)}}
+@keyframes neon{0%,70%,79%,100%{opacity:1}72%{opacity:.3}74%{opacity:.9}76%{opacity:.4}}
+@keyframes beam{0%{transform:translateY(-100%)}35%,100%{transform:translateY(340%)}}
+@keyframes sparkle{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-320px) translateX(14px);opacity:0}}
+@keyframes rise52{to{background-position:0 -104px,23px -78px}}
+@keyframes radar{0%{transform:translateX(-100%)}64%,100%{transform:translateX(1100%)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes rain{to{background-position:-30px 120px}}
+@keyframes sign{0%,68%,76%,100%{opacity:.9}70%{opacity:.2}72%{opacity:.8}74%{opacity:.3}}
+@keyframes drop6{0%{transform:translateY(-100%)}40%,100%{transform:translateY(400%)}}
+@keyframes breathe{to{opacity:.55}}
+@keyframes rise40{to{background-position:0 -80px,17px -60px}}
+@keyframes plancton{to{background-position:0 -72px,14px -36px}}
+.panel[data-t=classique]{--panel:#1e1a2b;--panel2:#2a2440f2;--line:#3a3350;--tx:#fff;--sub:#b4accb;--ac:#8f7bff;--blue:#a395ff;--r:8px}
+.panel[data-t=classique] .fx{background:radial-gradient(#ffffff0d .6px,#0000 1px) 0 0/3px 3px,linear-gradient(#ffffff14,#0000 35%),linear-gradient(140deg,#3a2e6b,#0000 75%)}
+.panel[data-t=classique] .fx::before{inset:0;background:linear-gradient(105deg,#0000 38%,#ffffff26 50%,#0000 62%) 150% 0/250% 100% no-repeat;animation:glare9 9s 1.2s linear infinite}
+.panel[data-t=dot]{--panel:#0b0b0b;--panel2:#151515e6;--line:#2a2a2a;--tx:#fff;--sub:#9a9a9a;--ac:#e01f27;--blue:#fff}
+.panel[data-t=dot] .fx{background:radial-gradient(#ffffff1c 1px,#0000 1.4px) 0 0/8px 8px}
+.panel[data-t=dot] .fx::before{inset:0;background:radial-gradient(#ffffff80 1px,#0000 1.4px) 0 0/8px 8px;-webkit-mask:linear-gradient(90deg,#0000,#000,#0000) -90px 0/90px 100% no-repeat;mask:linear-gradient(90deg,#0000,#000,#0000) -90px 0/90px 100% no-repeat;animation:band7 7s 1.2s linear infinite}
+.panel[data-t=dot] .fx::after{right:7px;bottom:6px;width:7px;height:7px;border-radius:50%;background:#e8232b;animation:pulse .8s ease-in-out infinite alternate}
+.panel[data-t=glitch]{--panel:#0a0a10;--panel2:#14141ee6;--line:#2b2b3d;--tx:#fff;--sub:#8fa3b8;--ac:#00f0ff;--blue:#ff00c8;--r:0px}
+.panel[data-t=glitch] .fx{background:repeating-linear-gradient(#0000 0 3px,#00f0ff12 3px 4px);animation:scan .6s linear infinite}
+.panel[data-t=glitch] .fx::before{left:0;right:0;height:12px;background:#ff00c833;animation:slice 2s steps(1) infinite}
+.panel[data-t=glitch] .wg{animation:rgb 2.6s steps(1) infinite}
+.panel[data-t=cyberpunk]{--panel:#120b1e;--panel2:#1d1230e6;--line:#3a2457;--tx:#fff;--sub:#c2a8e0;--ac:#fcee0a;--blue:#ff2e88;--r:4px}
+.panel[data-t=cyberpunk] .fx{background:radial-gradient(ellipse at 50% 120%,#ff2e8840,#0000 55%)}
+.panel[data-t=cyberpunk] .fx::after{inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ff2e88,inset 0 0 26px #ff2e8866;animation:neon 7s steps(1) infinite}
+.panel[data-t=cyberpunk] .fx::before{left:0;right:0;top:0;height:22%;background:linear-gradient(#0000,#fcee0a1c 70%,#fcee0a55 72%,#0000 74%);animation:beam 4.5s cubic-bezier(.65,0,.35,1) infinite}
+.panel[data-t=girly]{--panel:#2b1a26;--panel2:#3a2434f2;--line:#57364c;--tx:#fff;--sub:#f2bfd8;--ac:#ff8fc7;--blue:#b57bff;--r:16px}
+.panel[data-t=girly] .fx{background:radial-gradient(circle at 15% 0,#ff9ac855,#0000 60%),radial-gradient(circle at 90% 100%,#b57bff55,#0000 60%);box-shadow:inset 0 0 0 1px #ff8fc755;animation:pulse 1.2s ease-in-out infinite alternate}
+.panel[data-t=girly] .fx::before{inset:0;background:radial-gradient(circle,#0000 2.5px,#ffffff59 3px,#0000 4px) 0 0/46px 52px,radial-gradient(circle,#ff8fc760 2px,#0000 3px) 23px 26px/46px 52px;animation:rise52 6s linear infinite}
+.panel[data-t=girly] .fx::after{content:"✦     ✦";white-space:pre;left:22%;bottom:0;color:#fff;font-size:.8rem;text-shadow:0 0 6px #ff8fc7;animation:sparkle 5s 1s linear infinite}
+.panel[data-t=warfare]{--panel:#1b1e16;--panel2:#252a1ee6;--line:#3b4230;--tx:#e8e6d9;--sub:#a8a88c;--ac:#c8a14a;--blue:#8a9a5b;--r:2px}
+.panel[data-t=warfare] .fx{--k:#c8a14acc;background:linear-gradient(var(--k),var(--k)) 8px 8px/14px 2px,linear-gradient(var(--k),var(--k)) 8px 8px/2px 14px,linear-gradient(var(--k),var(--k)) right 8px top 8px/14px 2px,linear-gradient(var(--k),var(--k)) right 8px top 8px/2px 14px,linear-gradient(var(--k),var(--k)) left 8px bottom 8px/14px 2px,linear-gradient(var(--k),var(--k)) left 8px bottom 8px/2px 14px,linear-gradient(var(--k),var(--k)) right 8px bottom 8px/14px 2px,linear-gradient(var(--k),var(--k)) right 8px bottom 8px/2px 14px,linear-gradient(#c8a14a1a 1px,#0000 1px) 0 0/16px 16px,linear-gradient(90deg,#c8a14a1a 1px,#0000 1px) 0 0/16px 16px;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat}
+.panel[data-t=warfare] .fx::before{top:0;bottom:0;left:0;width:10%;background:linear-gradient(90deg,#0000,#c8a14a40 85%,#c8a14acc);animation:radar 5s linear infinite}
+.panel[data-t=warfare] .fx::after{right:26px;top:12px;width:6px;height:6px;border-radius:50%;background:#e0402a;box-shadow:0 0 6px #e0402a;animation:blink 1.2s steps(1) infinite}
+.panel[data-t=neotokyo]{--panel:#0f1020;--panel2:#181a30e6;--line:#2e3256;--tx:#fff;--sub:#b3b8da;--ac:#3fe0d0;--blue:#ff4fa0;--r:6px}
+.panel[data-t=neotokyo] .fx{background:linear-gradient(#0000 55%,#3fe0d026)}
+.panel[data-t=neotokyo] .fx::before{inset:0;background:repeating-linear-gradient(104deg,#3fe0d000 0 18px,#3fe0d040 18px 19px) 0 0/200% 200%;animation:rain .6s linear infinite}
+.panel[data-t=neotokyo] .fx::after{content:"夜市";right:86px;top:6px;font:700 1.5rem var(--fb);color:#ff4fa0;text-shadow:0 0 10px #ff4fa0;opacity:.9;animation:sign 6s steps(1) infinite}
+.panel[data-t=terminal]{--panel:#050a05;--panel2:#0b140be6;--line:#1f3a1f;--tx:#c8ffc8;--sub:#6fcf6f;--ac:#33ff66;--blue:#33ff66;--r:0px}
+.panel[data-t=terminal] .fx{background:repeating-linear-gradient(#0000 0 2px,#0007 2px 3px);box-shadow:inset 0 0 0 1px #33ff6699,inset 0 0 18px #33ff6633}
+.panel[data-t=terminal] .fx::before{left:0;right:0;top:0;height:25%;background:linear-gradient(#0000,#33ff6626,#0000);animation:drop6 6s linear infinite}
+.panel[data-t=terminal] .fx::after{right:14px;bottom:12px;width:7px;height:12px;background:#33ff66;animation:blink 1.06s steps(1) infinite}
+.panel[data-t=braise]{--panel:#1a0f0b;--panel2:#261612e6;--line:#4a2a1e;--tx:#fff1e6;--sub:#e0b9a0;--ac:#ff7a2e;--blue:#ffb020;--r:10px}
+.panel[data-t=braise] .fx::after{inset:0;background:radial-gradient(ellipse at 50% 130%,#ff7a2e88,#0000 60%);animation:breathe 1.1s ease-in-out infinite alternate}
+.panel[data-t=braise] .fx::before{inset:0;background:radial-gradient(#ffb35a 1.5px,#0000 2.5px) 0 0/34px 40px,radial-gradient(#ff7a2a 1px,#0000 2px) 17px 20px/34px 40px;animation:rise40 4s linear infinite}
+.panel[data-t=abysses]{--panel:#04121c;--panel2:#0a1e2ce6;--line:#173a52;--tx:#e6f7ff;--sub:#9cc6da;--ac:#4fd8ff;--blue:#7cf0c8}
+.panel[data-t=abysses] .fx{background:linear-gradient(#0e5a7a66,#0000 60%)}
+.panel[data-t=abysses] .fx::after{inset:0;background:repeating-linear-gradient(105deg,#0000 0 60px,#8fe9ff14 60px 85px,#0000 85px 150px);-webkit-mask:linear-gradient(#000,#0000 75%);mask:linear-gradient(#000,#0000 75%);animation:breathe 2s ease-in-out infinite alternate}
+.panel[data-t=abysses] .fx::before{inset:0;background:radial-gradient(#8fe9ff99 1px,#0000 2px) 0 0/28px 36px,radial-gradient(#7cf0c866 1px,#0000 1.6px) 14px 18px/28px 36px;animation:plancton 9s linear infinite}
+.panel-h .who{display:flex;align-items:center;gap:8px;font:900 1.2rem var(--fd)}
+.panel-h .sp{width:28px;height:28px}
+.panel-h time{font:1.5rem var(--fm);color:var(--sub)}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative;z-index:1}
+.w{background:var(--panel2);border:1px solid var(--line);border-radius:calc(var(--r)*.65);padding:10px 12px;min-width:0;transition:background-color .6s,border-color .6s}
+.w small{display:block;font-size:.75rem;color:var(--sub);letter-spacing:.06em;text-transform:uppercase}
+.w strong{font:1.9rem/1.1 var(--fm);font-variant-numeric:tabular-nums}
+.w.wide{grid-column:1/-1}
+.bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .9s ease}
+.bar i.ac{background:var(--ac)}
+.chip{font:.8rem var(--fb);border:1px solid var(--line);border-radius:20px;padding:2px 9px;color:var(--sub);white-space:nowrap;display:inline-block}
+
+/* Sélecteur d'affichage Miniature / Développé */
+.vsel{display:inline-flex;gap:4px;margin-top:22px;padding:4px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.vsel button{font:500 .95rem var(--fb);color:var(--sub);background:none;border:0;border-radius:18px;padding:6px 16px;cursor:pointer}
+.vsel button[aria-pressed="true"]{color:#17140a;background:var(--ac);font-weight:700}
+.vsel+.note{margin:10px 0 0}
+.v[hidden]{display:none}
+.v{position:relative;z-index:1}
+/* Vue Développé */
+.w .net{font-size:1.15rem;line-height:1.35;display:block}
+.cl{display:flex;align-items:center;gap:8px;font:.85rem var(--fm);color:var(--tx);margin-top:6px}
+.cl .bar{flex:1;margin:0}
+.bt{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:calc(var(--r)*.5);padding:4px 12px;font:500 .9rem var(--fb);color:var(--tx)}
+.btrow{display:flex;gap:8px;flex-wrap:wrap}
+/* Vue Miniature : barre compacte aux coins très arrondis (2 × le rayon du thème) */
+.panel[data-v=mini]{border-radius:calc(var(--r)*2);padding:12px 12px 10px}
+.v-mini{display:grid;gap:12px;font:500 .74rem var(--fb)}
+.v-mini .sp{width:34px;height:34px}
+.ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.big{width:20px;height:20px}
+.mh{display:flex;justify-content:space-between;align-items:center;color:var(--tx)}
+.mx{display:flex;gap:14px}.mx .pin{color:var(--ac)}
+.mr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 9px}
+.mi{display:inline-flex;align-items:center;gap:4px;color:var(--tx);white-space:nowrap}
+.mi.two{display:block;font:.7rem/1.25 var(--fm)}
+.mi.bt{border:0;padding:0;font:600 .74rem var(--fm)}
+.mc{display:flex;align-items:center;gap:8px;color:var(--sub)}
+.mb{display:grid;gap:4px;width:60px}
+.mb i{display:flex;align-items:center;gap:5px;font:normal .7rem/1 var(--fm);color:var(--sub)}
+.mb b{flex:1;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.mb u{display:block;height:100%;background:var(--blue)}
+.mb i+i u{background:var(--ac)}
+.mp{font-size:1.2rem;line-height:1;color:var(--sub)}
+
+/* --- Fonctions --- */
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:34px}
+.f{background:var(--bg);padding:24px;display:grid;grid-template-columns:52px 1fr;gap:4px 16px;align-content:start}
+.f .sp{width:52px;height:52px;grid-row:span 2}
+.f p{margin:0;color:var(--sub);font-size:.95rem}
+.f:hover .sp{animation:jump .55s}
+
+.note{color:var(--sub);font-size:.95rem;margin-top:14px}
+
+/* --- Mode jeu : volet d'exemple (statique) + deux colonnes --- */
+.gm{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:40px;margin-top:34px;align-items:start}
+@media (max-width:860px){.gm{grid-template-columns:1fr}}
+.gm-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.gm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.gm-head b{font:900 1.2rem var(--fd)}
+.gm-pill{font:1.15rem var(--fm);color:#17140a;background:var(--ac);border-radius:6px;padding:2px 12px}
+.gm-card ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.gm-card li{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:.9rem;color:var(--sub);display:flex;justify-content:space-between;gap:10px}
+.gm-card li span:last-child{color:var(--ok);font:1.15rem/1.2 var(--fm);text-align:right}
+.gm-btns{display:flex;gap:8px;margin-top:10px}
+.gm-btns span{flex:1;text-align:center;font:500 .9rem var(--fb);border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--tx)}
+.gm-btns span:first-child{background:var(--ac);border-color:var(--ac);color:#17140a;font-weight:700}
+.gm-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.gm-cols{grid-template-columns:1fr}}
+.gm-col h3{margin-bottom:8px}
+.gm-col ul{margin:0;padding-left:1.1em;color:var(--sub);font-size:.95rem;display:grid;gap:6px}
+.gm-col li::marker{color:var(--ac)}
+.gm-col.no li::marker{color:var(--sub)}
+
+/* --- Mascottes --- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 18px}
+.filters button{font:500 .9rem var(--fb);color:var(--sub);background:transparent;border:1px solid var(--line);border-radius:20px;padding:6px 13px;cursor:pointer}
+.filters button[aria-pressed="true"]{color:#17140a;background:var(--ac);border-color:var(--ac)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+.m{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--tx);font:inherit;min-width:0}
+.m[hidden]{display:none}
+.m .sp{width:60px;height:60px}
+.m b{font-weight:500;font-size:.9rem}
+.m small{font-size:.72rem;color:var(--sub);text-align:center;line-height:1.2}
+.m:hover{border-color:var(--ac)}
+.m-info{min-height:3.2em;margin-top:16px;font:1.35rem/1.3 var(--fm);color:var(--ac)}
+
+/* --- Installer --- */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin:34px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;color:var(--sub)}
+.steps li::before{content:counter(s);display:block;font:900 2.4rem/1 var(--fd);color:var(--ac);margin-bottom:10px}
+.steps b{color:var(--tx);font-weight:500}
+.hash{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px}
+.hash code{font:1.2rem/1.2 var(--fm);color:var(--ok);word-break:break-all}
+.hash .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn2{font:500 .9rem var(--fb);color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
+.btn2:hover{border-color:var(--ac)}
+
+/* --- Prix : une bande « 0 € » avec une pièce qui tourne --- */
+.price{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.amt{font:900 clamp(6rem,15vw,10rem)/1 var(--fd);color:var(--ac);text-shadow:0 0 40px #e1550155;animation:coin 5s ease-in-out infinite}
+@keyframes coin{0%,72%{transform:rotateY(0)}88%,100%{transform:rotateY(360deg)}}
+.ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-weight:500}
+.ticks li::before{content:"✓ ";color:var(--ok)}
+@media (max-width:860px){.price{grid-template-columns:1fr;gap:10px;text-align:center}.ticks{justify-content:center}.price .lead{margin-inline:auto}}
+@media (max-width:700px){.feat{grid-template-columns:1fr}}
+
+/* --- FAQ --- */
+.faq{display:grid;gap:10px;margin-top:30px;max-width:780px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font:1.6rem/1 var(--fm);color:var(--ac)}
+details[open] summary::after{content:"−"}
+details p{color:var(--sub);margin:10px 0 0}
+
+/* --- Bas --- */
+.final{text-align:center}
+.final .lead{margin-inline:auto}
+.final .dl-shell{margin-top:28px}
+footer{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--sub);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer .marque{flex-basis:100%;display:flex;flex-wrap:wrap;gap:16px 40px;margin-bottom:8px}
+footer .marque p{display:flex;align-items:center;gap:14px;margin:0}
+footer .marque img{border-radius:8px;border:1px solid var(--line)}
+
+@media (prefers-reduced-motion:reduce){.braise{display:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="anim.css">
+<script src="theme-gaming.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="core.html" aria-label="Av0X Core, retour à l'accueil"><span class="sp" data-m="Flamèche"></span>Av0X</a>
+    <nav aria-label="Sections">
+      <a href="#apercu">Aperçu</a><a href="#fonctions">Fonctions</a><a href="#mode-jeu">Mode jeu</a><a href="#mascottes">Mascottes</a><a href="#installer">Installer</a><a href="#faq">FAQ</a><a href="pro.html" class="switch">Version Pro</a>
+    </nav>
+    <a class="mini-dl" href="https://github.com/Av0XStudio/av0x/releases/latest/download/Av0X-Setup.exe" download>Télécharger</a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="hero">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="star-wrap">
+      <div class="star" role="button" tabindex="0" aria-label="La flamme d'Av0X. Clique pour la faire sauter.">
+        <svg class="bob" style="width:100%;height:100%" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><rect x="6" y="0" width="1" height="1" fill="#E15501"/><rect x="6" y="1" width="1" height="1" fill="#E15501"/><rect x="7" y="1" width="1" height="1" fill="#E15501"/><rect x="5" y="2" width="1" height="1" fill="#E15501"/><rect x="6" y="2" width="1" height="1" fill="#E15501"/><rect x="7" y="2" width="1" height="1" fill="#E15501"/><rect x="5" y="3" width="1" height="1" fill="#E15501"/><rect x="6" y="3" width="1" height="1" fill="#E15501"/><rect x="7" y="3" width="1" height="1" fill="#E15501"/><rect x="8" y="3" width="1" height="1" fill="#E15501"/><rect x="4" y="4" width="1" height="1" fill="#E15501"/><rect x="5" y="4" width="1" height="1" fill="#E15501"/><rect x="6" y="4" width="1" height="1" fill="#E15501"/><rect x="7" y="4" width="1" height="1" fill="#E15501"/><rect x="8" y="4" width="1" height="1" fill="#E15501"/><rect x="9" y="4" width="1" height="1" fill="#E15501"/><rect x="3" y="5" width="1" height="1" fill="#E15501"/><rect x="4" y="5" width="1" height="1" fill="#E15501"/><rect x="5" y="5" width="1" height="1" fill="#E15501"/><rect x="6" y="5" width="1" height="1" fill="#E15501"/><rect x="7" y="5" width="1" height="1" fill="#E15501"/><rect x="8" y="5" width="1" height="1" fill="#E15501"/><rect x="9" y="5" width="1" height="1" fill="#E15501"/><rect x="10" y="5" width="1" height="1" fill="#E15501"/><rect x="3" y="6" width="1" height="1" fill="#E15501"/><rect x="4" y="6" width="1" height="1" fill="#E15501"/><rect x="5" y="6" width="1" height="1" fill="#E15501"/><rect x="6" y="6" width="1" height="1" fill="#fff"/><rect x="7" y="6" width="1" height="1" fill="#E15501"/><rect x="8" y="6" width="1" height="1" fill="#E15501"/><rect x="9" y="6" width="1" height="1" fill="#E15501"/><rect x="10" y="6" width="1" height="1" fill="#E15501"/><rect x="2" y="7" width="1" height="1" fill="#E15501"/><rect x="3" y="7" width="1" height="1" fill="#E15501"/><rect x="4" y="7" width="1" height="1" fill="#E15501"/><rect x="5" y="7" width="1" height="1" fill="#E15501"/><rect x="6" y="7" width="1" height="1" fill="#fff"/><rect x="7" y="7" width="1" height="1" fill="#fff"/><rect x="8" y="7" width="1" height="1" fill="#E15501"/><rect x="9" y="7" width="1" height="1" fill="#E15501"/><rect x="10" y="7" width="1" height="1" fill="#E15501"/><rect x="11" y="7" width="1" height="1" fill="#E15501"/><rect x="2" y="8" width="1" height="1" fill="#E15501"/><rect x="3" y="8" width="1" height="1" fill="#E15501"/><rect x="4" y="8" width="1" height="1" fill="#E15501"/><rect x="5" y="8" width="1" height="1" fill="#fff"/><rect x="6" y="8" width="1" height="1" fill="#fff"/><rect x="7" y="8" width="1" height="1" fill="#fff"/><rect x="8" y="8" width="1" height="1" fill="#fff"/><rect x="9" y="8" width="1" height="1" fill="#E15501"/><rect x="10" y="8" width="1" height="1" fill="#E15501"/><rect x="11" y="8" width="1" height="1" fill="#E15501"/><rect x="2" y="9" width="1" height="1" fill="#E15501"/><rect x="3" y="9" width="1" height="1" fill="#E15501"/><rect x="4" y="9" width="1" height="1" fill="#E15501"/><rect x="5" y="9" width="1" height="1" fill="#fff"/><rect x="6" y="9" width="1" height="1" fill="#fff"/><rect x="7" y="9" width="1" height="1" fill="#fff"/><rect x="8" y="9" width="1" height="1" fill="#fff"/><rect x="9" y="9" width="1" height="1" fill="#E15501"/><rect x="10" y="9" width="1" height="1" fill="#E15501"/><rect x="11" y="9" width="1" height="1" fill="#E15501"/><rect x="2" y="10" width="1" height="1" fill="#E15501"/><rect x="3" y="10" width="1" height="1" fill="#E15501"/><rect x="4" y="10" width="1" height="1" fill="#E15501"/><rect x="5" y="10" width="1" height="1" fill="#fff"/><rect x="6" y="10" width="1" height="1" fill="#fff"/><rect x="7" y="10" width="1" height="1" fill="#fff"/><rect x="8" y="10" width="1" height="1" fill="#fff"/><rect x="9" y="10" width="1" height="1" fill="#E15501"/><rect x="10" y="10" width="1" height="1" fill="#E15501"/><rect x="11" y="10" width="1" height="1" fill="#E15501"/><rect x="3" y="11" width="1" height="1" fill="#E15501"/><rect x="4" y="11" width="1" height="1" fill="#E15501"/><rect x="5" y="11" width="1" height="1" fill="#fff"/><rect x="6" y="11" width="1" height="1" fill="#fff"/><rect x="7" y="11" width="1" height="1" fill="#fff"/><rect x="8" y="11" width="1" height="1" fill="#fff"/><rect x="9" y="11" width="1" height="1" fill="#E15501"/><rect x="10" y="11" width="1" height="1" fill="#E15501"/><rect x="3" y="12" width="1" height="1" fill="#E15501"/><rect x="4" y="12" width="1" height="1" fill="#E15501"/><rect x="5" y="12" width="1" height="1" fill="#E15501"/><rect x="6" y="12" width="1" height="1" fill="#fff"/><rect x="7" y="12" width="1" height="1" fill="#fff"/><rect x="8" y="12" width="1" height="1" fill="#E15501"/><rect x="9" y="12" width="1" height="1" fill="#E15501"/><rect x="10" y="12" width="1" height="1" fill="#E15501"/><rect x="4" y="13" width="1" height="1" fill="#E15501"/><rect x="5" y="13" width="1" height="1" fill="#E15501"/><rect x="6" y="13" width="1" height="1" fill="#E15501"/><rect x="7" y="13" width="1" height="1" fill="#E15501"/><rect x="8" y="13" width="1" height="1" fill="#E15501"/><rect x="9" y="13" width="1" height="1" fill="#E15501"/></svg><i class="braise" aria-hidden="true" style="--x:40%;--dx:-10px;--d:2.4s;--t:0s"></i><i class="braise" aria-hidden="true" style="--x:55%;--dx:12px;--d:2.9s;--t:0.7s"></i><i class="braise" aria-hidden="true" style="--x:48%;--dx:-4px;--d:2.2s;--t:1.4s"></i><i class="braise" aria-hidden="true" style="--x:60%;--dx:8px;--d:3.1s;--t:0.3s"></i><i class="braise" aria-hidden="true" style="--x:36%;--dx:-14px;--d:2.7s;--t:1.9s"></i><i class="braise" aria-hidden="true" style="--x:52%;--dx:16px;--d:2.5s;--t:1.1s"></i>
+      </div>
+      <span class="bubble">Salut !</span>
+    </div>
+    <h1>Av<span>0</span>X <small>Core</small></h1>
+    <p class="tagline">Ton PC <b>en un coup d'œil</b>, ses petits soucis <b>réglés en un clic</b>. Un panneau près de l'horloge, et une petite flamme qui veille.</p>
+    <!-- Les 3 liens de téléchargement (en-tête, héros, bas de page) pointent vers la release : voir LISEZMOI.md -->
+    <div class="dl-shell">
+      <a class="dl" id="dl" href="https://github.com/Av0XStudio/av0x/releases/latest/download/Av0X-Setup.exe" download>
+        <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2zM0 7h8v1H0z"/></svg>
+        Télécharger
+      </a>
+    </div>
+    <p class="dl-meta">Windows 10 et 11 · v1.1.0 · 80 Mo · version bêta</p>
+    <ul class="trust" aria-label="Pourquoi lui faire confiance">
+      <li>Gratuit, sans pub</li><li>Sans compte</li><li>Rien envoyé à l'auteur</li><li>Site sans cookie ni traceur</li><li><a href="#installer">Empreinte SHA-256 à vérifier</a></li>
+    </ul>
+    <p class="os-note" id="osNote" hidden>Av0X Core ne fonctionne que sur Windows 10 et 11. Envoie-toi le lien pour le télécharger depuis ton PC.</p>
+  </div>
+  <div class="parade" aria-hidden="true"><div class="track" id="parade"></div></div>
+</section>
+
+<section id="apercu">
+  <div class="wrap demo">
+    <div>
+      <p class="eyebrow">Aperçu · 10 thèmes animés</p>
+      <h2>Un clic sur l'icône, tout est là.</h2>
+      <p class="lead">Le panneau s'ouvre près de l'horloge et se referme quand tu cliques ailleurs. Et il prend l'ambiance que tu veux, avec la mascotte qui va avec :</p>
+      <div class="vsel" id="vsel" role="group" aria-label="Affichage du panneau">
+        <button type="button" data-v="mini" aria-pressed="true">Miniature</button>
+        <button type="button" data-v="dev" aria-pressed="false">Développé</button>
+      </div>
+      <p class="note">Deux affichages au choix dans Paramètres : Miniature, compacte, ou Développé, en cartes.</p>
+      <div class="tchips" id="tchips" role="group" aria-label="Thèmes du panneau">
+        <button type="button" data-t="neotokyo" data-d="Pluie de nuit, enseigne 夜市, reflet turquoise" data-m2="Kitsu" style="--c:#3fe0d0" aria-pressed="false">Néo-Tokyo</button>
+        <button type="button" data-t="terminal" data-d="Phosphore vert, balayage, curseur qui clignote" data-m2="Tty" style="--c:#33ff66" aria-pressed="false">Terminal</button>
+        <button type="button" data-t="braise" data-d="Braises qui montent, lueur chaude en bas" data-m2="Flamèche" style="--c:#ff7a2e" aria-pressed="true">Braise</button>
+        <button type="button" data-t="abysses" data-d="Plancton qui monte, rayons de la surface" data-m2="Abysso" style="--c:#4fd8ff" aria-pressed="false">Abysses</button>
+        <button type="button" data-t="cyberpunk" data-d="Néon rose qui grésille, faisceau jaune" data-m2="Titan" style="--c:#fcee0a" aria-pressed="false">Cyberpunk</button>
+        <button type="button" data-t="glitch" data-d="Écran cathodique qui bugge : RVB décalé, tranches" data-m2="Arcado" style="--c:#00f0ff" aria-pressed="false">Glitch</button>
+        <button type="button" data-t="warfare" data-d="Grille tactique, balayage radar" data-m2="Treillis" style="--c:#c8a14a" aria-pressed="false">Warfare</button>
+        <button type="button" data-t="girly" data-d="Verre rose dépoli, bulles et étincelles" data-m2="Axo" style="--c:#ff8fc7" aria-pressed="false">Girly</button>
+        <button type="button" data-t="classique" data-d="Verre dépoli, reflet de lumière qui passe" data-m2="Octet" style="--c:#8f7bff" aria-pressed="false">Classique</button>
+        <button type="button" data-t="dot" data-d="Noir, blanc et rouge, matrice de points" data-m2="Bambou" style="--c:#e01f27" aria-pressed="false">Points</button>
+      </div>
+      <p class="th-desc" id="thDesc" aria-live="off"></p>
+    </div>
+    <div class="panel" data-t="neotokyo" data-v="mini" role="group" aria-label="Exemple de panneau Av0X Core (valeurs simulées)">
+      <span class="fx" aria-hidden="true"></span>
+      <!-- Icônes en SVG inline (aucune police d'icônes) -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A5.5 5.5 0 0 0 7 9.5 4.2 4.2 0 0 0 7 18z"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+        <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+        <symbol id="i-pad" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4M16 12h.01M18 14h.01"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4zM4 4l16 16"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      </defs></svg>
+
+      <!-- VUE MINIATURE : la barre compacte (affichage par défaut de l'appli) -->
+      <div class="v v-mini">
+        <div class="mh"><span class="mt">Av0X Core</span><span class="mx"><svg class="ic pin" aria-hidden="true"><use href="#i-pin"/></svg><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span></div>
+        <div class="mr">
+          <span class="sp hop" data-m="Octet"></span>
+          <svg class="ic" aria-hidden="true"><use href="#i-cloud"/></svg><span class="mi">12°</span>
+          <span class="mc">Claude<span class="mb"><i>5 h<b><u style="width:42%"></u></b></i><i>7 j<b><u style="width:18%"></u></b></i></span></span>
+          <span class="mi"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>3 h 05</span>
+        </div>
+        <div class="mr">
+          <svg class="ic big" aria-hidden="true"><use href="#i-bulb"/></svg>
+          <span class="mi two">CPU 16 %<br>RAM 36 %</span>
+          <span class="mi two">↓ 3 Ko/s<br>↑ 0 Ko/s</span>
+          <span class="mi bt"><svg class="ic" aria-hidden="true"><use href="#i-tool"/></svg>Outils</span>
+          <span class="mi bt"><svg class="ic" aria-hidden="true"><use href="#i-pad"/></svg>Jeux</span>
+          <span class="mi bt"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg>Mode jeu</span>
+        </div>
+        <span class="mp" aria-hidden="true">+</span>
+      </div>
+
+      <!-- VUE DÉVELOPPÉ : cartes en grille 2 colonnes. Textes et valeurs à ajuster ici, carte par carte. -->
+      <div class="v v-dev" hidden>
+        <div class="panel-h"><span class="who"><span class="sp hop" data-m="Octet"></span>Av0X Core</span><time id="clock">12:00</time></div>
+        <div class="wg">
+          <div class="w"><small>Météo · Paris</small><strong>12°</strong> <span class="chip">nuageux</span></div>
+          <div class="w"><small>Processeur</small><strong>16 %</strong><div class="bar"><i style="width:16%"></i></div></div>
+          <div class="w"><small>Mémoire</small><strong>36 %</strong><div class="bar"><i class="ac" style="width:36%"></i></div></div>
+          <div class="w"><small>Réseau</small><strong>↓ 3 Ko/s</strong> <span class="chip">↑ 0 Ko/s</span></div>
+          <div class="w"><small>Claude</small><strong>42 %</strong> <span class="chip">semaine 18 %</span><div class="bar"><i style="width:42%"></i></div></div>
+          <div class="w"><small>Temps d'écran</small><strong>3 h 05</strong> <span class="chip">aujourd'hui</span></div>
+          <div class="w wide btrow"><span class="bt">Outils</span><span class="bt">Jeux</span><span class="bt">Mode jeu</span><span class="bt" aria-hidden="true">+</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fonctions">
+  <div class="wrap">
+    <p class="eyebrow">Fonctions</p>
+    <h2>Ce qu'il sait faire</h2>
+    <div class="feat">
+      <div class="f"><span class="sp" data-m="Volt"></span><h3>Tes widgets, à ta façon</h3><p>Météo, musique, CPU et RAM, minuteur, notes, mises à jour. Tu coches, tu ranges.</p></div>
+      <div class="f"><span class="sp" data-m="Clic"></span><h3>Réparer en un clic</h3><p>Réseau, nettoyage, mises à jour, pilote graphique trop vieux. Point de restauration avant, si Windows l'autorise.</p></div>
+      <div class="f"><span class="sp" data-m="Pulse"></span><h3>Bilan de santé</h3><p>Une note sur 100 et ce qu'il faut améliorer, expliqué simplement.</p></div>
+      <div class="f"><span class="sp" data-m="Pad"></span><h3>« Ça lag en jeu ? »</h3><p>25 pings en 6 secondes et un verdict clair : Wi-Fi, box ou serveur du jeu ?</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mode-jeu">
+  <div class="wrap">
+    <p class="eyebrow">Mode jeu</p>
+    <h2>Un widget pour jouer</h2>
+    <p class="lead">Le widget « Mode jeu » s'active dans Paramètres › Widgets. Il ajoute un bouton « Mode jeu » (« Mode jeu ● » quand il est actif). Son volet propose « Activer le mode jeu » et « Rétablir ».</p>
+    <div class="gm">
+      <div class="gm-card" role="group" aria-label="Exemple du volet Mode jeu (image d'illustration, valeurs simulées)">
+        <div class="gm-head"><b>Mode jeu</b><span class="gm-pill" aria-hidden="true">Mode jeu ●</span></div>
+        <ul aria-hidden="true">
+          <li><span>Plan d'alimentation</span><span>Performances élevées</span></li>
+          <li><span>LEDs (OpenRGB)</span><span>couleur choisie</span></li>
+          <li><span>Effets du thème</span><span>coupés</span></li>
+          <li><span>Mascotte</span><span>immobile</span></li>
+        </ul>
+        <div class="gm-btns" aria-hidden="true"><span>Activer le mode jeu</span><span>Rétablir</span></div>
+      </div>
+      <div class="gm-cols">
+        <div class="gm-col">
+          <h3>Ce qu'il fait</h3>
+          <ul>
+            <li>Passe au plan d'alimentation Performances élevées (ou Performances ultimes s'il existe), seulement sur secteur. Sur batterie, ou si le plan est absent, il ne change rien et ne crée rien.</li>
+            <li>Applique une couleur de LEDs choisie via OpenRGB, si les LEDs sont déjà réglées dans Av0X Core (aucune par défaut ; à laisser sur « Aucune » avec un jeu protégé par un anti-triche).</li>
+            <li>Coupe les effets du thème et immobilise la mascotte.</li>
+            <li>Prévient si un redémarrage est en attente.</li>
+            <li>Affiche l'état du Mode Jeu Windows et de Ne pas déranger.</li>
+            <li>Donne des liens directs vers les Paramètres Windows : Ne pas déranger en jeu, Mode Jeu, Heures d'activité, mises à jour.</li>
+            <li>Remet le plan d'alimentation et les effets à la sortie, ou au prochain lancement d'Av0X Core après un plantage. Les LEDs reviennent à leur couleur habituelle si OpenRGB répond.</li>
+          </ul>
+        </div>
+        <div class="gm-col no">
+          <h3>Ce qu'il ne fait pas</h3>
+          <ul>
+            <li>Il ne touche jamais au jeu : ni priorité, ni fermeture d'applis, ni injection. Il est pensé pour rester compatible avec les anti-triche.</li>
+            <li>Il ne désactive ni Defender ni le pare-feu, et n'a pas besoin des droits administrateur.</li>
+            <li>Il ne met pas Windows Update en pause lui-même et n'active pas Ne pas déranger lui-même : il ouvre les réglages.</li>
+            <li>Il ne détecte pas les jeux : tu l'actives à la main.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="mascottes">
+  <div class="wrap">
+    <p class="eyebrow">58 mascottes 8 bits</p>
+    <h2>Choisis ton compagnon</h2>
+    <p class="lead">Chacune est dessinée à la main sur une grille de 12 × 12 pixels, avec son propre mouvement. Ta mascotte devient l'icône près de l'horloge. Clique sur l'une d'elles.</p>
+    <div class="filters" id="filters" role="group" aria-label="Familles de mascottes"></div>
+    <div class="mgrid" id="mgrid"></div>
+    <p class="m-info" id="mInfo" aria-live="polite">&gt; Clique sur une mascotte_</p>
+  </div>
+</section>
+
+<section id="installer">
+  <div class="wrap">
+    <p class="eyebrow">Installer</p>
+    <h2>Trois étapes, une minute</h2>
+    <ol class="steps">
+      <li><b>Télécharge Av0X-Setup.exe.</b> Si le navigateur bloque le fichier : clique sur « … » puis « Conserver ».</li>
+      <li><b>Lance le fichier.</b> Si Windows affiche « Windows a protégé votre PC » : « Informations complémentaires », puis « Exécuter quand même ». Le setup n'est pas encore signé, c'est normal.</li>
+      <li><b>Clique sur Installer.</b> Pas besoin d'être administrateur. Une bulle « Av0X Core est prêt » s'affiche près de l'horloge : clique sur l'icône pour ouvrir le panneau, clic droit › Paramètres pour choisir tes widgets.</li>
+    </ol>
+    <details class="hash">
+      <summary>Vérifier que le fichier est authentique (facultatif)</summary>
+      <span>Vérifier le fichier (PowerShell) : <code style="color:var(--tx)">Get-FileHash .\Av0X-Setup.exe</code> doit donner :</span>
+      <div class="row"><code id="sha">3f7c17439c3c326dff23f2ab79d7dbdee45cde37a4b3976161426618fef49cc6</code><button class="btn2" id="copySha" type="button">Copier</button><span class="sr-only" role="status" id="copyMsg"></span></div>
+      <span>Compare avec l'empreinte affichée sur cette page. Si elles ne correspondent pas, ne lance pas le fichier.</span>
+    </details>
+    <p class="note">Désinstaller : Paramètres Windows › Applications › Av0X Core › Désinstaller.</p>
+  </div>
+</section>
+
+<section id="prix">
+  <div class="wrap price">
+    <div class="amt" aria-hidden="true">0 €</div>
+    <div>
+      <p class="eyebrow">Prix</p>
+      <h2>Gratuit. Vraiment.</h2>
+      <ul class="ticks"><li>Pas d'abonnement</li><li>Pas de pub</li><li>Pas de version bridée</li><li>Rien envoyé à l'auteur</li></ul>
+      <p class="lead">Av0X Core est encore en bêta : essaie-le, et dis ce qui manque.</p>
+      <p class="note">Usage personnel gratuit ; logiciel fourni en l'état, sans garantie.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">Questions</p>
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>Est-ce que c'est sûr ?</summary><p>Le setup contrôle l'intégrité du programme qu'il contient. Pour contrôler le setup lui-même, compare son empreinte avec la commande de la section Installer. Les réparations (réseau, DISM, SFC) tentent de créer un point de restauration juste avant. Windows en autorise un par 24 h, et seulement si la protection du système est activée sur ton PC.</p></details>
+      <details><summary>Quelles données sont collectées ?</summary><p>Aucune donnée n'est envoyée à l'auteur d'Av0X Core : pas de compte, pas de statistiques, pas de pub. Pour fonctionner, l'appli contacte quelques services depuis ton PC, qui voient alors ton adresse IP : Open-Meteo pour la météo (avec la ville choisie), et pour certaines fonctions api.ipify.org ou GitHub (dont la vérification des mises à jour, une fois par jour, désactivable). Détails dans les <a href="mentions-legales.html">mentions légales</a>.</p></details>
+      <details><summary>Pourquoi Windows affiche un avertissement ?</summary><p>Le fichier n'est pas encore signé avec un certificat de développeur. Windows prévient pour tous les programmes dans ce cas. Ça disparaîtra quand Av0X Core sera signé.</p></details>
+      <details><summary>Ça marche sur Linux ou sur téléphone ?</summary><p>Non : Av0X Core Gaming ne fonctionne que sur Windows 10 et 11.</p></details>
+      <details><summary>Ça touche à mes jeux ou à l'anti-triche ?</summary><p>Av0X Core ne ferme, ne modifie et ne s'injecte dans aucun jeu. Seul le panneau, quand il est ouvert, surveille la souris pour se fermer au clic. « Ça lag en jeu ? » fait seulement des pings vers ta box et Internet. Par prudence, ferme Av0X Core avant un jeu à anti-triche strict.</p></details>
+      <details><summary>Le mode jeu peut-il me faire bannir ?</summary><p>Le mode jeu ne touche pas au processus du jeu : ni priorité, ni fermeture d'applis, ni injection. Je ne peux pourtant pas garantir ce que décide un anti-triche donné : en cas de doute, lis les règles de ton jeu.</p></details>
+      <details><summary>Un bug, une idée ?</summary><p>Écris-nous à <a href="mailto:support.av0x@gmail.com">support.av0x@gmail.com</a> : ce sont tes retours qui décident des prochaines versions. Pour un bug, va dans Paramètres › Système › « Copier un rapport de bug » et colle le résultat. Il donne la version, Windows, le thème et la fin du journal, sans ton nom, ni le nom du PC, ni ton adresse IP.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <span class="sp hop" data-m="Pingo" style="width:72px;height:72px"></span>
+    <h2>Prêt à essayer ?</h2>
+    <p class="lead">Une minute pour installer, un clic pour désinstaller si ça ne te plaît pas.</p>
+    <div class="dl-shell"><a class="dl" href="https://github.com/Av0XStudio/av0x/releases/latest/download/Av0X-Setup.exe" download>
+      <svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 0h2v4h2v1H6v1H5v1H3V6H2V5H1V4h2zM0 7h8v1H0z"/></svg>
+      Télécharger Av0X Core</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+  <div class="marque">
+    <p><img src="images/core-240.webp" width="96" height="96" loading="lazy" alt="Logo Av0X Core : le symbole Av0X avec le mot Core, moitié clair, moitié sombre avec un X orange"><span><b>Av0X Core</b> : le socle commun des widgets Av0X.</span></p>
+    <p><img src="images/impact-240.webp" width="96" height="96" loading="lazy" alt="Logo Av0X Impact (bêta, Av0X Studio) : le symbole Av0X avec le mot Impact, moitié clair, moitié sombre avec un X orange"><span><b><a href="impact.html">Av0X Impact</a></b> : l’appli de tir pour Android, en bêta, conçue et développée par Av0X Studio.</span></p>
+  </div>
+    <span>Av0X Core Gaming · fait maison · version bêta · <a href="core.html">Accueil Core</a> · <a href="./">Av0X Studio</a> · <a href="pro.html">Av0X Core Pro</a> · <a href="mentions-legales.html">Mentions légales</a></span>
+    <span>Windows est une marque de Microsoft. Av0X Studio n'est pas affilié à Microsoft.</span>
+  </div>
+</footer>
+
+<script src="mascottes.js"></script>
+<script src="app.js"></script>
+<script src="anim.js"></script>
+</body>
+</html>

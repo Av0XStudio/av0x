@@ -1,0 +1,12 @@
+# Documents internes : ne pas publier
+audit-*.md
+journal-*.md
+SECURITE.md
+# Captures et outils de test
+captures/
+outils/
+# Le setup est servi par les Releases GitHub, jamais par le dépôt
+*.exe
+# Sauvegardes locales
+*.avant-*
+LISEZMOI.md

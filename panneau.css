@@ -1,0 +1,108 @@
+/* Av0X — panneau d'appli (miniature fidèle), partagé par index.html et pro.html.
+   Les valeurs viennent du code de l'appli (voir journal-ardoise-2026-12-03.md, tableau de fidélité).
+   Échelle : 1em = 10 px réels quand le panneau fait 380 px de large (PanelWidth, MainWindow.Utility.cs:15).
+   Tout est en em : le panneau garde ses proportions à toute largeur (container query).
+   On n'anime que transform et opacity. */
+
+/* ===== RÉGLAGES (à ajuster ici) =====
+   --rk : ralentissement de l'entrée par rapport à l'appli (2,5 = 260 ms -> 650 ms) ; 1 = vitesse réelle.
+   Les boucles (reflet 9 s, faisceau 4,5 s, grésillement 7 s) gardent les durées de l'appli. */
+.ap-w{--rk:2.5;container-type:inline-size;width:100%}
+
+.ap{
+  /* Thème « classique » (ThemeDefs.cs) */
+  --bg:#1E1A2B;--card:#262136;--card-a:#262136b3;--line:#3A3350;--sub:#B4ACCB;--acc:#6E58EC;--r:8px;--frame:#ffffff66;
+  --ui:"Segoe UI Variable","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono",Consolas,ui-monospace,"DejaVu Sans Mono",monospace;
+  position:relative;overflow:hidden;font:400 calc(100cqw/38)/1.25 var(--ui);color:#fff;
+  background:var(--bg);border:1px solid var(--frame);border-radius:calc(var(--r)*1.5);
+  transform-origin:50% 100%;text-align:left;user-select:none}
+/* Thème « cyberpunk » : fond, cartes, accent jaune, angles vifs, liseré rose */
+.ap[data-t=cyber]{--bg:#120B1E;--card:#1D1230;--card-a:#1D1230b3;--line:#3A2457;--sub:#C2A8E0;--acc:#FCEE0A;--r:4px;--frame:#ff2e8880;
+  --ui:Bahnschrift,"Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif}
+.ap[data-t=marque] .ap-fx{display:none}
+.ap[data-t=marque]{--bg:#0A0908;--card:#181513;--card-a:#181513b3;--line:#2E2824;--sub:#B5ABA2;--acc:#E15501;--r:8px;--frame:#E1550180}
+.ap[data-t=marque-clair]{--bg:#FFFFFF;--card:#FFFFFF;--card-a:#FFFFFF;--line:#E4DFDA;--sub:#5A524C;--acc:#E15501;--r:8px;--frame:#E4DFDA;color:#0A0908}
+.ap[data-t=marque-clair] .ap-fx{display:none}
+.ap[data-t=marque-clair] .ap-c>em,.ap[data-t=marque-clair] .ap-bt{color:#0A0908}
+.ap[data-t=marque-clair] .ap-c>.jauge{background:#E4DFDA}
+.ap>*{position:relative;z-index:1}
+.ap>.ap-fx{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.ap-fx i,.ap-fx b{position:absolute;display:block}
+
+/* En-tête (MainWindow.xaml:109-122) : titre à gauche ; heure, vue, épingle, fermer à droite */
+.ap-h{display:flex;align-items:center;gap:.6em;height:5em;padding:0 1em 0 1.3em}
+.ap-t{flex:1;font-weight:600;font-size:1.3em;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-h time{font-size:1.2em;opacity:.8;font-variant-numeric:tabular-nums}
+.ap-i{display:inline-grid;place-items:center;width:2.6em;height:2.6em;border-radius:.6em}
+.ap svg{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Cartes (MainWindow.Cards.cs) : 2 colonnes, marge 3, bordure 1 px, fond à 70 %, rayon du thème */
+.ap-g{display:grid;grid-template-columns:1fr 1fr;margin:0 .7em .4em}
+.ap-c{margin:.3em;padding:.8em 1em;min-height:7.8em;min-width:0;border:1px solid var(--line);border-radius:var(--r);background:var(--card-a);
+  display:flex;flex-direction:column;justify-content:center;gap:.25em}
+.ap-c>small{font-size:1em;color:var(--sub);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-c>strong{font:600 2.4em/1.15 var(--mono);white-space:nowrap}
+.ap-c>strong.s2{font-size:1.9em}.ap-c>strong.s3{font-size:1.4em}.ap-c>strong.s4{font-size:1.2em}
+.ap-c>em{display:block;max-width:100%;align-self:flex-start;font:normal 1.05em/1.3 var(--ui);color:#fff;border:1px solid var(--line);border-radius:1em;padding:.1em .8em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ap-c>.jauge{height:.4em;border-radius:.2em;background:#ffffff33;overflow:hidden;margin-top:.2em}
+.ap-c>.jauge i{display:block;height:100%;width:calc(var(--v)*100%);background:var(--acc)}
+
+/* Boutons sous les cartes (MainWindow.xaml:15-43) : 40 px, rayon 10, transparents, voile blanc 15 % au survol */
+.ap-b{display:flex;flex-wrap:wrap;margin:.6em .7em 0;padding-bottom:.9em}
+.ap-bt{display:inline-flex;align-items:center;gap:.6em;height:4em;padding:0 1.1em;border-radius:1em;background:none;color:#fff;font-size:1.2em;white-space:nowrap;transition:background .15s}
+.ap-bt:hover{background:#ffffff26}
+.ap-bt svg{width:1.2em;height:1.2em}
+.ap-bt.on::after{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--acc)}
+
+/* Vue Miniature (barre compacte) : réunion sur deux lignes, météo icône + valeur, CPU/RAM sur deux lignes */
+.ap-m{display:flex;flex-wrap:wrap;align-items:center;gap:.8em 1.6em;padding:0 1.3em 1em;font-size:1.05em}
+.ap-m>span{display:inline-flex;align-items:center;gap:.4em;white-space:nowrap}
+.ap-m .l2{display:block;line-height:1.3;font-size:1.05em}
+.ap-m .l2 b{display:block;font-weight:600;font-size:1.1em}
+.ap-m .l2 s{display:block;text-decoration:none;opacity:.75;font-size:.95em}
+.ap-m .tmp{font-size:1.5em}
+.ap-m .tmp svg{width:1em;height:1em}
+.ap[data-v=mini] .ap-dev,.ap:not([data-v=mini]) .ap-mini{display:none}
+.ap[data-v=mini]{border-radius:calc(var(--r)*3)}
+
+/* ===== Mouvement : entrée réelle (Anim.Rise, Anim.In), ralentie par --rk ===== */
+/* Rise (Anim.cs:49-67) : échelle .96 -> 1, montée de 16 px, QuinticEaseOut ; le fondu dure 60 % du temps */
+@keyframes ap-rise{from{transform:translateY(1.6em) scale(.96)}}
+@keyframes ap-fade{from{opacity:0}}
+/* Cascade des cartes (Anim.In, Anim.cs:19-28) : 8 px, CubicEaseOut, délai 40 + 15 ms par rang (10 max) */
+@keyframes ap-in{from{opacity:0;transform:translateY(.8em)}}
+/* Pop du bouton de vue (Anim.cs:111) : BackEase, échelle .6 -> 1 */
+@keyframes ap-pop{from{transform:scale(.6)}}
+:is(.intro-on,.fx) .ap{animation:ap-rise calc(.26s*var(--rk)) cubic-bezier(.22,1,.36,1) backwards,ap-fade calc(.156s*var(--rk)) linear backwards}
+:is(.intro-on,.fx) .ap-g>.ap-c,:is(.intro-on,.fx) .ap-b>.ap-bt{animation:ap-in calc(.2s*var(--rk)) cubic-bezier(.33,1,.68,1) calc((.04s + var(--i,0)*.015s)*var(--rk)) backwards}
+:is(.intro-on,.fx) .ap-i.vue{animation:ap-pop calc(.26s*var(--rk)) cubic-bezier(.34,1.56,.64,1) calc(.3s*var(--rk)) backwards}
+.ap-g>:nth-child(2){--i:1}.ap-g>:nth-child(3){--i:2}.ap-g>:nth-child(4){--i:3}.ap-g>:nth-child(5){--i:4}.ap-g>:nth-child(6){--i:5}.ap-g>:nth-child(7){--i:6}.ap-g>:nth-child(8){--i:7}
+.ap-b>:nth-child(1){--i:4}.ap-b>:nth-child(2){--i:5}.ap-b>:nth-child(3){--i:6}.ap-b>:nth-child(4){--i:7}.ap-b>:nth-child(5){--i:8}.ap-b>:nth-child(6){--i:9}
+
+/* ===== Effets de thème (ThemeFx.cs, MainWindow.ThemeFx.cs) ===== */
+/* Verre (classique) : voile blanc en haut, puis un reflet incliné de 20° (90 px) qui traverse en 2,2 s toutes les 9 s, après 1 s */
+.ap-fx .vo{inset:0 0 auto;height:40%;background:linear-gradient(#ffffff26,#fff0)}
+.ap-fx .rf{top:-20%;bottom:-20%;left:0;width:9em;background:linear-gradient(90deg,#fff0,#ffffff1f,#fff0);transform:translateX(-12em) rotate(20deg)}
+@keyframes ap-reflet{0%{transform:translateX(-12em) rotate(20deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}24.4%,100%{transform:translateX(42em) rotate(20deg)}}
+:is(.intro-on,.fx) .ap-fx .rf{animation:ap-reflet 9s 1s infinite}
+
+/* Néon (cyberpunk) : liseré rose lumineux qui grésille toutes les 7 s ; faisceau jaune de 26 px (1,6 s toutes les 4,5 s) ; halo rose en bas */
+.ap-fx .li{inset:0;border-radius:inherit;border:1px solid #ff2e88;box-shadow:0 0 1.4em #ff2e88e6,inset 0 0 1.4em #ff2e8866}
+.ap-fx .fa{inset:0;transform:translateY(-100%);background:linear-gradient(#0000 calc(100% - 2.6em),#fcee0a00 calc(100% - 2.6em),#fcee0a30 calc(100% - .26em),#fcee0aa0)}
+.ap-fx .ha{inset:auto 0 0;height:6em;background:linear-gradient(#ff2e8800,#ff2e8828)}
+@keyframes ap-gresille{0%,71.4%{opacity:1}71.43%{opacity:.3}72.43%{opacity:1}73.43%{opacity:.15}74.43%,100%{opacity:1}}
+@keyframes ap-faisceau{0%{transform:translateY(-100%)}35.5%,100%{transform:translateY(2.6em)}}
+:is(.intro-on,.fx) .ap-fx .li{animation:ap-gresille 7s linear infinite}
+:is(.intro-on,.fx) .ap-fx .fa{animation:ap-faisceau 4.5s cubic-bezier(.4,0,.6,1) infinite}
+
+/* « L'autre côté se calme » (accueil) et pause globale : les boucles s'arrêtent */
+.calme .ap-fx :is(.rf,.li,.fa){animation-play-state:paused}
+.anim-off .ap,.anim-off .ap *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.ap,.ap *{animation:none!important;transition:none!important}}
+
+/* Thème « papier » (édition Pro, ThemeDefs.cs) : clair, texte sombre, sans effet ; aperçu Pro d'index.html */
+.ap[data-t=papier]{--bg:#F7F6F3;--card:#FFFFFF;--card-a:#FFFFFF;--line:#E2DFD8;--sub:#5E5B54;--acc:#2F5BD3;--r:6px;--frame:#E2DFD8;color:#1C1B19}
+.ap[data-t=papier] .ap-c>em,.ap[data-t=papier] .ap-bt{color:#1C1B19}
+.ap[data-t=papier] .ap-c>.jauge{background:#E2DFD8}
+.ap[data-t=papier] .ap-fx{display:none}

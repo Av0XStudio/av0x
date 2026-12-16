@@ -1,0 +1,78 @@
+/* Av0X — arrivée du héros, façon « démarrage de PC ».
+   Réglage : --boot multiplie toutes les durées (1 = normal, 2 = deux fois plus lent, 0.5 = rapide).
+   Désactiver l'effet : retirer la ligne <link href="anim.css"> de index.html.
+   Les animations « backwards » démarrent dès le premier affichage, sans attendre le JS. */
+:root{--boot:1;--out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* t=200-850 ms : Octet tombe (accélère), s'écrase à l'atterrissage, se remet en forme */
+.hero .star-wrap{transform-origin:50% 100%;animation:a-drop calc(.65s*var(--boot)) calc(.2s*var(--boot)) backwards}
+@keyframes a-drop{
+  0%{transform:translateY(-190px) scale(.92,1.08);opacity:0;animation-timing-function:cubic-bezier(.55,0,1,.45)}
+  12%{opacity:1}
+  68%{transform:translateY(0) scale(.92,1.08);animation-timing-function:ease-out}
+  80%{transform:scale(1.12,.88)}
+  92%{transform:scale(.97,1.03)}
+  100%{transform:none}
+}
+
+/* t=150-850 : le titre sort du flou en montant */
+.hero h1{animation:a-rise calc(.7s*var(--boot)) var(--out) calc(.15s*var(--boot)) backwards}
+@keyframes a-rise{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
+
+/* t=750-1250 : le 0 s'allume comme une LED (2 clignements seulement, sous le seuil de 3 flashs/s) */
+.hero h1 span{display:inline-block;animation:a-led calc(.5s*var(--boot)) steps(1,end) calc(.75s*var(--boot)) backwards}
+@keyframes a-led{0%{opacity:.2}20%{opacity:1}35%{opacity:.35}50%,100%{opacity:1;text-shadow:0 0 36px var(--ac)}}
+
+/* t=450-1050 : texte ; t=700-1300 : le bouton arrive avec un léger ressort */
+.hero .tagline{animation:a-up calc(.6s*var(--boot)) var(--out) calc(.45s*var(--boot)) backwards}
+.hero .dl-meta,.hero .os-note{animation:a-up calc(.6s*var(--boot)) var(--out) calc(.9s*var(--boot)) backwards}
+@keyframes a-up{from{opacity:0;transform:translateY(14px)}}
+.hero .dl-shell{animation:a-pop calc(.6s*var(--boot)) var(--spring) calc(.7s*var(--boot)) backwards}
+@keyframes a-pop{from{opacity:0;transform:scale(.85)}}
+
+/* t=1100+ : le défilé des mascottes entre en dernier */
+.hero .parade{animation:a-fade calc(.8s*var(--boot)) ease calc(1.1s*var(--boot)) backwards}
+@keyframes a-fade{from{opacity:0}}
+
+/* Bouton pause (WCAG 2.2.2 : boucles de plus de 5 s), dans l'en-tête collant */
+.anim-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+  font:1.05rem var(--fm);color:var(--sub);background:#0006;border:1px solid var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;
+  transition:color .15s,border-color .15s}
+.anim-toggle:hover{color:var(--tx);border-color:var(--sub)}
+.anim-toggle + .mini-dl{margin-left:0}
+.anim-toggle:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+/* Animations en pause : les boucles se figent, l'arrivée est sautée (sinon le contenu resterait invisible) */
+.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}
+.anim-off :is(.hero .star-wrap,.hero h1,.hero h1 span,.hero .tagline,.hero .dl-meta,.hero .os-note,.hero .dl-shell,.hero .parade){animation:none!important}
+
+@media (prefers-reduced-motion:reduce){.anim-toggle{display:none}}
+
+/* ===== Sections : chacune « se charge » dans l'ordre de lecture (anim.js pose .beat et --d) =====
+   Le surtitre s'écrit comme dans un terminal, le panneau s'allume comme un écran cathodique,
+   le « 0 € » tombe comme une pièce ; le reste monte de 16 px en cascade.
+   Réglages : durée ci-dessous, cadence (STAGGER) dans anim.js. Sans anim.js, rien n'est caché. */
+.js .beat{opacity:0;translate:0 16px}
+.js .beat:not(.panel,.amt){transition:opacity .45s var(--out),translate .45s var(--out);transition-delay:calc(var(--d)*1ms)}
+.js .in .beat{opacity:1;translate:none}
+
+.js .beat.eyebrow{translate:none;clip-path:inset(0 100% 0 0);transition:clip-path .35s steps(14,end),opacity 0s;transition-delay:calc(var(--d)*1ms)}
+.js .in .beat.eyebrow{clip-path:inset(0)}
+
+.js .beat.panel{translate:none}
+.js .in .beat.panel{animation:a-crt .6s var(--out) calc(var(--d)*1ms) backwards}
+@keyframes a-crt{
+  0%{opacity:0;scale:.5 .02;filter:brightness(3)}
+  35%{opacity:1;scale:1 .02;filter:brightness(3)}
+  100%{scale:1 1;filter:none}
+}
+
+.js .beat.amt{translate:none}
+.js .in .beat.amt{animation:coin 5s ease-in-out infinite,a-coin .7s var(--spring) calc(var(--d)*1ms) backwards}
+@keyframes a-coin{from{opacity:0;translate:0 -70px;scale:.7}}
+
+/* Pause : tout est montré tout de suite */
+.anim-off .beat{transition:none!important;animation:none!important}
+
+/* Défilé : les mascottes apparaissent et disparaissent en fondu sur les bords */
+.parade{-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
