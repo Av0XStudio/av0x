@@ -1,0 +1,157 @@
+/* Av0X Core : reconstitution HTML/CSS de l'appli d'après son code WPF (pas une capture).
+   Sources : MainWindow.xaml, MainWindow.Utility.cs, MainWindow.Cards.cs, MainWindow.Theme.cs, ThemeDefs.cs, CartesLogic.cs.
+   Échelle : tout est en « px WPF » multipliés par --u. Fenêtre réelle = 400 px de large + 1 px de marge (Bar 380 + marges 10),
+   posée à 12 px du bord (PanelGap), au-dessus de la barre des tâches. --u = largeur du bureau / 426. */
+.ap-w{container-type:inline-size;width:100%}
+.vc-bureau{--u:calc(100cqw/426);position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;
+  min-height:calc(var(--u)*486);padding:0 calc(var(--u)*12) calc(var(--u)*60);overflow:hidden;border-radius:calc(var(--u)*14);
+  background:radial-gradient(80% 70% at 20% 10%,#2c3a63,#0000 70%),radial-gradient(70% 60% at 90% 40%,#4a2a55,#0000 70%),#10131f;
+  box-shadow:0 30px 50px -24px #000,0 0 50px -16px #e1550166;text-align:left;user-select:none}
+
+/* ===== Fenêtre : verre = teinte + liseré extérieur + liseré intérieur (MainWindow.xaml:78-97) ===== */
+.vc{
+  /* thème classique (ThemeDefs.cs:30-33). Teinte : alpha 99 des réglages sans verre natif (Settings.cs:70, Theme.cs:60-62) */
+  --tint:#1e1a2b99;--inner:#ffffff66;--outer:#0000004d;--card:#262136b3;--cline:#3a3350;--sub:#b4accb;--acc:#6e58ec;--r:8;--fg:#fff;
+  --ui:"Segoe UI Variable Text","Segoe UI",system-ui,"Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Mono",Consolas,ui-monospace,"DejaVu Sans Mono",monospace;
+  position:relative;z-index:1;width:calc(var(--u)*402);overflow:hidden;
+  background:var(--tint);border-radius:calc(var(--u)*18);color:var(--fg);font:400 calc(var(--u)*12)/1.3 var(--ui);transform-origin:50% 100%}
+/* thème papier (édition Pro, ThemeDefs.cs:61-62) : Tint E8, liseré = Line, contour adouci (Theme.cs:63) */
+.vc[data-t=papier]{--tint:#f7f6f3e8;--inner:#e2dfd8;--outer:#0000001f;--card:#ffffffb3;--cline:#e2dfd8;--sub:#5e5b54;--acc:#2f5bd3;--r:6;--fg:#1c1b19}
+.vc::before,.vc::after{content:"";position:absolute;pointer-events:none;z-index:3}
+.vc::before{inset:0;border:1px solid var(--outer);border-radius:calc(var(--u)*18)}
+.vc::after{inset:1px;border:1px solid var(--inner);border-radius:calc(var(--u)*17)}
+.vc svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Effet « verre » du thème classique (MainWindow.ThemeFx.cs:119-138) : voile blanc 15 % en haut + reflet incliné de 20° (90 px) */
+.vc-fx{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.vc-fx i{position:absolute;display:block}
+.vc-fx .vo{inset:0;background:linear-gradient(#ffffff26,#fff0)}
+.vc-fx .rf{top:-50%;bottom:-50%;left:0;width:calc(var(--u)*90);background:linear-gradient(90deg,#fff0,#ffffff30,#fff0);transform:translateX(calc(var(--u)*-160)) rotate(20deg)}
+.vc[data-t=papier] .vc-fx{display:none}
+
+/* ===== En-tête (MainWindow.xaml:109-122) : marge 14/6/8, boutons 28x30 (SmallBtn), titre SemiBold 80 % ===== */
+.vc-h{position:relative;z-index:1;display:flex;align-items:center;margin:calc(var(--u)*6) calc(var(--u)*8) 0 calc(var(--u)*14);height:calc(var(--u)*30)}
+.vc-t{flex:1;min-width:0;font-weight:600;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-hh{font-weight:600;margin-right:calc(var(--u)*8);font-variant-numeric:tabular-nums}
+.vc-ib{display:grid;place-items:center;min-width:calc(var(--u)*28);height:calc(var(--u)*30);margin:0 calc(var(--u)*1);padding:0 calc(var(--u)*4);border-radius:calc(var(--u)*10)}
+.vc-ib svg{font-size:calc(var(--u)*12)}
+.vc-ib.x svg{font-size:calc(var(--u)*11)}
+
+/* ===== Boutons de widget (DockBtn : 40 px, marge 1, rayon 10, padding 8) ===== */
+.vc-bt{display:inline-flex;align-items:center;height:calc(var(--u)*40);min-width:calc(var(--u)*36);margin:0 calc(var(--u)*1);padding:0 calc(var(--u)*8);border-radius:calc(var(--u)*10);white-space:nowrap}
+.vc-bt>svg{font-size:calc(var(--u)*14);margin-right:calc(var(--u)*6)}
+.vc-bt.sm{height:calc(var(--u)*30);min-width:calc(var(--u)*28);padding:0 calc(var(--u)*4);justify-content:center}
+.vc-bt.sm>svg{font-size:calc(var(--u)*12);margin:0;opacity:.7}
+.vc-bt b{font-weight:600}
+.vc-bt .meteo{font-size:calc(var(--u)*15);margin-right:calc(var(--u)*5)}
+.vc-bt .l2{display:block;font-size:calc(var(--u)*10.5);opacity:.9;line-height:1.3}
+.vc-bt .hr{display:block;text-align:right}
+.vc-bt .hr small{display:block;font-size:calc(var(--u)*11);opacity:.85;font-weight:400}
+
+/* ===== Vue Miniature (Gaming par défaut, Settings.cs:23) : WrapPanel de 380 px, marge 40/10/10 (Utility.cs:23-24) ===== */
+.vc-wrap{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;margin:calc(var(--u)*4) calc(var(--u)*10) calc(var(--u)*10)}
+
+/* ===== Vue Développé (Pro par défaut, Settings.cs:230-231) : cartes sur 2 colonnes (Cards.cs:96-150), marge 50/10/10 ===== */
+.vc-dev{position:relative;z-index:1;margin:calc(var(--u)*14) calc(var(--u)*10) calc(var(--u)*10)}
+.vc-g{display:grid;grid-template-columns:1fr 1fr}
+.vc-c{margin:calc(var(--u)*3);padding:calc(var(--u)*8) calc(var(--u)*10);min-height:calc(var(--u)*78);min-width:0;border:1px solid var(--cline);border-radius:calc(var(--u)*var(--r));background:var(--card)}
+.vc-c small{display:block;font-size:calc(var(--u)*10);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-c strong{display:block;margin-top:calc(var(--u)*4);font:600 calc(var(--u)*24)/1.25 var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-c strong.m{font-size:calc(var(--u)*19)}.vc-c strong.p{font-size:calc(var(--u)*14)}
+.vc-c em{display:block;width:fit-content;max-width:100%;margin-top:calc(var(--u)*4);padding:calc(var(--u)*1) calc(var(--u)*8);border:1px solid var(--cline);border-radius:calc(var(--u)*10);
+  font:normal calc(var(--u)*10.5)/1.3 var(--ui);color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vc-j{display:block;height:calc(var(--u)*4);margin-top:calc(var(--u)*8);border-radius:calc(var(--u)*2);background:color-mix(in srgb,var(--fg) 20%,transparent);overflow:hidden}
+.vc-j i{display:block;height:100%;background:var(--acc);transform-origin:left;transform:scaleX(var(--v,.2));transition:transform .9s cubic-bezier(.22,1,.36,1)}
+.vc-btns{display:flex;flex-wrap:wrap;align-items:center;margin-top:calc(var(--u)*6)}
+
+/* ===== Bureau Windows (décor) : barre des tâches et horloge, là où s'ouvre le panneau ===== */
+.vc-tb{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*48);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*8);
+  background:#1c1e2ad9;border-top:1px solid #ffffff14;color:#e8e8ec;font:400 calc(var(--u)*12)/1.25 "Segoe UI Variable Text","Segoe UI",system-ui,Arial,sans-serif}
+.vc-tb i{display:block;width:calc(var(--u)*24);height:calc(var(--u)*24);border-radius:calc(var(--u)*6);background:#ffffff1f}
+.vc-tb i.d{display:grid;grid-template:1fr 1fr/1fr 1fr;gap:calc(var(--u)*2);padding:calc(var(--u)*3);background:none}
+.vc-tb i.d s{display:block;border-radius:calc(var(--u)*1.5);background:linear-gradient(135deg,#5fd0ff,#1a73e8)}
+.vc-tb .av{position:absolute;right:calc(var(--u)*98);width:calc(var(--u)*16);height:calc(var(--u)*16);border-radius:50%;background:#e15501;box-shadow:0 0 0 calc(var(--u)*2) #e1550155}
+.vc-tb time{position:absolute;right:calc(var(--u)*14);text-align:right;font-size:calc(var(--u)*11.5)}
+.vc-tb time b{display:block;font-weight:400}
+
+/* ===== Mouvement : entrée du panneau (Anim.cs : Rise, cascade), ralentie par --rk ; reflet du verre toutes les 9 s ===== */
+.ap-w{--rk:2.5}
+@keyframes vc-rise{from{transform:translateY(calc(var(--u)*16)) scale(.96)}}
+@keyframes vc-fade{from{opacity:0}}
+@keyframes vc-in{from{opacity:0;transform:translateY(calc(var(--u)*8))}}
+@keyframes vc-reflet{0%{transform:translateX(calc(var(--u)*-160)) rotate(20deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}24.4%,100%{transform:translateX(calc(var(--u)*440)) rotate(20deg)}}
+:is(.intro-on,.fx) .vc{animation:vc-rise calc(.26s*var(--rk)) cubic-bezier(.22,1,.36,1) backwards,vc-fade calc(.156s*var(--rk)) linear backwards}
+:is(.intro-on,.fx) .vc-g>.vc-c,:is(.intro-on,.fx) .vc-btns>.vc-bt{animation:vc-in calc(.2s*var(--rk)) cubic-bezier(.33,1,.68,1) calc((.04s + var(--i,0)*.015s)*var(--rk)) backwards}
+:is(.intro-on,.fx) .vc-fx .rf{animation:vc-reflet 9s 1s infinite}
+.vc-g>:nth-child(2){--i:1}.vc-g>:nth-child(3){--i:2}.vc-g>:nth-child(4){--i:3}.vc-g>:nth-child(5){--i:4}.vc-g>:nth-child(6){--i:5}
+.vc-btns>:nth-child(1){--i:6}.vc-btns>:nth-child(2){--i:7}.vc-btns>:nth-child(3){--i:8}.vc-btns>:nth-child(4){--i:9}
+.anim-off .vc,.anim-off .vc *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.vc,.vc *{animation:none!important;transition:none!important}}
+/* Miniature : panneau bas, le bureau est moins haut que pour la vue Développé */
+#pan-gaming .vc-bureau{min-height:calc(var(--u)*290)}
+
+/* ===== Aperçu Gaming : panneau « Miniature » repris de gaming.html (.panel, vue mini), avec les thèmes qui défilent ===== */
+@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(fonts/vt323-400.woff2) format("woff2")}
+#pan-gaming .vc-bureau{min-height:calc(var(--u)*290)}
+.vg{--panel:#1a0f0b;--line:#4a2a1e;--tx:#fff1e6;--sub:#e0b9a0;--ac:#ff7a2e;--blue:#ffb020;--r:10;
+  --fb:"Space Grotesk","Segoe UI",system-ui,sans-serif;--fm:"VT323",Consolas,monospace;
+  position:relative;z-index:1;width:calc(var(--u)*380);display:grid;gap:calc(var(--u)*12);padding:calc(var(--u)*12) calc(var(--u)*12) calc(var(--u)*10);overflow:hidden;
+  background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:calc(var(--u)*var(--r)*2);font:500 calc(var(--u)*12)/1.3 var(--fb);
+  box-shadow:0 30px 60px -20px #000c;transition:background-color .6s,border-color .6s,border-radius .6s,color .6s}
+.vg[data-t=cyberpunk]{--panel:#120b1e;--line:#3a2457;--tx:#fff;--sub:#c2a8e0;--ac:#fcee0a;--blue:#ff2e88;--r:4}
+.vg[data-t=neotokyo]{--panel:#0f1020;--line:#2e3256;--tx:#fff;--sub:#b3b8da;--ac:#3fe0d0;--blue:#ff4fa0;--r:6}
+.vg>*{position:relative;z-index:1}
+.vg>.vg-fx{position:absolute;z-index:0;inset:0;pointer-events:none;overflow:hidden}
+.vg-fx::before,.vg-fx::after{content:"";position:absolute}
+.vg-fx.fade{animation:vg-fade .8s}
+@keyframes vg-fade{from{opacity:0}}
+/* braise : lueur qui respire + points qui montent */
+.vg[data-t=braise] .vg-fx::after{inset:0;background:radial-gradient(ellipse at 50% 130%,#ff7a2e88,#0000 60%);animation:vg-breathe 1.1s ease-in-out infinite alternate}
+.vg[data-t=braise] .vg-fx::before{inset:0;background:radial-gradient(#ffb35a 1.5px,#0000 2.5px) 0 0/calc(var(--u)*34) calc(var(--u)*40),radial-gradient(#ff7a2a 1px,#0000 2px) calc(var(--u)*17) calc(var(--u)*20)/calc(var(--u)*34) calc(var(--u)*40);animation:vg-rise 4s linear infinite}
+@keyframes vg-breathe{to{opacity:.55}}
+@keyframes vg-rise{to{background-position:0 calc(var(--u)*-80),calc(var(--u)*17) calc(var(--u)*-60)}}
+/* cyberpunk : halo rose, liseré néon qui grésille, faisceau jaune */
+.vg[data-t=cyberpunk] .vg-fx{background:radial-gradient(ellipse at 50% 120%,#ff2e8840,#0000 55%)}
+.vg[data-t=cyberpunk] .vg-fx::after{inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ff2e88,inset 0 0 calc(var(--u)*26) #ff2e8866;animation:vg-neon 7s steps(1) infinite}
+.vg[data-t=cyberpunk] .vg-fx::before{left:0;right:0;top:0;height:42%;background:linear-gradient(#0000,#fcee0a1c 70%,#fcee0a55 72%,#0000 74%);animation:vg-beam 4.5s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes vg-neon{0%,70%,79%,100%{opacity:1}72%{opacity:.3}74%{opacity:.9}76%{opacity:.4}}
+@keyframes vg-beam{0%{transform:translateY(-100%)}35%,100%{transform:translateY(190%)}}
+/* néo-tokyo : pluie turquoise, enseigne rose */
+.vg[data-t=neotokyo] .vg-fx{background:linear-gradient(#0000 55%,#3fe0d026)}
+.vg[data-t=neotokyo] .vg-fx::before{inset:0;background:repeating-linear-gradient(104deg,#3fe0d000 0 18px,#3fe0d040 18px 19px) 0 0/200% 200%;animation:vg-rain .6s linear infinite}
+.vg[data-t=neotokyo] .vg-fx::after{content:"夜市";right:calc(var(--u)*86);top:calc(var(--u)*6);font:700 calc(var(--u)*24) var(--fb);color:#ff4fa0;text-shadow:0 0 10px #ff4fa0;opacity:.9;animation:vg-sign 6s steps(1) infinite}
+@keyframes vg-rain{to{background-position:-30px 120px}}
+@keyframes vg-sign{0%,68%,76%,100%{opacity:.9}70%{opacity:.2}72%{opacity:.8}74%{opacity:.3}}
+/* contenu (gaming.html, vue mini) */
+.vg-ic{width:calc(var(--u)*15);height:calc(var(--u)*15);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.vg-ic.big{width:calc(var(--u)*20);height:calc(var(--u)*20)}
+.vg-mh{display:flex;justify-content:space-between;align-items:center}
+.vg-mx{display:flex;gap:calc(var(--u)*14)}.vg-mx .pin{color:var(--ac)}
+.vg-mr{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*8) calc(var(--u)*9)}
+.vg-mi{display:inline-flex;align-items:center;gap:calc(var(--u)*4);white-space:nowrap}
+.vg-mi.two{display:block;font:calc(var(--u)*11)/1.25 var(--fm)}
+.vg-mi.bt{font:600 calc(var(--u)*12) var(--fm)}
+.vg-mc{display:flex;align-items:center;gap:calc(var(--u)*8);color:var(--sub)}
+.vg-mb{display:grid;gap:calc(var(--u)*4);width:calc(var(--u)*60)}
+.vg-mb i{display:flex;align-items:center;gap:calc(var(--u)*5);font:normal calc(var(--u)*11)/1 var(--fm);color:var(--sub)}
+.vg-mb b{flex:1;height:calc(var(--u)*4);border-radius:calc(var(--u)*2);background:var(--line);overflow:hidden}
+.vg-mb u{display:block;height:100%;background:var(--blue)}
+.vg-mb i+i u{background:var(--ac)}
+.vg-mb .b42{width:42%}.vg-mb .b18{width:18%}
+.vg-mp{font-size:calc(var(--u)*19);line-height:1;color:var(--sub)}
+/* mascotte pixel art (dessinée par hub.js d'après mascottes.js) */
+.vg-sp{display:inline-block;width:calc(var(--u)*34);height:calc(var(--u)*34)}
+.vg-sp canvas{width:100%;height:100%;image-rendering:pixelated;display:block;transition:opacity .5s}
+.vg-sp.sway{animation:vg-sway 3s ease-in-out infinite;transform-origin:50% 100%}
+.vg-sp.squish{animation:vg-squish 2s ease-in-out infinite;transform-origin:50% 100%}
+.vg-sp.bob{animation:vg-bob 2.4s ease-in-out infinite}
+.vg-sp.hop{animation:vg-hop 1.6s cubic-bezier(.3,0,.4,1) infinite}
+@keyframes vg-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes vg-squish{50%{transform:scale(1.08,.9)}}
+@keyframes vg-bob{50%{transform:translateY(-4px)}}
+@keyframes vg-hop{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-6px)}}
+.anim-off .vg,.anim-off .vg *{animation:none!important;transition:none!important}
+@media (prefers-reduced-motion:reduce){.vg,.vg *{animation:none!important;transition:none!important}}
+/* emblème du thème Papier (Companion.cs:66, Cards.cs:101) : blocs en encre, bloc plein en accent (fixé dans le symbole) */
+.vc .vc-em{width:calc(var(--u)*28);height:calc(var(--u)*28);margin-right:calc(var(--u)*6);color:#1C1B19;flex:none}

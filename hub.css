@@ -1,0 +1,178 @@
+/* Av0X Studio : accueil (index.html). S'ajoute à studio.css (palette, polices, .btn, .badge, .eyebrow).
+   Règle de ce fichier : tout mouvement est déclaré sous « html:not(.anim-off) » dans un bloc no-preference.
+   hub.js pose .anim-off si l'utilisateur réduit les animations ou les met en pause : la page reste alors statique et complète. */
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(fonts/barlow_condensed_semibold.ttf) format("truetype")}
+:root{--or:#ff8a4d;--braise:#ffb224;--ac-dk:#8a3300;--ease:cubic-bezier(.22,1,.36,1);
+  --fh:"Barlow Condensed","Space Grotesk","Segoe UI",system-ui,sans-serif;--fd:"Doto","Space Grotesk",monospace}
+/* délai de départ des animations : --base est posé par intro.js sur <html> (fin de l'intro) ; absent sans intro = 0 */
+.wrap{max-width:1120px}
+main>section.wrap{padding-block:36px}
+h2{text-align:center;margin-bottom:20px;font:700 clamp(1.7rem,5vw,2.4rem)/1.15 var(--fb)}
+h3{margin:0 0 6px;font:700 1.15rem/1.3 var(--fb)}
+.btn{min-height:44px;display:inline-flex;align-items:center}
+
+/* ===== Héros : le X peint, grand, derrière le texte ===== */
+.hero{position:relative;display:grid;align-items:center;overflow-x:clip;min-height:min(560px,calc(100svh - 120px));padding-block:24px}
+.hero>*{grid-area:1/1;min-width:0}
+.x-scene{position:relative;z-index:0;align-self:stretch;justify-self:center;display:grid;place-items:center;width:100%;--px:0;--py:0;touch-action:pan-y}
+.x-wrap{position:relative;display:grid;place-items:center}
+.x-glow{position:absolute;width:min(760px,150vw);aspect-ratio:1;background:radial-gradient(closest-side,#e155017a,#e1550144 30%,#e155011c 62%,#e1550000);
+  transform:translate3d(calc(var(--px)*-26px),calc(var(--py)*-20px),0);transition:transform .4s var(--ease)}
+.x-spot{position:absolute;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;
+  background:radial-gradient(closest-side,#ffb22466,#0000);opacity:0;transform:translate3d(var(--mx,50%),var(--my,50%),0);transition:opacity .3s;pointer-events:none}
+.x-scene.actif .x-spot{opacity:1}
+.x-ring{position:absolute;width:340px;height:340px;border:2px solid var(--ac);border-radius:50%;opacity:0;pointer-events:none}
+.x-fig{position:relative;width:min(112vw,460px);aspect-ratio:418/520;
+  transform:translate3d(calc(var(--px)*16px),calc(var(--py)*12px),0) rotate(calc(var(--px)*2.5deg));transition:transform .4s var(--ease)}
+.x-img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 36px #e1550150)}
+.x-contour{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.x-contour .trait{fill:none;stroke:#ff8a4d;stroke-width:1.5;stroke-opacity:.4}
+.x-contour .laser{fill:none;stroke:#ffd9a8;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:.14 1.2;stroke-dashoffset:1.2;opacity:0}
+.x-contour .tete{fill:#fff3dc;opacity:0}
+.x-contour.passe .laser,.x-contour.passe .tete{opacity:1}
+.etincelles{position:absolute;inset:0;pointer-events:none}
+.etincelles i{position:absolute;width:3px;height:3px;margin:-1.5px;border-radius:50%;background:var(--c,#ffb224);box-shadow:0 0 6px var(--c,#ffb224);opacity:0}
+.braises{position:absolute;inset:0;overflow:hidden;pointer-events:none;--rise:400px}
+.braises i{position:absolute;bottom:6%;left:var(--x);width:var(--t);height:var(--t);border-radius:50%;background:var(--c);box-shadow:0 0 8px 1px var(--c);opacity:0}
+.hero-txt{position:relative;z-index:1;text-align:center;padding:20px 4px}
+/* voile sombre derrière le texte : garde le contraste AA sur le X (jamais en dessous de ~85 % de noir au centre) */
+.hero-txt::before{content:"";position:absolute;inset:-14% -8%;z-index:-1;background:radial-gradient(closest-side,#0a0908e6 55%,#0a090800);pointer-events:none}
+.accroche{font:600 clamp(2.4rem,10vw,4.2rem)/1 var(--fh);margin:6px 0 0}
+.accroche span{display:block;color:var(--or)}
+.hero .lead{margin:16px auto 20px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 12px;margin:0}
+.btn-grand{padding:13px 24px;font-size:1.05rem;box-shadow:inset 0 -6px 0 var(--ac-dk),inset 0 3px 0 #fff3;transition:transform .08s,box-shadow .08s,filter .2s}
+.btn-grand:active{transform:translateY(4px);box-shadow:inset 0 -2px 0 var(--ac-dk),inset 0 3px 0 #fff3}
+.lien-sec{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+
+/* ===== Vitrines ===== */
+.vit{position:relative;display:grid;gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 18px;margin-top:22px;overflow:hidden;min-width:0}
+.vit::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 88% 12%,#e1550124,#0000 70%);pointer-events:none}
+.vit>*{position:relative;min-width:0}
+.vit-txt{text-align:center}
+.vit-txt p{margin:8px 0}
+.vit .wordmark{width:min(240px,70%)}
+.vit .actions{margin-top:16px}
+.vit .eyebrow{margin-top:4px}
+.chiffres{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chiffres li{background:#0a0908aa;border:1px solid var(--line);border-radius:12px;padding:10px 6px;color:var(--sub);font-size:.82rem;line-height:1.3;text-align:center}
+.chiffres b{display:block;font:600 2.3rem/1.05 var(--fh);color:var(--or);font-variant-numeric:tabular-nums}
+.vit-vis{display:grid;place-items:center;min-height:280px}
+
+/* Core : reconstitution de l'appli (vitrine-core.css, valeurs d'exemple). Ici seulement le cadre et la bascule Gaming / Pro. */
+.sprite{position:absolute}
+.vit-core .vit-vis::before{content:"";position:absolute;inset:-8% -4%;background:url(images/intro/x.webp) center/auto 100% no-repeat;opacity:.16}
+.pan{position:relative;width:min(460px,100%)}
+.pan .ap-w{width:100%;margin:0}
+.pan .ap-w[hidden],.pan-ed[hidden]{display:none}
+.pan-ed{display:flex;gap:6px;margin-bottom:12px}
+.pan-ed button{flex:1;min-height:44px;background:none;color:var(--sub);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.pan-ed button[aria-pressed=true]{color:#17140a;background:var(--ac);border-color:var(--ac)}
+.pan-ed button:hover:not([aria-pressed=true]){color:var(--tx);border-color:var(--ac)}
+.pan-note{margin:10px 0 0;color:var(--sub);font-size:.75rem;text-align:center}
+/* Impact : cible en fond + téléphones en éventail */
+.vit-impact .vit-vis{min-height:340px}
+.mini-cible{position:absolute;width:min(300px,86%);height:auto;opacity:.9;overflow:visible}
+.mini-cible .r{fill:none;stroke:#f4efea;stroke-opacity:.45;stroke-width:1.5}
+.mini-cible .dash{fill:none;stroke:var(--ac);stroke-width:1.5;stroke-dasharray:3 9}
+.mini-cible .tour,.mini-cible .imp{transform-box:fill-box;transform-origin:center}
+.mini-cible .trou{fill:#0a0908;stroke:var(--ac);stroke-width:2.5}
+.mini-cible .onde{fill:none;stroke:var(--ac);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+.tels{position:relative;display:flex;justify-content:center;align-items:flex-end;width:100%}
+.tel-m{flex:0 0 min(34%,150px);margin:0 -4%;transform:var(--pose);transition:transform .35s var(--ease)}
+.tel-m.g{--pose:translateY(18px) rotate(-6deg)}
+.tel-m.c{--pose:translateY(-6px) scale(1.1);z-index:2}
+.tel-m.d{--pose:translateY(18px) rotate(6deg)}
+.tel-m:hover{transform:translateY(-12px) scale(1.05);z-index:3}
+.tel-m .ecran{border:5px solid #2e2824;border-radius:22px;background:#000;overflow:hidden;aspect-ratio:1/2;box-shadow:0 24px 36px -16px #000,0 0 0 1px #0008}
+.tel-m img{display:block;width:100%;height:auto}
+
+/* ===== Le studio ===== */
+.studio-liste{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.studio-liste li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:border-color .2s,transform .2s}
+.studio-liste li:hover{border-color:var(--ac);transform:translateY(-3px)}
+.studio-liste p{margin:0;color:var(--sub)}
+.idx{display:block;font:900 2.4rem/1 var(--fd);color:var(--ac);margin-bottom:8px}
+
+/* ===== Nouveautés ===== */
+.tl{list-style:none;margin:0 auto;padding:0 0 0 26px;max-width:760px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 14px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-36px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--bg),0 0 14px var(--ac)}
+.tl time{display:block;color:var(--or);font-weight:700;font-size:.9rem;letter-spacing:.04em}
+.tl p{margin:0;color:var(--sub)}
+.tag{display:inline-block;padding:1px 10px;margin-right:6px;border:1px solid var(--braise);color:var(--braise);border-radius:99px;font-size:.8rem;font-weight:700;vertical-align:2px}
+.tag-core{border-color:var(--or);color:var(--or)}
+
+footer .anim-toggle{min-height:44px;padding:8px 16px;background:none;color:var(--sub);border:1px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
+footer .anim-toggle:hover{color:var(--tx);border-color:var(--ac)}
+
+/* ===== Mouvement (jamais si « réduire les animations » ou pause) ===== */
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  /* arrivée du héros : chevauchée, le X d'abord (poids), le texte ensuite */
+  html:not(.anim-off) .x-scene{animation:x-arrive 1.1s var(--ease) both;animation-delay:var(--base,0s)}
+  html:not(.anim-off) .arr{animation:arrive .7s var(--ease) both;animation-delay:calc(var(--base,0s) + .25s + var(--i,0)*.09s)}
+  .arr:nth-child(2){--i:1}.arr:nth-child(3){--i:2}.arr:nth-child(4){--i:3}
+  html:not(.anim-off) .x-wrap{animation:flotte 7s ease-in-out infinite}
+  html:not(.anim-off) .x-glow{animation:respire 8s ease-in-out infinite}
+  html:not(.anim-off) .x-scene.pulse .x-ring{animation:onde-x .9s ease-out}
+  html:not(.anim-off) .braises i{animation:monte var(--d) linear infinite;animation-delay:var(--dl)}
+  html:not(.anim-off) .braises.pause i{animation-play-state:paused}
+  html:not(.anim-off) .mini-cible .tour{animation:tourne 40s linear infinite}
+  html:not(.anim-off) .mini-cible .imp{animation:tir 7s ease-out infinite both}
+  html:not(.anim-off) .mini-cible .i2,html:not(.anim-off) .mini-cible .i2 .onde{animation-delay:.9s}
+  html:not(.anim-off) .mini-cible .i3,html:not(.anim-off) .mini-cible .i3 .onde{animation-delay:1.8s}
+  html:not(.anim-off) .mini-cible .onde{animation:onde 7s ease-out infinite}
+  /* apparition au défilement : seulement si hub.js a posé .rev-on (JS actif, animations permises) */
+  html.rev-on .rev{opacity:0;transform:translateY(22px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  html.rev-on .rev.vu{opacity:1;transform:none}
+  html.rev-on .tl .rev{transform:translateX(-18px)}
+  html.rev-on .tl .rev.vu{transform:none}
+  html.rev-on .vit .tel-m{opacity:0;transform:translateY(70px)}
+  html.rev-on .vit.vu .tel-m{opacity:1;transform:var(--pose);transition:opacity .6s var(--ease),transform .8s var(--ease)}
+  html.rev-on .vit.vu .tel-m.c{transition-delay:.15s}
+  html.rev-on .vit.vu .tel-m.d{transition-delay:.3s}
+  html.rev-on .vit.vu .tel-m:hover{transform:translateY(-12px) scale(1.05);transition-delay:0s;transition-duration:.35s}
+  html.rev-on .studio-liste .rev.vu:hover{transform:translateY(-3px)}
+}
+@keyframes x-arrive{from{opacity:0;transform:scale(.8) rotate(-4deg)}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}}
+@keyframes flotte{50%{transform:translateY(-8px)}}
+@keyframes respire{50%{opacity:.55;transform:scale(1.12)}}
+@keyframes onde-x{from{opacity:.8;transform:scale(.6)}to{opacity:0;transform:scale(2.2)}}
+@keyframes monte{0%{opacity:0;transform:translate3d(0,0,0)}12%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),calc(-1*var(--rise)),0) scale(.4)}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes tir{0%,4%{opacity:0;transform:scale(2)}9%{opacity:1;transform:scale(.9)}12%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}
+@keyframes onde{0%,4%{opacity:0;transform:scale(.6)}6%{opacity:.9}20%{opacity:0;transform:scale(5)}100%{opacity:0;transform:scale(5)}}
+.anim-off .braises{display:none}
+
+/* ===== Écrans larges ===== */
+@media (min-width:600px){
+  .studio-liste{grid-template-columns:1fr 1fr}
+  .chiffres li{font-size:.9rem;padding:12px 10px}
+}
+@media (min-width:900px){
+  .hero{min-height:min(660px,calc(100svh - 110px))}
+  .hero-txt{text-align:left;max-width:560px;justify-self:start}
+  .hero-txt::before{inset:-10% -22% -10% -12%;background:radial-gradient(closest-side at 40% 50%,#0a0908ee 50%,#0a090800)}
+  .hero .lead{margin-left:0;text-align:left}
+  .actions{justify-content:flex-start}
+  .x-scene{justify-self:end;width:64%}
+  .x-fig{width:min(46vw,560px)}
+  .braises{--rise:520px}
+  .vit{grid-template-columns:1fr 1fr;padding:36px 40px;gap:40px}
+  .vit-txt{text-align:left}
+  .vit .wordmark{margin-left:0}
+  .vit .actions{justify-content:flex-start}
+  .vit.inv .vit-vis{order:-1}
+  .studio-liste{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width:1400px){.x-fig{width:600px}}
+@media (max-width:420px){.chiffres{gap:6px}.chiffres b{font-size:2rem}.tel-m .ecran{border-width:4px;border-radius:16px}}
+/* étincelles du laser (créées par hub.js) : déplacement et fondu seulement */
+@keyframes etincelle{from{opacity:1;transform:translate3d(0,0,0)}to{opacity:0;transform:translate3d(var(--dx),var(--dy),0) scale(.3)}}
+.etincelles i{animation:etincelle var(--d,.5s) ease-out forwards}
+@media (max-width:899px){.x-img{opacity:.62}.hero-txt::before{background:radial-gradient(closest-side,#0a0908c4 45%,#0a090800)}.hero-txt :is(.eyebrow,.accroche,.lead){text-shadow:0 1px 8px #0a0908,0 0 2px #0a0908}}
+/* Surtitre du héros en orange clair : #e15501 trop faible sur la lueur du X (vérif. 16/12) */
+.hero-txt .eyebrow{color:var(--or)}

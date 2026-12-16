@@ -24,33 +24,209 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-400.woff2" crossorigin>
 <link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="vitrine-core.css">
+<link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="intro.css">
+<link rel="preload" as="image" href="images/logo-studio-blanc.webp">
+<link rel="preload" as="image" href="images/intro/x.webp">
+<script src="intro.js"></script>
+<script src="mascottes.js" defer></script>
+<script src="hub.js"></script>
 </head>
 <body>
+<div class="splash" aria-hidden="true">
+  <div class="sp-logo"><img src="images/logo-studio-blanc.webp" width="640" height="362" alt=""></div>
+  <div class="sp-scene">
+    <div class="sp-halo"></div>
+    <img src="images/intro/x.webp" width="418" height="520" alt="">
+  </div>
+  <canvas class="sp-fx"></canvas>
+</div>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-vue" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-outils" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-minuteur" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h3"/></symbol>
+  <symbol id="i-convertir" viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></symbol>
+  <symbol id="i-jeux" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/></symbol>
+  <symbol id="i-agrandir" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-nuage" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.2 4.4 4.4 0 0 1 17.5 18z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="module" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="4" width="7" height="7" rx="1.75"/><rect x="4" y="13" width="7" height="7" rx="1.75"/><rect x="13" y="13" width="7" height="7" rx="1.75"/></g><rect x="13" y="4" width="7" height="7" rx="1.75" fill="#2F5BD3"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-ampoule" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+</defs></svg>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="wrap"><h1><img class="wordmark" src="images/logo-studio-blanc.webp" width="640" height="362" alt="Av0X Studio"></h1></header>
-<main class="wrap" id="main">
-  <p class="lead">L'atelier derrière deux projets faits maison, nés de besoins réels : un panneau de widgets pour le PC, et une appli pour le tir sportif. Gratuits, sans pub, sans compte, sans traceur sur ce site.</p>
-  <img class="banner" src="images/studio-hero.webp" width="1200" height="514" alt="Av0X Studio : à gauche des widgets sur fond clair, à droite un grand X orange sur fond sombre">
-  <div class="cards">
-    <article class="card">
-      <img class="wordmark" src="images/logo-core-blanc.webp" width="640" height="363" alt="" loading="lazy">
-      <p class="eyebrow">Windows 10 et 11</p>
-      <h2>Av0X Core</h2>
-      <p>Ton PC en un coup d'œil : un panneau de widgets près de l'horloge. Deux versions, Gaming et Pro. <span class="badge">BÊTA</span></p>
-      <a class="btn" href="core.html">Découvrir Av0X Core</a>
-    </article>
-    <article class="card">
-      <img class="wordmark" src="images/logo-impact-blanc.webp" width="640" height="360" alt="" loading="lazy">
-      <p class="eyebrow">Android · tir à 10, 25 et 50 m</p>
-      <h2>Av0X Impact</h2>
-      <p>Relever tes cartons de tir et suivre ta progression. <span class="badge">BÊTA</span></p>
-      <a class="btn" href="impact.html">Découvrir Av0X Impact</a>
-    </article>
+<main id="main">
+
+<section class="wrap hero" aria-label="Présentation du studio">
+  <div class="x-scene" id="xScene">
+    <div class="braises" aria-hidden="true"></div>
+    <div class="x-spot" aria-hidden="true"></div>
+    <div class="x-wrap">
+      <div class="x-glow" aria-hidden="true"></div>
+      <span class="x-ring" aria-hidden="true"></span>
+      <div class="x-fig">
+        <img class="x-img" src="images/intro/x.webp" width="418" height="520" alt="">
+        <!-- Contour du X (tracé potrace de l'image, même repère 418x520) : discret en permanence, le laser le parcourt de temps en temps -->
+        <svg class="x-contour" viewBox="0 0 418 520" aria-hidden="true" focusable="false"><g transform="translate(0 520) scale(1 -1)">
+          <path class="trait" pathLength="1" d="M392 504 c-2 -3 -7 -8 -11 -12 -3 -5 -9 -11 -12 -15 -8 -8 -22 -25 -30 -34 -11 -14 -16 -17 -16 -12 0 3 -2 2 -7 -5 -11 -12 -23 -26 -24 -26 -1 0 -2 -1 -2 -3 -3 -7 -16 -19 -19 -17 0 1 1 3 2 5 3 6 1 5 -7 -4 -13 -14 -35 -43 -39 -49 -2 -5 -7 -11 -9 -11 -1 0 -9 10 -13 17 -2 4 -5 8 -7 10 -2 3 -6 8 -9 12 -7 9 -9 12 -11 12 -1 0 -1 -2 5 -11 8 -13 4 -11 -8 5 -16 20 -20 26 -16 27 2 1 3 4 1 6 -1 1 -2 1 -4 -1 -1 -1 -1 -1 -4 2 -11 13 -14 8 -3 -6 11 -15 16 -22 13 -22 -2 0 -8 7 -11 11 -4 8 -14 17 -12 11 0 -1 2 -5 4 -9 3 -7 3 -7 -1 -4 -2 2 -3 2 -4 1 0 -1 -3 -1 -5 0 -2 2 -7 0 -7 -3 0 -2 -1 -3 -1 -3 -2 -1 1 -8 4 -12 2 -2 4 -4 5 -6 2 -4 12 -18 17 -25 3 -4 8 -12 8 -14 0 0 -1 0 -2 1 -3 1 1 -8 8 -16 9 -11 16 -26 10 -20 -3 3 -5 0 -4 -7 0 -8 -2 -13 -7 -11 -4 1 -23 1 -23 0 0 -1 4 -3 8 -4 8 -3 10 -5 6 -5 -7 0 -7 -6 0 -7 4 -1 5 -2 4 -4 0 -1 -1 -2 -2 -1 -1 0 -2 0 -2 -1 0 -1 1 -2 2 -2 3 0 1 -6 -5 -13 -4 -3 -7 -7 -7 -9 -2 -4 -12 -14 -13 -12 -4 4 -11 0 -8 -5 3 -4 -4 -17 -9 -17 -2 0 -2 -1 -3 -3 0 -2 -1 -3 -2 -3 -3 0 -5 -3 -5 -7 1 -3 1 -5 -1 -7 -1 -2 -3 -5 -4 -7 -2 -2 -5 -7 -8 -10 -6 -6 -8 -10 -6 -11 3 -2 -2 -12 -8 -15 -2 0 -3 -2 -3 -3 0 -1 -2 -4 -4 -7 -3 -3 -5 -5 -5 -6 0 -1 -1 -3 -3 -4 -4 -4 -10 -16 -8 -17 2 -1 -3 -9 -8 -15 -2 -3 -5 -6 -6 -8 -1 -3 -5 -9 -10 -15 -8 -12 -19 -29 -18 -30 1 0 17 17 25 28 2 3 7 9 9 12 3 3 7 8 9 11 2 4 5 6 6 6 2 0 8 6 14 15 4 6 5 8 10 10 3 1 7 4 10 7 3 4 5 6 7 6 1 0 5 3 11 10 10 11 12 13 7 6 -3 -4 -4 -6 -2 -7 1 -1 19 16 22 21 1 3 3 4 3 2 0 -1 -3 -6 -4 -7 -2 -1 -2 -2 -1 -4 0 -3 0 -3 -2 -3 -2 0 -2 -1 -1 -3 1 -1 1 -1 4 1 2 3 3 3 6 3 3 -1 5 1 3 5 0 1 1 3 2 5 1 1 2 3 2 3 0 1 4 6 10 12 5 6 11 14 13 17 3 2 6 6 7 8 2 2 3 3 4 3 2 -1 2 0 1 2 0 3 3 9 13 22 2 3 7 9 10 14 7 10 8 10 14 2 5 -8 5 -8 1 -11 -4 -2 -6 -7 -2 -7 3 0 8 2 8 4 0 1 4 -3 18 -22 3 -5 13 -18 19 -26 2 -3 4 -5 5 -5 1 0 1 1 0 3 -1 1 -10 18 -10 18 1 0 3 -3 6 -6 7 -10 23 -25 24 -24 2 0 16 -13 16 -15 0 -1 13 -17 23 -27 4 -4 15 -19 26 -32 17 -24 25 -33 26 -33 1 2 -3 10 -10 20 -4 6 -11 15 -14 21 -3 6 -10 15 -13 20 -13 18 -15 21 -10 22 2 0 4 -1 10 -10 16 -23 25 -26 9 -3 -3 6 -8 12 -9 14 -2 2 -3 4 -3 5 0 4 -2 9 -5 10 -4 3 -15 16 -19 24 -2 3 -5 8 -7 10 -4 6 1 8 6 2 1 -1 3 -4 4 -5 2 -2 4 -3 4 -1 0 0 -4 7 -8 14 -6 9 -8 14 -8 17 0 2 -1 3 -2 4 -1 1 -1 1 0 3 1 2 1 9 -1 11 0 2 -5 -3 -4 -5 1 -3 -6 -1 -8 3 -1 2 -3 5 -5 6 -2 2 -3 5 -4 7 -1 3 -3 5 -6 8 -8 7 -12 13 -9 17 3 2 4 6 2 7 -2 2 -1 5 2 7 2 1 3 2 3 3 0 1 -1 1 -3 -1 -5 -2 -6 -3 -9 0 -2 2 -2 2 -4 0 -4 -2 -11 1 -11 5 0 3 6 9 12 14 3 2 8 7 11 11 3 3 8 10 12 14 15 14 27 30 20 26 -3 -2 -2 0 2 5 2 2 5 5 7 7 1 3 5 7 7 10 6 7 6 9 2 9 -8 1 -5 8 14 32 7 9 14 18 15 21 2 3 4 6 6 7 8 5 10 10 4 9 -4 0 -6 -1 -6 -5 -1 -3 -8 -11 -9 -11 -1 0 -2 -1 -3 -1 -1 -1 -2 -2 -3 -2 -2 0 -6 -2 -11 -6 -8 -7 0 6 16 25 10 12 21 25 26 32 1 3 5 8 8 13 3 4 8 10 10 13 5 7 5 9 -1 4z"/><path class="laser" id="xLaser" pathLength="1" d="M392 504 c-2 -3 -7 -8 -11 -12 -3 -5 -9 -11 -12 -15 -8 -8 -22 -25 -30 -34 -11 -14 -16 -17 -16 -12 0 3 -2 2 -7 -5 -11 -12 -23 -26 -24 -26 -1 0 -2 -1 -2 -3 -3 -7 -16 -19 -19 -17 0 1 1 3 2 5 3 6 1 5 -7 -4 -13 -14 -35 -43 -39 -49 -2 -5 -7 -11 -9 -11 -1 0 -9 10 -13 17 -2 4 -5 8 -7 10 -2 3 -6 8 -9 12 -7 9 -9 12 -11 12 -1 0 -1 -2 5 -11 8 -13 4 -11 -8 5 -16 20 -20 26 -16 27 2 1 3 4 1 6 -1 1 -2 1 -4 -1 -1 -1 -1 -1 -4 2 -11 13 -14 8 -3 -6 11 -15 16 -22 13 -22 -2 0 -8 7 -11 11 -4 8 -14 17 -12 11 0 -1 2 -5 4 -9 3 -7 3 -7 -1 -4 -2 2 -3 2 -4 1 0 -1 -3 -1 -5 0 -2 2 -7 0 -7 -3 0 -2 -1 -3 -1 -3 -2 -1 1 -8 4 -12 2 -2 4 -4 5 -6 2 -4 12 -18 17 -25 3 -4 8 -12 8 -14 0 0 -1 0 -2 1 -3 1 1 -8 8 -16 9 -11 16 -26 10 -20 -3 3 -5 0 -4 -7 0 -8 -2 -13 -7 -11 -4 1 -23 1 -23 0 0 -1 4 -3 8 -4 8 -3 10 -5 6 -5 -7 0 -7 -6 0 -7 4 -1 5 -2 4 -4 0 -1 -1 -2 -2 -1 -1 0 -2 0 -2 -1 0 -1 1 -2 2 -2 3 0 1 -6 -5 -13 -4 -3 -7 -7 -7 -9 -2 -4 -12 -14 -13 -12 -4 4 -11 0 -8 -5 3 -4 -4 -17 -9 -17 -2 0 -2 -1 -3 -3 0 -2 -1 -3 -2 -3 -3 0 -5 -3 -5 -7 1 -3 1 -5 -1 -7 -1 -2 -3 -5 -4 -7 -2 -2 -5 -7 -8 -10 -6 -6 -8 -10 -6 -11 3 -2 -2 -12 -8 -15 -2 0 -3 -2 -3 -3 0 -1 -2 -4 -4 -7 -3 -3 -5 -5 -5 -6 0 -1 -1 -3 -3 -4 -4 -4 -10 -16 -8 -17 2 -1 -3 -9 -8 -15 -2 -3 -5 -6 -6 -8 -1 -3 -5 -9 -10 -15 -8 -12 -19 -29 -18 -30 1 0 17 17 25 28 2 3 7 9 9 12 3 3 7 8 9 11 2 4 5 6 6 6 2 0 8 6 14 15 4 6 5 8 10 10 3 1 7 4 10 7 3 4 5 6 7 6 1 0 5 3 11 10 10 11 12 13 7 6 -3 -4 -4 -6 -2 -7 1 -1 19 16 22 21 1 3 3 4 3 2 0 -1 -3 -6 -4 -7 -2 -1 -2 -2 -1 -4 0 -3 0 -3 -2 -3 -2 0 -2 -1 -1 -3 1 -1 1 -1 4 1 2 3 3 3 6 3 3 -1 5 1 3 5 0 1 1 3 2 5 1 1 2 3 2 3 0 1 4 6 10 12 5 6 11 14 13 17 3 2 6 6 7 8 2 2 3 3 4 3 2 -1 2 0 1 2 0 3 3 9 13 22 2 3 7 9 10 14 7 10 8 10 14 2 5 -8 5 -8 1 -11 -4 -2 -6 -7 -2 -7 3 0 8 2 8 4 0 1 4 -3 18 -22 3 -5 13 -18 19 -26 2 -3 4 -5 5 -5 1 0 1 1 0 3 -1 1 -10 18 -10 18 1 0 3 -3 6 -6 7 -10 23 -25 24 -24 2 0 16 -13 16 -15 0 -1 13 -17 23 -27 4 -4 15 -19 26 -32 17 -24 25 -33 26 -33 1 2 -3 10 -10 20 -4 6 -11 15 -14 21 -3 6 -10 15 -13 20 -13 18 -15 21 -10 22 2 0 4 -1 10 -10 16 -23 25 -26 9 -3 -3 6 -8 12 -9 14 -2 2 -3 4 -3 5 0 4 -2 9 -5 10 -4 3 -15 16 -19 24 -2 3 -5 8 -7 10 -4 6 1 8 6 2 1 -1 3 -4 4 -5 2 -2 4 -3 4 -1 0 0 -4 7 -8 14 -6 9 -8 14 -8 17 0 2 -1 3 -2 4 -1 1 -1 1 0 3 1 2 1 9 -1 11 0 2 -5 -3 -4 -5 1 -3 -6 -1 -8 3 -1 2 -3 5 -5 6 -2 2 -3 5 -4 7 -1 3 -3 5 -6 8 -8 7 -12 13 -9 17 3 2 4 6 2 7 -2 2 -1 5 2 7 2 1 3 2 3 3 0 1 -1 1 -3 -1 -5 -2 -6 -3 -9 0 -2 2 -2 2 -4 0 -4 -2 -11 1 -11 5 0 3 6 9 12 14 3 2 8 7 11 11 3 3 8 10 12 14 15 14 27 30 20 26 -3 -2 -2 0 2 5 2 2 5 5 7 7 1 3 5 7 7 10 6 7 6 9 2 9 -8 1 -5 8 14 32 7 9 14 18 15 21 2 3 4 6 6 7 8 5 10 10 4 9 -4 0 -6 -1 -6 -5 -1 -3 -8 -11 -9 -11 -1 0 -2 -1 -3 -1 -1 -1 -2 -2 -3 -2 -2 0 -6 -2 -11 -6 -8 -7 0 6 16 25 10 12 21 25 26 32 1 3 5 8 8 13 3 4 8 10 10 13 5 7 5 9 -1 4z"/><circle class="tete" r="4"/></g></svg>
+        <span class="etincelles" aria-hidden="true"></span>
+      </div>
+    </div>
   </div>
+  <div class="hero-txt">
+    <p class="eyebrow arr">Av0X Studio · version bêta</p>
+    <p class="accroche arr">Faits maison.<span>Nés de vrais besoins.</span></p>
+    <p class="lead arr">L'atelier derrière deux projets faits maison, nés de besoins réels&nbsp;: un panneau de widgets pour le PC, et une appli pour le tir sportif. Gratuits, sans pub, sans compte, sans traceur sur ce site.</p>
+    <p class="actions arr">
+      <a class="btn btn-grand" href="core.html">Av0X Core</a>
+      <a class="btn btn-grand" href="impact.html">Av0X Impact</a>
+      <a class="lien-sec" href="#nouveautes">Les nouveautés</a>
+    </p>
+  </div>
+</section>
+
+<section class="wrap" id="projets" aria-labelledby="t-projets">
+  <h2 id="t-projets" class="rev">Deux projets</h2>
+
+  <article class="vit vit-core rev">
+    <div class="vit-txt">
+      <h3><img class="wordmark" src="images/logo-core-blanc.webp" width="640" height="363" alt="Av0X Core" loading="lazy"></h3>
+      <p class="eyebrow">Windows 10 et 11 · <span class="badge">BÊTA</span></p>
+      <p>Ton PC en un coup d'œil : un panneau de widgets près de l'horloge. Deux versions, Gaming pour jouer et Pro pour travailler.</p>
+      <ul class="chiffres" aria-label="En bref">
+        <li><b data-n="2">2</b> versions : Gaming et Pro</li>
+        <li><b data-n="58">58</b> mascottes en version Gaming</li>
+        <li><b>0</b> compte à créer</li>
+      </ul>
+      <p class="actions"><a class="btn btn-grand" href="core.html">Découvrir Av0X Core</a></p>
+    </div>
+    <div class="vit-vis">
+      <div class="pan" id="pan" role="group" aria-label="Aperçu du panneau Av0X Core, reconstitué d'après son code, valeurs d'exemple">
+        <div class="pan-ed" id="panEd" hidden>
+          <button type="button" data-ed="gaming" aria-pressed="true">Gaming</button>
+          <button type="button" data-ed="pro" aria-pressed="false">Pro</button>
+        </div>
+        <!-- Aperçus décoratifs, reconstitués d'après le code WPF (vitrine-core.css). Gaming : thème Classique, vue Miniature (réglages par défaut). Pro : thème Papier, vue Développé (réglages par défaut). -->
+        <div class="ap-w" id="pan-gaming">
+          <div class="vc-bureau" aria-hidden="true">
+            <div class="vg" id="vg" data-t="braise">
+              <span class="vg-fx" aria-hidden="true"></span>
+              <div class="vg-mh"><span class="vg-mt">Av0X Core</span><span class="vg-mx"><svg class="vg-ic pin"><use href="#i-pin"/></svg><svg class="vg-ic"><use href="#i-x"/></svg></span></div>
+              <div class="vg-mr">
+                <span class="vg-sp" id="vgMascot"></span>
+                <svg class="vg-ic"><use href="#i-nuage"/></svg><span class="vg-mi">12°</span>
+                <span class="vg-mc">Claude<span class="vg-mb"><i>5 h<b><u class="b42"></u></b></i><i>7 j<b><u class="b18"></u></b></i></span></span>
+                <span class="vg-mi"><svg class="vg-ic"><use href="#i-horloge"/></svg>3 h 05</span>
+              </div>
+              <div class="vg-mr">
+                <svg class="vg-ic big"><use href="#i-ampoule"/></svg>
+                <span class="vg-mi two">CPU <span data-live="cpu">16 %</span><br>RAM <span data-live="ram">36 %</span></span>
+                <span class="vg-mi two">↓ 3 Ko/s<br>↑ 0 Ko/s</span>
+                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-outils"/></svg>Outils</span>
+                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-jeux"/></svg>Jeux</span>
+                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-eclair"/></svg>Mode jeu</span>
+              </div>
+              <span class="vg-mp">+</span>
+            </div>
+            <div class="vc-tb"><i class="d"><s></s><s></s><s></s><s></s></i><i></i><i></i><i></i><span class="av"></span><time>14:32<b>16/12/2026</b></time></div>
+          </div>
+        </div>
+        <div class="ap-w" id="pan-pro" hidden>
+          <div class="vc-bureau" aria-hidden="true">
+            <div class="vc" data-t="papier">
+              <div class="vc-h"><svg class="vc-em" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#module"/></svg><span class="vc-t">Av0X Core Pro</span><b class="vc-hh">14:32</b><span class="vc-ib"><svg><use href="#i-agrandir"/></svg></span><span class="vc-ib"><svg><use href="#i-pin"/></svg></span><span class="vc-ib x"><svg><use href="#i-x"/></svg></span></div>
+              <div class="vc-dev">
+                <div class="vc-g">
+                  <div class="vc-c"><small>RÉUNION</small><strong>15:00</strong><em>Point d'équipe</em></div>
+                  <div class="vc-c"><small>PROCESSEUR</small><strong data-live="cpu">16 %</strong><span class="vc-j"><i data-gauge="cpu"></i></span></div>
+                  <div class="vc-c"><small>MÉMOIRE</small><strong data-live="ram">36 %</strong><span class="vc-j"><i data-gauge="ram"></i></span></div>
+                  <div class="vc-c"><small>FUSEAUX</small><strong class="p">New York 08:32</strong><em>Paris 14:32 · Tokyo 22:32</em></div>
+                  <div class="vc-c"><small>HEURE DORÉE</small><strong class="p">08:41 - 16:56</strong><em>dorée 16:06 à 16:56</em></div>
+                  <div class="vc-c"><small>SUIVI DU TEMPS</small><strong class="m">1:12:00</strong><em>Projet · en cours</em></div>
+                </div>
+                <div class="vc-btns">
+                  <span class="vc-bt"><svg><use href="#i-outils"/></svg>Outils</span>
+                  <span class="vc-bt"><svg><use href="#i-notes"/></svg>Notes</span>
+                  <span class="vc-bt"><svg><use href="#i-convertir"/></svg>Convertir</span>
+                  <span class="vc-bt sm"><svg><use href="#i-plus"/></svg></span>
+                </div>
+              </div>
+            </div>
+            <div class="vc-tb"><i class="d"><s></s><s></s><s></s><s></s></i><i></i><i></i><i></i><span class="av"></span><time>14:32<b>16/12/2026</b></time></div>
+          </div>
+        </div>
+        <p class="pan-note">Reconstitution de l'appli d'après son code, valeurs d'exemple</p>
+      </div>
+    </div>
+  </article>
+
+  <article class="vit vit-impact inv rev">
+    <div class="vit-txt">
+      <h3><img class="wordmark" src="images/logo-impact-blanc.webp" width="640" height="360" alt="Av0X Impact" loading="lazy"></h3>
+      <p class="eyebrow">Android · tir à 10, 25 et 50 m · <span class="badge">BÊTA</span></p>
+      <p>Relever tes cartons de tir et suivre ta progression. Photographie ton carton ou pointe tes impacts à la main : le score se calcule tout seul.</p>
+      <ul class="chiffres" aria-label="En bref">
+        <li><b data-n="5">5</b> cibles ISSF, de 10 à 50 m</li>
+        <li><b data-n="2">2</b> façons de relever : scan ou saisie</li>
+        <li><b>0</b> compte, 0 pub, 0 accès Internet</li>
+      </ul>
+      <p class="actions"><a class="btn btn-grand" href="impact.html">Découvrir Av0X Impact</a></p>
+    </div>
+    <div class="vit-vis">
+      <svg class="mini-cible" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+        <circle class="r" cx="150" cy="150" r="139.95"/><circle class="r" cx="150" cy="150" r="111.15"/><circle class="r" cx="150" cy="150" r="82.35"/><circle class="r" cx="150" cy="150" r="53.55"/><circle class="r" cx="150" cy="150" r="24.75"/>
+        <g class="tour"><circle class="dash" cx="150" cy="150" r="148"/></g>
+        <g class="imp i1"><circle class="onde" cx="196" cy="104" r="6"/><circle class="trou" cx="196" cy="104" r="5"/></g>
+        <g class="imp i2"><circle class="onde" cx="118" cy="176" r="6"/><circle class="trou" cx="118" cy="176" r="5"/></g>
+        <g class="imp i3"><circle class="onde" cx="156" cy="142" r="6"/><circle class="trou" cx="156" cy="142" r="5"/></g>
+      </svg>
+      <div class="tels">
+        <figure class="tel-m g"><div class="ecran"><img src="images/impact/accueil.webp" width="400" height="800" alt="Accueil d'Av0X Impact : nombre de séances, moyenne, record et mini-courbe" loading="lazy"></div></figure>
+        <figure class="tel-m c"><div class="ecran"><img src="images/impact/saisie.webp" width="400" height="800" alt="Saisie d'un carton de pistolet 10 mètres : chaque impact affiche sa valeur, score 63 sur 100" loading="lazy"></div></figure>
+        <figure class="tel-m d"><div class="ecran"><img src="images/impact/nouvelleseance.webp" width="400" height="800" alt="Écran Nouvelle séance : choix de l'arme, de la cible et du mode" loading="lazy"></div></figure>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="wrap" id="studio" aria-labelledby="t-studio">
+  <h2 id="t-studio" class="rev">Le studio</h2>
+  <ul class="studio-liste">
+    <li class="rev"><span class="idx" aria-hidden="true">01</span><h3>Fait maison</h3><p>Chaque logiciel est conçu et réalisé à l'atelier. Pour l'instant en version bêta.</p></li>
+    <li class="rev"><span class="idx" aria-hidden="true">02</span><h3>Nés de besoins réels</h3><p>Un panneau de widgets pour le PC, une appli pour le tir sportif.</p></li>
+    <li class="rev"><span class="idx" aria-hidden="true">03</span><h3>Gratuit</h3><p>Av0X Core et Av0X Impact sont gratuits.</p></li>
+    <li class="rev"><span class="idx" aria-hidden="true">04</span><h3>Sans pub, sans compte</h3><p>Pas de publicité, pas de compte à créer, et aucun traceur sur ce site.</p></li>
+  </ul>
+</section>
+
+<section class="wrap" id="nouveautes" aria-labelledby="t-nouv">
+  <h2 id="t-nouv" class="rev">Nouveautés</h2>
+  <ol class="tl">
+    <li class="rev"><time datetime="2026-12-16">16 décembre 2026</time>
+      <h3><span class="tag">Impact</span> 1.0-beta13</h3>
+      <p>Un bouton « Écrire » dans l'écran À propos pour joindre le support depuis l'appli. <a href="impact.html#installer">Télécharger la bêta</a></p></li>
+    <li class="rev"><time datetime="2026-12-16">16 décembre 2026</time>
+      <h3><span class="tag tag-core">Core</span> 1.1.1</h3>
+      <p>Un bouton « Écrire à l'équipe » dans Paramètres, onglet Système, pour les versions Gaming et Pro. <a href="core.html">Voir Av0X Core</a></p></li>
+    <li class="rev"><time datetime="2026-12-16">16 décembre 2026</time>
+      <h3><span class="tag">Impact</span> 1.0-beta12</h3>
+      <p>Première version de l'appli signée avec la clé de publication.</p></li>
+    <li class="rev"><time datetime="2026-12-16">16 décembre 2026</time>
+      <h3><span class="tag tag-core">Core</span> 1.1.0</h3>
+      <p>Av0X Core en version bêta : Gaming et Pro, gratuits, pour Windows 10 et 11.</p></li>
+  </ol>
+</section>
 </main>
 <footer>
   <p>Av0X Studio · fait maison · version bêta · <a href="core.html">Av0X Core</a> · <a href="impact.html">Av0X Impact</a> · <a href="mentions-legales.html">Mentions légales</a></p>
   <p>Windows est une marque de Microsoft. Av0X Studio n'est pas affilié à Microsoft.</p>
+  <p><button class="anim-toggle" id="animBtn" type="button" hidden>❚❚ Animations</button></p>
 </footer>
 </body>
 </html>
