@@ -126,29 +126,6 @@
         ed.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
         ws.forEach(w => { w.hidden = w.id !== "pan-" + b.dataset.ed; if (!w.hidden) rejoue(w); });
       });
-      // Gaming : thèmes de l'appli qui défilent, chacun avec sa mascotte (ThemeDefs.cs), dessinée d'après mascottes.js
-      const vg = $("#vg"), vgm = $("#vgMascot"), fxv = vg && vg.querySelector(".vg-fx");
-      const themes = [["braise", "Flamèche"], ["cyberpunk", "Titan"], ["neotokyo", "Kitsu"]];
-      let ti = 0;
-      const dessine = nom => {
-        const m = typeof MASCOTS !== "undefined" && MASCOTS.find(x => x.n === nom);
-        if (!m || !vgm) return;
-        vgm.textContent = "";
-        const cv = document.createElement("canvas"); cv.width = cv.height = 12; cv.setAttribute("aria-hidden", "true");
-        const g = cv.getContext("2d");
-        m.s.forEach((row, y) => [...row].forEach((ch, x) => {
-          if (ch === ".") return;
-          g.fillStyle = ch === "o" ? "#16161f" : (m.c[ch] || m.c.b || "#888"); g.fillRect(x, y, 1, 1);
-        }));
-        vgm.append(cv); vgm.className = "vg-sp " + m.a;
-      };
-      dessine(themes[0][1]);
-      if (vg && !reduce) setInterval(() => {
-        if (!anime || document.hidden || !visible) return;
-        ti = (ti + 1) % themes.length;
-        vg.dataset.t = themes[ti][0]; dessine(themes[ti][1]);
-        fxv.classList.remove("fade"); void fxv.offsetWidth; fxv.classList.add("fade");   // fondu de l'effet et de la mascotte
-      }, 6000);
       const vals = { cpu: [16, 4, 4, 70], ram: [36, 2, 20, 60] };   // départ, amplitude, min, max
       const montre = () => { for (const k in vals) {
         const t = Math.round(vals[k][0]) + " %";

@@ -132,3 +132,6 @@ footer .studio img{display:block;height:50px;width:auto}
 }
 .anim-off *,.anim-off *::before,.anim-off *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}body{animation:fade .3s!important}.anim-toggle{display:none}}
+
+/* Aperçus Core (vitrine-core.css) : sur cette page, la fenêtre seule, sans le fond de bureau */
+.c-body .vc-bureau{min-height:0;padding:0;background:none;box-shadow:none;border-radius:0;overflow:visible;align-items:center}

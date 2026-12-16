@@ -28,7 +28,9 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-400.woff2" crossorigin>
 <!-- Lit la préférence « animations en pause » AVANT l'affichage, pour ne pas jouer l'intro puis la couper -->
 <script src="accueil.js"></script>
-<link rel="stylesheet" href="panneau.css">
+<link rel="stylesheet" href="vitrine-core.css">
+<script src="mascottes.js" defer></script>
+<script src="vitrine-core.js" defer></script>
 <link rel="stylesheet" href="accueil.css">
 </head>
 <body>
@@ -45,6 +47,11 @@
   <symbol id="i-jeux" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/></symbol>
   <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-agrandir" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+<symbol id="i-nuage" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.2 4.4 4.4 0 0 1 17.5 18z"/></symbol>
+<symbol id="module" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="4" width="7" height="7" rx="1.75"/><rect x="4" y="13" width="7" height="7" rx="1.75"/><rect x="13" y="13" width="7" height="7" rx="1.75"/></g><rect x="13" y="4" width="7" height="7" rx="1.75" fill="#2F5BD3"/></symbol>
+<symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-ampoule" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
 </defs></svg>
 <a class="skip" href="#choix">Aller aux deux choix</a>
 
@@ -65,18 +72,23 @@
         <ul class="c-pts" aria-label="Points forts"><li>Agenda</li><li>Fuseaux horaires</li><li>Mode concentration</li></ul>
         <!-- Aperçu décoratif : le vrai panneau de l'édition Pro (thème Papier, vue Développé), valeurs d'exemple -->
         <div class="ap-w" aria-hidden="true">
-          <div class="ap" data-t="marque">
-            <div class="ap-fx"><i class="vo"></i><i class="rf"></i></div>
-            <div class="ap-h"><span class="ap-t">Av0X Core Pro</span><time>14:32</time>
-              <span class="ap-i vue"><svg><use href="#i-vue"/></svg></span><span class="ap-i"><svg><use href="#i-pin"/></svg></span><span class="ap-i"><svg><use href="#i-x"/></svg></span></div>
-            <div class="ap-dev">
-              <div class="ap-g">
-                <div class="ap-c"><small>Réunion</small><strong class="s1">15:00</strong><em>Point d'équipe</em></div>
-                <div class="ap-c"><small>Fuseaux</small><strong class="s3">Tokyo 22:32</strong><em>Paris 14:32</em></div>
-                <div class="ap-c x"><small>Heure dorée</small><strong class="s3">08:30 - 16:55</strong><em>dorée 16:05 à 16:55</em></div>
-                <div class="ap-c x"><small>Suivi du temps</small><strong class="s2">1:12:00</strong><em>Projet · en cours</em></div>
+          <div class="vc-bureau" aria-hidden="true">
+            <div class="vc" data-t="papier">
+              <div class="vc-h"><svg class="vc-em" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#module"/></svg><span class="vc-t">Av0X Core Pro</span><b class="vc-hh">14:32</b><span class="vc-ib"><svg><use href="#i-agrandir"/></svg></span><span class="vc-ib"><svg><use href="#i-pin"/></svg></span><span class="vc-ib x"><svg><use href="#i-x"/></svg></span></div>
+              <div class="vc-dev">
+                <div class="vc-g">
+                  <div class="vc-c"><small>RÉUNION</small><strong>15:00</strong><em>Point d'équipe</em></div>
+                  <div class="vc-c"><small>FUSEAUX</small><strong class="p">New York 08:32</strong><em>Paris 14:32 · Tokyo 22:32</em></div>
+                  <div class="vc-c"><small>HEURE DORÉE</small><strong class="p">08:41 - 16:56</strong><em>dorée 16:06 à 16:56</em></div>
+                  <div class="vc-c"><small>SUIVI DU TEMPS</small><strong class="m">1:12:00</strong><em>Projet · en cours</em></div>
+                </div>
+                <div class="vc-btns">
+                  <span class="vc-bt"><svg><use href="#i-outils"/></svg>Outils</span>
+                  <span class="vc-bt"><svg><use href="#i-notes"/></svg>Notes</span>
+                  <span class="vc-bt"><svg><use href="#i-convertir"/></svg>Convertir</span>
+                  <span class="vc-bt sm"><svg><use href="#i-plus"/></svg></span>
+                </div>
               </div>
-              <div class="ap-b"><span class="ap-bt"><svg><use href="#i-outils"/></svg>Outils</span><span class="ap-bt"><svg><use href="#i-minuteur"/></svg>25:00</span><span class="ap-bt"><svg><use href="#i-notes"/></svg>Notes</span><span class="ap-bt x"><svg><use href="#i-convertir"/></svg>Convertir</span></div>
             </div>
           </div>
         </div>
@@ -90,20 +102,27 @@
         <h2><a href="gaming.html">Gaming</a></h2>
         <p class="c-d"><b>Ton PC prêt à jouer.</b> Un panneau qui suit ta machine pendant la partie.</p>
         <ul class="c-pts" aria-label="Points forts"><li>Mode jeu</li><li>Ping en direct</li><li>58 mascottes</li></ul>
-        <!-- Aperçu décoratif : le vrai panneau en thème Cyberpunk (liseré néon, faisceau jaune) -->
+        <!-- Aperçu décoratif : même reconstitution que l'accueil (vitrine-core.css/js), thèmes Gaming qui défilent avec leur mascotte -->
         <div class="ap-w" aria-hidden="true">
-          <div class="ap" data-t="marque">
-            <div class="ap-fx"><i class="ha"></i><i class="fa"></i><i class="li"></i></div>
-            <div class="ap-h"><span class="ap-t">Av0X Core</span><time>14:32</time>
-              <span class="ap-i vue"><svg><use href="#i-vue"/></svg></span><span class="ap-i"><svg><use href="#i-pin"/></svg></span><span class="ap-i"><svg><use href="#i-x"/></svg></span></div>
-            <div class="ap-dev">
-              <div class="ap-g">
-                <div class="ap-c"><small>Météo · Paris</small><strong class="s1">12°</strong><em>nuageux</em></div>
-                <div class="ap-c"><small>Processeur</small><strong class="s1">16 %</strong><span class="jauge" style="--v:.16"><i></i></span></div>
-                <div class="ap-c x"><small>Mémoire</small><strong class="s1">36 %</strong><span class="jauge" style="--v:.36"><i></i></span></div>
-                <div class="ap-c x"><small>Réseau</small><strong class="s2">↓ 3 Ko/s</strong><em>↑ 1 Ko/s</em></div>
+          <div class="vc-bureau" aria-hidden="true">
+            <div class="vg" id="vg" data-t="braise">
+              <span class="vg-fx" aria-hidden="true"></span>
+              <div class="vg-mh"><span class="vg-mt">Av0X Core</span><span class="vg-mx"><svg class="vg-ic pin"><use href="#i-pin"/></svg><svg class="vg-ic"><use href="#i-x"/></svg></span></div>
+              <div class="vg-mr">
+                <span class="vg-sp" id="vgMascot"></span>
+                <svg class="vg-ic"><use href="#i-nuage"/></svg><span class="vg-mi">12°</span>
+                <span class="vg-mc">Claude<span class="vg-mb"><i>5 h<b><u class="b42"></u></b></i><i>7 j<b><u class="b18"></u></b></i></span></span>
+                <span class="vg-mi"><svg class="vg-ic"><use href="#i-horloge"/></svg>3 h 05</span>
               </div>
-              <div class="ap-b"><span class="ap-bt"><svg><use href="#i-outils"/></svg>Outils</span><span class="ap-bt"><svg><use href="#i-jeux"/></svg>Jeux</span><span class="ap-bt x"><svg><use href="#i-eclair"/></svg>Mode jeu</span></div>
+              <div class="vg-mr">
+                <svg class="vg-ic big"><use href="#i-ampoule"/></svg>
+                <span class="vg-mi two">CPU <span data-live="cpu">16 %</span><br>RAM <span data-live="ram">36 %</span></span>
+                <span class="vg-mi two">↓ 3 Ko/s<br>↑ 0 Ko/s</span>
+                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-outils"/></svg>Outils</span>
+                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-jeux"/></svg>Jeux</span>
+                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-eclair"/></svg>Mode jeu</span>
+              </div>
+              <span class="vg-mp">+</span>
             </div>
           </div>
         </div>
