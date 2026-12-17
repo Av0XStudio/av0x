@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Av0X Core Gaming : panneau de widgets gratuit pour joueurs sous Windows</title>
-<meta name="description" content="Av0X Core Gaming : panneau de widgets gratuit pour Windows 10 et 11 (version bêta). CPU, ping, mode jeu, 10 thèmes animés, 58 mascottes pixel art. Sans pub.">
+<meta name="description" content="Av0X Core Gaming : panneau de widgets gratuit pour Windows 10 et 11 (version bêta). CPU, ping, mode jeu, 11 thèmes animés, 58 mascottes pixel art. Sans pub.">
 <link rel="canonical" href="https://av0xstudio.github.io/av0x/gaming.html">
 <meta property="og:url" content="https://av0xstudio.github.io/av0x/gaming.html">
 <meta property="og:title" content="Av0X Core Gaming : ton PC prêt à jouer">
@@ -39,6 +39,7 @@
 /* Thème de toute la page (choisi dans « Aperçu ») : seules les couleurs changent. Braise = valeurs de :root. Contrastes texte/fond >= 4,5 verifies */
 html[data-theme=neotokyo]{--bg:#080915;--alt:#0c0d1c;--line:#2e3256;--tx:#fff;--sub:#b3b8da;--ac:#3fe0d0;--ac-dk:#1f8a80;--blue:#ff4fa0}
 html[data-theme=terminal]{--bg:#040804;--alt:#070d07;--line:#1f3a1f;--tx:#c8ffc8;--sub:#6fcf6f;--ac:#33ff66;--ac-dk:#1a8a36;--blue:#33ff66}
+html[data-theme=liquide]{--bg:#0e1118;--alt:#141821;--line:#39435a;--tx:#fff;--sub:#bac4d8;--ac:#8ad8ff;--ac-dk:#3f86a8;--blue:#c9a0ff}
 html[data-theme=abysses]{--bg:#03101a;--alt:#05161f;--line:#173a52;--tx:#e6f7ff;--sub:#9cc6da;--ac:#4fd8ff;--ac-dk:#1f7f9c;--blue:#7cf0c8}
 html[data-theme=cyberpunk]{--bg:#0d0817;--alt:#120b1e;--line:#3a2457;--tx:#fff;--sub:#c2a8e0;--ac:#fcee0a;--ac-dk:#9a9106;--blue:#ff2e88}
 html[data-theme=glitch]{--bg:#07070c;--alt:#0b0b12;--line:#2b2b3d;--tx:#fff;--sub:#8fa3b8;--ac:#00f0ff;--ac-dk:#00909a;--blue:#ff00c8}
@@ -236,6 +237,10 @@ nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 .panel[data-t=abysses] .fx{background:linear-gradient(#0e5a7a66,#0000 60%)}
 .panel[data-t=abysses] .fx::after{inset:0;background:repeating-linear-gradient(105deg,#0000 0 60px,#8fe9ff14 60px 85px,#0000 85px 150px);-webkit-mask:linear-gradient(#000,#0000 75%);mask:linear-gradient(#000,#0000 75%);animation:breathe 2s ease-in-out infinite alternate}
 .panel[data-t=abysses] .fx::before{inset:0;background:radial-gradient(#8fe9ff99 1px,#0000 2px) 0 0/28px 36px,radial-gradient(#7cf0c866 1px,#0000 1.6px) 14px 18px/28px 36px;animation:plancton 9s linear infinite}
+/* Liquid Glass : lueurs bleue, violette et rose, reflet miroir net, liseré vif en haut à gauche et doux en bas à droite, lentille au bord, éclat qui passe (comme FxLiquid de l'appli) */
+.panel[data-t=liquide]{--panel:#141821;--panel2:#1f2533e6;--line:#ffffff40;--tx:#fff;--sub:#bac4d8;--ac:#8ad8ff;--blue:#c9a0ff;--r:18px}
+.panel[data-t=liquide] .fx{background:linear-gradient(170deg,#ffffff1f 0 30%,#ffffff05 30.5%,#0000 60%),radial-gradient(circle at 20% 15%,#8ad8ff40,#0000 45%),radial-gradient(circle at 85% 80%,#c9a0ff40,#0000 45%),radial-gradient(circle at 80% 10%,#ffb0d82e,#0000 40%);box-shadow:inset 1px 1px 0 #ffffffa6,inset -1px -1px 0 #ffffff40,inset 0 0 14px #ffffff1f}
+.panel[data-t=liquide] .fx::before{inset:0;background:linear-gradient(105deg,#0000 42%,#ffffff40 50%,#0000 58%) 150% 0/250% 100% no-repeat;animation:glare9 7s 1s linear infinite}
 .panel-h .who{display:flex;align-items:center;gap:8px;font:900 1.2rem var(--fd)}
 .panel-h .sp{width:28px;height:28px}
 .panel-h time{font:1.5rem var(--fm);color:var(--sub)}
@@ -290,6 +295,15 @@ nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 .f:hover .sp{animation:jump .55s}
 
 .note{color:var(--sub);font-size:.95rem;margin-top:14px}
+/* --- Boîte à outils --- */
+.tb-head{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.tb-head img{width:180px;height:auto}
+.tb-sub{margin:40px 0 0;font-size:1.25rem}
+.tb-sub .tag{font-size:.8rem;font-weight:500;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
+.tb-list{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px 32px}
+.tb-list li{color:var(--sub);font-size:.95rem;padding-left:14px;border-left:2px solid var(--line)}
+.tb-list b{color:var(--tx)}
+@media (max-width:640px){.tb-head{grid-template-columns:1fr;gap:12px}.tb-head img{width:130px}.tb-list{grid-template-columns:1fr}}
 
 /* --- Mode jeu : volet d'exemple (statique) + deux colonnes --- */
 .gm{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:40px;margin-top:34px;align-items:start}
@@ -358,9 +372,10 @@ details p{color:var(--sub);margin:10px 0 0}
 .final .dl-shell{margin-top:28px}
 footer{border-top:1px solid var(--line);padding-block:26px 40px;color:var(--sub);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer .marque{flex-basis:100%;display:flex;flex-wrap:wrap;gap:16px 40px;margin-bottom:8px}
-footer .marque p{display:flex;align-items:center;gap:14px;margin:0}
-footer .marque img{border-radius:8px;border:1px solid var(--line)}
+footer .marque{flex-basis:100%;display:flex;flex-wrap:wrap;gap:14px 40px;margin-bottom:10px}
+footer .marque a{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+footer .marque a:hover span,footer .marque a:focus-visible span{color:var(--tx);text-decoration:underline}
+footer .marque img{height:54px;width:auto}
 
 @media (prefers-reduced-motion:reduce){.braise{display:none}*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -374,7 +389,7 @@ footer .marque img{border-radius:8px;border:1px solid var(--line)}
   <div class="wrap">
     <a class="brand" href="core.html" aria-label="Av0X Core, retour à l'accueil"><span class="sp" data-m="Flamèche"></span>Av0X</a>
     <nav aria-label="Sections">
-      <a href="#apercu">Aperçu</a><a href="#fonctions">Fonctions</a><a href="#mode-jeu">Mode jeu</a><a href="#mascottes">Mascottes</a><a href="#installer">Installer</a><a href="#faq">FAQ</a><a href="pro.html" class="switch">Version Pro</a>
+      <a href="#apercu">Aperçu</a><a href="#fonctions">Fonctions</a><a href="#nouveautes">Boîte à outils</a><a href="#mode-jeu">Mode jeu</a><a href="#mascottes">Mascottes</a><a href="#installer">Installer</a><a href="#faq">FAQ</a><a href="pro.html" class="switch">Version Pro</a>
     </nav>
     <a class="mini-dl" href="https://github.com/Av0XStudio/av0x/releases/latest/download/Av0X-Setup.exe" download>Télécharger</a>
   </div>
@@ -399,7 +414,7 @@ footer .marque img{border-radius:8px;border:1px solid var(--line)}
         Télécharger
       </a>
     </div>
-    <p class="dl-meta">Windows 10 et 11 · v1.1.1 · 80 Mo · version bêta</p>
+    <p class="dl-meta">Windows 10 et 11 · v1.3.0 · 81 Mo · version bêta</p>
     <ul class="trust" aria-label="Pourquoi lui faire confiance">
       <li>Gratuit, sans pub</li><li>Sans compte</li><li>Rien envoyé à l'auteur</li><li>Site sans cookie ni traceur</li><li><a href="#installer">Empreinte SHA-256 à vérifier</a></li>
     </ul>
@@ -411,7 +426,7 @@ footer .marque img{border-radius:8px;border:1px solid var(--line)}
 <section id="apercu">
   <div class="wrap demo">
     <div>
-      <p class="eyebrow">Aperçu · 10 thèmes animés</p>
+      <p class="eyebrow">Aperçu · 11 thèmes animés</p>
       <h2>Un clic sur l'icône, tout est là.</h2>
       <p class="lead">Le panneau s'ouvre près de l'horloge et se referme quand tu cliques ailleurs. Et il prend l'ambiance que tu veux, avec la mascotte qui va avec :</p>
       <div class="vsel" id="vsel" role="group" aria-label="Affichage du panneau">
@@ -423,6 +438,7 @@ footer .marque img{border-radius:8px;border:1px solid var(--line)}
         <button type="button" data-t="neotokyo" data-d="Pluie de nuit, enseigne 夜市, reflet turquoise" data-m2="Kitsu" style="--c:#3fe0d0" aria-pressed="false">Néo-Tokyo</button>
         <button type="button" data-t="terminal" data-d="Phosphore vert, balayage, curseur qui clignote" data-m2="Tty" style="--c:#33ff66" aria-pressed="false">Terminal</button>
         <button type="button" data-t="braise" data-d="Braises qui montent, lueur chaude en bas" data-m2="Flamèche" style="--c:#ff7a2e" aria-pressed="true">Braise</button>
+        <button type="button" data-t="liquide" data-d="Verre liquide : reflet miroir, lumière irisée qui ondule" data-m2="Givre" style="--c:#8ad8ff" aria-pressed="false">Liquid Glass</button>
         <button type="button" data-t="abysses" data-d="Plancton qui monte, rayons de la surface" data-m2="Abysso" style="--c:#4fd8ff" aria-pressed="false">Abysses</button>
         <button type="button" data-t="cyberpunk" data-d="Néon rose qui grésille, faisceau jaune" data-m2="Titan" style="--c:#fcee0a" aria-pressed="false">Cyberpunk</button>
         <button type="button" data-t="glitch" data-d="Écran cathodique qui bugge : RVB décalé, tranches" data-m2="Arcado" style="--c:#00f0ff" aria-pressed="false">Glitch</button>
@@ -497,6 +513,37 @@ footer .marque img{border-radius:8px;border:1px solid var(--line)}
   </div>
 </section>
 
+<section id="nouveautes">
+  <div class="wrap">
+    <div class="tb-head">
+      <img src="images/toolbox-core.webp" width="180" height="194" loading="lazy" alt="Logo Av0X Core Toolbox">
+      <div><p class="eyebrow">Boîte à outils · nouveautés 1.2.0</p>
+      <h2>La boîte à outils tout-en-un</h2>
+      <p class="lead">Un souci sur ton PC ? Tout part de « Mon PC a un problème ». Elle s'ouvre avec le bouton « Outils » du panneau, et tout se passe sur ton PC.</p></div>
+    </div>
+    <div class="feat">
+      <div class="f"><span class="sp" data-m="Clic"></span><h3>Mon PC a un problème</h3><p>Six tuiles de symptômes : lent ou lag, plantage, mises à jour, nettoyage, installation, disque. Un pré-diagnostic automatique te dit où regarder.</p></div>
+      <div class="f"><span class="sp" data-m="Pulse"></span><h3>Les constantes de ton PC</h3><p>Température, disque, RAM… au même endroit, avec l'état de la batterie, les périphériques en panne et ce qui ralentit le démarrage.</p></div>
+      <div class="f"><span class="sp" data-m="Pad"></span><h3>Débutant ou Expert</h3><p>Débutant : des conseils et un bouton « Réparer automatiquement », avec une seule confirmation. Expert : tout le détail, avec un bandeau BÊTA qui prévient.</p></div>
+      <div class="f"><span class="sp" data-m="Volt"></span><h3>Avant / après</h3><p>Compare l'état du PC avant et après une réparation, et retrouve l'historique de ce qui a été fait.</p></div>
+      <div class="f"><span class="sp" data-m="Pingo"></span><h3>Demander de l'aide</h3><p>Un clic copie un rapport sur ton PC, sans ton nom ni celui du PC. Tu le colles dans un message à la personne qui t'aide.</p></div>
+      <div class="f"><span class="sp" data-m="Flamèche"></span><h3>Windows 11 et alerte discrète</h3><p>Une aide pour passer de Windows 10 à Windows 11 (fin du support de Windows 10 le 14/10/2025). Une alerte en arrière-plan, locale et désactivée par défaut.</p></div>
+    </div>
+    <p class="note">Mises à jour : Av0X Core vérifie une fois par jour s'il existe une nouvelle version et n'affiche une fenêtre que s'il y en a une. Rien ne s'installe tout seul. Un bug, une demande ? Le bouton « Signaler un bug / Faire une demande » ouvre un mail vers le support.</p>
+    <h3 class="tb-sub">Mode Expert : les outils avancés <span class="tag">à partir de la 1.3.0</span></h3>
+    <ul class="tb-list">
+      <li><b>Désinstallation forcée</b> : pour le programme qui refuse de partir, en trois niveaux, du plus doux au plus poussé.</li>
+      <li><b>Programmes au démarrage</b> : tu vois ce qui se lance avec Windows et tu décoches ce qui ne sert à rien, sans rien supprimer.</li>
+      <li><b>Réparer Windows Update</b> : remet à zéro les mises à jour bloquées. L'ancien dossier est renommé, jamais supprimé.</li>
+      <li><b>Applis du Store</b> : répare le Microsoft Store (cache vidé), réinitialise ou réenregistre une appli qui bloque.</li>
+      <li><b>Points de restauration</b> : tu en crées un et tu vois ceux qui existent.</li>
+      <li><b>Pilotes</b> : repère les pilotes en erreur et installe ceux que propose Windows Update (rien n'est coché d'avance) et ouvre l'outil de la marque pour la carte graphique.</li>
+    </ul>
+    <h3 class="tb-sub">Juste la boîte à outils <span class="tag">à partir de la 1.3.0</span></h3>
+    <p class="lead">Tu veux seulement les outils, sans le panneau ? À l'installation, active « Boîte à outils seule ». Le raccourci « Av0X Toolbox » du menu Démarrer ouvre alors la boîte à outils directement, et rien ne se lance avec Windows. Avec le panneau complet, ce raccourci est là aussi.</p>
+  </div>
+</section>
+
 <section id="mode-jeu">
   <div class="wrap">
     <p class="eyebrow">Mode jeu</p>
@@ -563,7 +610,7 @@ footer .marque img{border-radius:8px;border:1px solid var(--line)}
     <details class="hash">
       <summary>Vérifier que le fichier est authentique (facultatif)</summary>
       <span>Vérifier le fichier (PowerShell) : <code style="color:var(--tx)">Get-FileHash .\Av0X-Setup.exe</code> doit donner :</span>
-      <div class="row"><code id="sha">58a46505a3e6dcc088ae7f8fb523da551617695e1e7c7bda97269722f8bb4d3c</code><button class="btn2" id="copySha" type="button">Copier</button><span class="sr-only" role="status" id="copyMsg"></span></div>
+      <div class="row"><code id="sha">c067e179e78255a09edf1ab19093c1ccc37365948efde25717c5c1c1d586ed2c</code><button class="btn2" id="copySha" type="button">Copier</button><span class="sr-only" role="status" id="copyMsg"></span></div>
       <span>Compare avec l'empreinte affichée sur cette page. Si elles ne correspondent pas, ne lance pas le fichier.</span>
     </details>
     <p class="note">Désinstaller : Paramètres Windows › Applications › Av0X Core › Désinstaller.</p>
@@ -589,12 +636,16 @@ footer .marque img{border-radius:8px;border:1px solid var(--line)}
     <h2>FAQ</h2>
     <div class="faq">
       <details><summary>Est-ce que c'est sûr ?</summary><p>Le setup contrôle l'intégrité du programme qu'il contient. Pour contrôler le setup lui-même, compare son empreinte avec la commande de la section Installer. Les réparations (réseau, DISM, SFC) tentent de créer un point de restauration juste avant. Windows en autorise un par 24 h, et seulement si la protection du système est activée sur ton PC.</p></details>
-      <details><summary>Quelles données sont collectées ?</summary><p>Aucune donnée n'est envoyée à l'auteur d'Av0X Core : pas de compte, pas de statistiques, pas de pub. Pour fonctionner, l'appli contacte quelques services depuis ton PC, qui voient alors ton adresse IP : Open-Meteo pour la météo (avec la ville choisie), et pour certaines fonctions api.ipify.org ou GitHub (dont la vérification des mises à jour, une fois par jour, désactivable). Détails dans les <a href="mentions-legales.html">mentions légales</a>.</p></details>
-      <details><summary>Pourquoi Windows affiche un avertissement ?</summary><p>Le fichier n'est pas encore signé avec un certificat de développeur. Windows prévient pour tous les programmes dans ce cas. Ça disparaîtra quand Av0X Core sera signé.</p></details>
+      <details><summary>La boîte à outils peut-elle casser mon PC ?</summary><p>Elle lance des commandes Windows classiques (SFC, DISM, réglages réseau…), et un risque nul n'existe pas. Avant les réparations, Av0X Core tente de créer un point de restauration (si Windows l'autorise : un par 24 h, protection du système activée). Chaque action sensible demande ta confirmation. En mode Expert, un bandeau BÊTA te rappelle que c'est une version bêta. Avant un gros nettoyage, sauvegarde tes fichiers importants.</p></details>
+      <details><summary>Que font les modes Débutant et Expert ?</summary><p>Débutant : l'appli t'explique en termes simples et propose « Réparer automatiquement » avec une seule confirmation. Expert : tu vois le détail de chaque contrôle et de chaque action, et tu choisis toi-même. Tu changes de mode avec l'interrupteur de la boîte à outils.</p></details>
+      <details><summary>Comment je reçois les mises à jour ?</summary><p>Av0X Core vérifie une fois par jour, via les Releases GitHub, s'il existe une nouvelle version. S'il y en a une, une fenêtre s'affiche et un point apparaît aussi au pied de la mascotte si tu as affiché ce widget. Rien ne s’installe automatiquement : le bouton de la fenêtre ouvre la page de téléchargement sur GitHub, tu installes quand tu veux.</p></details>
+      <details><summary>Av0X envoie-t-il mes données ?</summary><p>Aucune donnée n'est envoyée à l'auteur d'Av0X Core : pas de compte, pas de statistiques ni de télémétrie, pas de pub. Pour fonctionner, l'appli contacte quelques services depuis ton PC, qui voient alors ton adresse IP : Open-Meteo pour la météo (avec la ville choisie), api.github.com pour la vérification des mises à jour (une fois par jour), et pour certaines fonctions facultatives api.ipify.org ou GitHub. L'alerte en arrière-plan reste locale et est désactivée par défaut. Le rapport « Demander de l'aide » est créé sur ton PC et n'est partagé que si tu le décides ; le mail de support ne part que si tu l'envoies. Détails dans les <a href="mentions-legales.html">mentions légales</a>.</p></details>
+      <details><summary>Pourquoi Windows SmartScreen m'avertit-il ?</summary><p>Le fichier n'est pas signé avec un certificat de développeur, et chaque nouvelle version est un fichier encore peu connu de Windows. SmartScreen prévient dans ce cas : « Informations complémentaires », puis « Exécuter quand même ». Ne le fais que pour le fichier téléchargé depuis cette page, après avoir comparé son empreinte SHA-256 (section Installer).</p></details>
       <details><summary>Ça marche sur Linux ou sur téléphone ?</summary><p>Non : Av0X Core Gaming ne fonctionne que sur Windows 10 et 11.</p></details>
+      <details><summary>Windows 10 est-il supporté ?</summary><p>Av0X Core Gaming fonctionne sur Windows 10 et 11. Mais Microsoft ne fournit plus de mises à jour de sécurité gratuites pour Windows 10 depuis le 14/10/2025 (sauf programme de mises à jour étendues) : la nouvelle boîte à outils t'aide à préparer le passage à Windows 11, si ton PC est compatible.</p></details>
       <details><summary>Ça touche à mes jeux ou à l'anti-triche ?</summary><p>Av0X Core ne ferme, ne modifie et ne s'injecte dans aucun jeu. Seul le panneau, quand il est ouvert, surveille la souris pour se fermer au clic. « Ça lag en jeu ? » fait seulement des pings vers ta box et Internet. Par prudence, ferme Av0X Core avant un jeu à anti-triche strict.</p></details>
       <details><summary>Le mode jeu peut-il me faire bannir ?</summary><p>Le mode jeu ne touche pas au processus du jeu : ni priorité, ni fermeture d'applis, ni injection. Je ne peux pourtant pas garantir ce que décide un anti-triche donné : en cas de doute, lis les règles de ton jeu.</p></details>
-      <details><summary>Un bug, une idée ?</summary><p>Écris-nous à <a href="mailto:support.av0x@gmail.com">support.av0x@gmail.com</a> : ce sont tes retours qui décident des prochaines versions. Pour un bug, va dans Paramètres › Système › « Copier un rapport de bug » et colle le résultat. Il donne la version, Windows, le thème et la fin du journal, sans ton nom, ni le nom du PC, ni ton adresse IP.</p></details>
+      <details><summary>Comment signaler un bug ?</summary><p>Dans l'appli, clique sur « Signaler un bug / Faire une demande » : cela ouvre un mail vers <a href="mailto:support.av0x@gmail.com">support.av0x@gmail.com</a>, que tu relis et envoies toi-même. Tu peux aussi écrire directement à cette adresse : ce sont tes retours qui décident des prochaines versions.</p></details>
     </div>
   </div>
 </section>
@@ -614,10 +665,11 @@ footer .marque img{border-radius:8px;border:1px solid var(--line)}
 <footer>
   <div class="wrap">
   <div class="marque">
-    <p><img src="images/core-240.webp" width="96" height="96" loading="lazy" alt="Logo Av0X Core : le symbole Av0X avec le mot Core, moitié clair, moitié sombre avec un X orange"><span><b>Av0X Core</b> : le socle commun des widgets Av0X.</span></p>
-    <p><img src="images/impact-240.webp" width="96" height="96" loading="lazy" alt="Logo Av0X Impact (bêta, Av0X Studio) : le symbole Av0X avec le mot Impact, moitié clair, moitié sombre avec un X orange"><span><b><a href="impact.html">Av0X Impact</a></b> : l’appli de tir pour Android, en bêta, conçue et développée par Av0X Studio.</span></p>
+    <a href="./"><img src="images/pied-studio-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Studio"><span>Le studio : toutes les applis Av0X.</span></a>
+    <a href="core.html"><img src="images/pied-core-blanc.webp" width="94" height="54" loading="lazy" alt="Av0X Core"><span>Les widgets et la boîte à outils pour Windows (Gaming et Pro).</span></a>
+    <a href="impact.html"><img src="images/pied-impact-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Impact"><span>L’appli de tir pour Android, en bêta.</span></a>
   </div>
-    <span>Av0X Core Gaming · fait maison · version bêta · <a href="core.html">Accueil Core</a> · <a href="./">Av0X Studio</a> · <a href="pro.html">Av0X Core Pro</a> · <a href="mentions-legales.html">Mentions légales</a></span>
+    <span>Av0X Core Gaming · fait maison · version bêta · <a href="./">Av0X Studio</a> · <a href="core.html">Av0X Core</a> · <a href="pro.html">Édition Pro</a> · <a href="impact.html">Av0X Impact</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="mailto:support.av0x@gmail.com">Signaler un bug / une demande</a></span>
     <span>Windows est une marque de Microsoft. Av0X Studio n'est pas affilié à Microsoft.</span>
   </div>
 </footer>

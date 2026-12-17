@@ -1,4 +1,4 @@
-/* Av0X Pro — page claire et calme, six thèmes (palettes de maquette-pro-av0x.html, source unique).
+/* Av0X Pro — page claire et calme, sept thèmes (palettes de maquette-pro-av0x.html, source unique).
    Le thème actif est l'attribut data-theme de <html> (posé par pro.js) ; il colore toute la page, les aperçus du panneau et l'emblème.
    Aucune police web : police système (Segoe UI sous Windows), pour une page nettement distincte de la version Gaming.
    Règles : on n'anime que transform et opacity ; une seule animation décorative (la respiration des emblèmes).
@@ -11,6 +11,7 @@
 [data-theme=sauge]{--t-bg:#F2F4EF;--t-side:#E8ECE3;--t-card:#FBFCFA;--t-line:#D6DDD0;--t-tx:#18201A;--t-sub:#4F5A50;--t-ac:#2E6B4F;--t-act:#FFFFFF;--t-hover:#E3E8DD;--t-r:8px;color-scheme:light}
 [data-theme=ardoise]{--t-bg:#1B1D21;--t-side:#16181B;--t-card:#23262B;--t-line:#33373E;--t-tx:#ECEEF1;--t-sub:#A3A9B3;--t-ac:#5B8DEF;--t-act:#0B0D10;--t-hover:#2C3036;--t-r:6px;color-scheme:dark}
 [data-theme=encre]{--t-bg:#0E1A2B;--t-side:#0A1422;--t-card:#142338;--t-line:#24385A;--t-tx:#EAF1FA;--t-sub:#9DB0C8;--t-ac:#E0B25C;--t-act:#1A1306;--t-hover:#1C2E4A;--t-r:4px;color-scheme:dark}
+[data-theme=liquide]{--t-bg:#EEF2F7;--t-side:#E4EAF2;--t-card:#FFFFFF;--t-line:#D2DBE7;--t-tx:#0E1520;--t-sub:#475366;--t-ac:#0A64C2;--t-act:#FFFFFF;--t-hover:#E1E8F2;--t-r:14px;color-scheme:light}
 [data-theme=contraste]{--t-bg:#FFFFFF;--t-side:#F2F2F2;--t-card:#FFFFFF;--t-line:#1A1A1A;--t-tx:#000000;--t-sub:#333333;--t-ac:#0040A0;--t-act:#FFFFFF;--t-hover:#E6E6E6;--t-r:2px;color-scheme:light}
 
 /* Variables de la page (déduites du thème actif) */
@@ -119,6 +120,13 @@ nav + .mini-dl,.anim-toggle + .mini-dl{margin-left:0}
 .tools svg{width:28px;height:28px;fill:none;stroke:var(--ac);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .tools p{margin:0;color:var(--sub);font-size:.95rem}
 .note{color:var(--sub);font-size:.95rem;margin-top:22px}
+/* Boîte à outils : logo en tête, outils Expert */
+.tb-head{display:flex;align-items:center;gap:24px}
+.tb-head>div{min-width:0}
+.tb-head img{width:140px;height:auto;flex:none}
+@media (max-width:640px){.tb-head img{width:96px}}
+.tb-sub{margin:40px 0 16px;font-size:1.2rem}
+.tb-sub .tag{font-size:.78rem;font-weight:500;color:var(--sub);border:1px solid var(--line);border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle;white-space:nowrap}
 
 /* --- Widgets par métier : panneau collant à gauche, chapitres à droite --- */
 .mt .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
@@ -235,9 +243,13 @@ details p{color:var(--sub);margin:10px 0 0;max-width:68ch}
 nav a{padding-block:6px}
 footer{border-top:1px solid var(--line);background:var(--paper);padding-block:24px 36px;color:var(--sub);font-size:.9rem}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer .marque{flex-basis:100%;display:flex;flex-wrap:wrap;gap:16px 40px;margin-bottom:8px}
-footer .marque p{display:flex;align-items:center;gap:14px;margin:0}
-footer .marque img{border-radius:8px;border:1px solid var(--line)}
+footer .marque{flex-basis:100%;display:flex;flex-wrap:wrap;gap:14px 40px;margin-bottom:10px}
+footer .marque a{display:flex;align-items:center;gap:14px;color:inherit;text-decoration:none}
+footer .marque a:hover span,footer .marque a:focus-visible span{color:var(--tx);text-decoration:underline}
+footer .marque img{height:54px;width:auto}
+/* Logos du pied : blancs sur les thèmes sombres, noirs sur les clairs */
+[data-theme=ardoise] .lg-c,[data-theme=encre] .lg-c,html:not([data-theme=ardoise]):not([data-theme=encre]) .lg-s{display:none}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .anim-off *,.anim-off *::before,.anim-off *::after{animation:none!important;transition:none!important}
+footer .marque img.lg-c[src*="impact"]{height:44px}   /* le logo Impact noir est plus massif : ramené à la taille visuelle des autres */

@@ -41,14 +41,14 @@ footer{max-width:760px;margin:0 auto;padding:20px 16px 40px;border-top:1px solid
 <a class="back" href="./">&lt; Retour à Av0X Studio</a>
 <img src="images/studio-large.jpg" alt="Av0X Studio" width="1000" height="429" style="width:100%;height:auto;border-radius:10px;margin-bottom:20px" loading="lazy">
 <h1>Mentions légales</h1>
-<p class="maj">Dernière mise à jour : 15 décembre 2026</p>
+<p class="maj">Dernière mise à jour : 17 décembre 2026</p>
 
 <h2>Éditeur du site</h2>
 <div class="box">
 <p>Ce site est édité par une personne physique, à titre non professionnel. Il est gratuit, sans publicité et sans but lucratif.</p>
 <p><b>Identité :</b> éditeur non professionnel (personne physique).<br>
 <b>Nom ou pseudonyme :</b> Av0X Studio<br>
-<b>Contact (e-mail) :</b> support.av0x@gmail.com<br>
+<b>Contact (e-mail) :</b> <a href="mailto:support.av0x@gmail.com">support.av0x@gmail.com</a><br>
 <b>Directeur de la publication :</b> l'éditeur, cité ci-dessus.</p>
 </div>
 
@@ -91,11 +91,15 @@ footer{max-width:760px;margin:0 auto;padding:20px 16px 40px;border-top:1px solid
 <li><b>Liaison avec Claude Code</b>, seulement si tu relies Av0X Core à Claude Code dans ses paramètres : Av0X Core ajoute alors aux réglages de Claude Code une ligne d'état (réglage « statusLine »), qui écrit ta consommation dans un fichier local lu par le widget, et des hooks, qui signalent à Av0X Core quand Claude travaille ou attend ton accord. Av0X Core ne lit pas ton jeton de connexion, ne se connecte pas à Anthropic et n'envoie rien sur Internet pour cette fonction. Délier Av0X Core retire ces réglages.</li>
 <li><b>Agenda (Google Agenda)</b>, si l'utilisateur colle son adresse iCal secrète : l'application lit l'agenda chez Google. Cette adresse est chiffrée sur l'ordinateur (Windows DPAPI) et n'est jamais incluse dans l'export des réglages.</li>
 <li><b>ArtCraft Launcher</b>, seulement si l'utilisateur accepte de l'installer : l'application interroge GitHub (dépôt storytold/craft-launcher) pour trouver et vérifier le fichier.</li>
-<li><b>Vérification des mises à jour</b> : au plus une fois par jour, l'application demande à GitHub (api.github.com) quelle est la dernière version publiée. Elle n'envoie aucun identifiant ni donnée personnelle ; GitHub reçoit l'adresse IP. Rien n'est installé automatiquement, et ce contrôle se désactive dans les Paramètres.</li>
+<li><b>Vérification des mises à jour</b> : au plus une fois par jour, l'application demande à GitHub (api.github.com) quelle est la dernière version publiée. Elle n'envoie aucun identifiant ni donnée personnelle : seule la requête HTTPS part vers GitHub, qui voit l'adresse IP comme pour toute visite. Une fenêtre ne s'affiche que s'il y a une nouvelle version, et un indicateur apparaît près de la mascotte. Rien n'est installé automatiquement, et ce contrôle se désactive dans les Paramètres.</li>
+<li><b>Aucune télémétrie</b> : l'application n'envoie ni statistiques d'usage ni rapport de plantage.</li>
+<li><b>Alerte en arrière-plan</b> (boîte à outils) : désactivée par défaut ; si l'utilisateur l'active, la surveillance se fait en local sur l'ordinateur, sans envoi de données.</li>
+<li><b>« Demander de l'aide »</b> : le bouton copie un rapport créé en local, sans nom d'utilisateur ni de PC. Il n'est partagé que si l'utilisateur le décide.</li>
+<li><b>« Signaler un bug / Faire une demande »</b> : ce bouton ouvre le programme de messagerie de l'utilisateur avec un message vers support.av0x@gmail.com. Rien n'est envoyé tant que l'utilisateur n'envoie pas le mail lui-même.</li>
 <li><b>Liens externes</b> (Tailscale, assistants IA, sites de pilotes NVIDIA/AMD, OpenRGB…) : ils s'ouvrent dans le navigateur, uniquement au clic. Le site visité applique alors ses propres règles.</li>
 <li><b>Home Assistant, Proxmox</b> : uniquement les adresses du réseau local saisies par l'utilisateur ; les jetons sont chiffrés (DPAPI).</li>
 </ul>
-<p>La boîte à outils lance des commandes Windows (DISM, SFC, winget, Windows Update) sur demande et après autorisation de l'utilisateur.</p>
+<p>La boîte à outils lance des commandes Windows (DISM, SFC, winget, Windows Update) sur demande et après autorisation de l'utilisateur. Elle tente de créer un point de restauration avant les réparations, si Windows l'autorise.</p>
 <p>Le bouton « Copier un rapport de bug » ne transmet rien : il copie un texte sans nom, nom du PC ni adresse IP, que l'utilisateur colle lui-même où il veut.</p>
 
 <h2>Données personnelles : Av0X Impact</h2>
