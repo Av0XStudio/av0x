@@ -344,6 +344,7 @@ nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 .steps li::before{content:counter(s);display:block;font:900 2.4rem/1 var(--fd);color:var(--ac);margin-bottom:10px}
 .steps b{color:var(--tx);font-weight:500}
 .hash{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px}
+#sac img{display:block;max-width:min(100%,560px);height:auto;margin:10px 0 18px;border:1px solid var(--line);border-radius:8px}
 .hash code{font:1.2rem/1.2 var(--fm);color:var(--ok);word-break:break-all}
 .hash .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .btn2{font:500 .9rem var(--fb);color:var(--tx);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 12px;cursor:pointer}
@@ -605,7 +606,7 @@ footer .marque img{height:54px;width:auto}
     <h2>Trois étapes, une minute</h2>
     <ol class="steps">
       <li><b>Télécharge Av0X-Setup.exe.</b> Si le navigateur bloque le fichier : clique sur « … » puis « Conserver ».</li>
-      <li><b>Lance le fichier.</b> Si Windows affiche « Windows a protégé votre PC » : « Informations complémentaires », puis « Exécuter quand même ». Le setup n'est pas encore signé, c'est normal.</li>
+      <li><b>Lance le fichier.</b> Si Windows affiche « Windows a protégé votre PC » : « Informations complémentaires », puis « Exécuter quand même ». Le setup n'est pas encore signé, c'est normal. Pas de bouton « Exécuter quand même » ? <a href="#sac">Voir le Contrôle intelligent des applications</a>.</li>
       <li><b>Clique sur Installer.</b> Pas besoin d'être administrateur. Une bulle « Av0X Core est prêt » s'affiche près de l'horloge : clique sur l'icône pour ouvrir le panneau, clic droit › Paramètres pour choisir tes widgets.</li>
     </ol>
     <details class="hash">
@@ -614,6 +615,7 @@ footer .marque img{height:54px;width:auto}
       <div class="row"><code id="sha">3522ed18637d5d6a38e1b7b42d1c4c6f734fccda5a8cb1bb4c3b6a521919b6e0</code><button class="btn2" id="copySha" type="button">Copier</button><span class="sr-only" role="status" id="copyMsg"></span></div>
       <span>Compare avec l'empreinte affichée sur cette page. Si elles ne correspondent pas, ne lance pas le fichier.</span>
     </details>
+      <details id="sac" class="hash" open><summary>Windows bloque Av0X Core sans bouton « Exécuter quand même »</summary><p>C'est le <b>Contrôle intelligent des applications</b> de Windows 11 (Smart App Control). Il bloque tout programme non signé que Microsoft ne connaît pas encore, et Av0X Core n'est pas encore signé. Il n'existe aucune exception pour une seule appli : pour utiliser Av0X Core, il faut le désactiver, et le laisser désactivé tant que tu utilises l'appli (Av0X Core lui-même serait bloqué à chaque lancement).</p><ol><li>Vérifie d'abord l'empreinte SHA-256 du setup (section <a href="#installer">Installer</a>). Ne désactive rien pour un fichier reçu par message.</li><li>Menu Démarrer › tape « Sécurité Windows » › ouvre l'appli, puis clique sur « Contrôle des applications et du navigateur ».<img src="images/tuto-sac/etape-1.webp" width="770" height="720" alt="Accueil de Sécurité Windows, la tuile « Contrôle des applications et du navigateur » est encadrée" loading="lazy"></li><li>Clique sur « Paramètres de Contrôle intelligent des applications ».<img src="images/tuto-sac/etape-2.webp" width="639" height="161" alt="Le lien « Paramètres de Contrôle intelligent des applications » est encadré" loading="lazy"></li><li>Choisis « Désactivé ». Si Windows demande une confirmation, clique sur Oui. Puis relance Av0X-Setup.exe.<img src="images/tuto-sac/etape-3.webp" width="668" height="426" alt="L'option « Désactivé » est encadrée et cochée" loading="lazy"></li></ol><p>Ce que ça change : ton PC perd une protection contre les programmes inconnus. L'antivirus (Microsoft Defender) et SmartScreen restent actifs. N'installe ensuite que des logiciels venant de leur site officiel. Pour revenir en arrière : même chemin, « Activé ». Sur un Windows 11 à jour, c'est possible sans réinstaller ; sur une version plus ancienne, la réactivation peut demander de réinitialiser le PC, et dans ce cas l'option « Activé » est grisée. Désactiver ou non reste ton choix : tu peux aussi attendre une version signée.</p></details>
     <p class="note">Désinstaller : Paramètres Windows › Applications › Av0X Core › Désinstaller.</p>
   </div>
 </section>
