@@ -1,0 +1,8 @@
+/* Bouton Ko-fi flottant : lien simple, logo hébergé ici (aucun script ni traceur Ko-fi) */
+.kofi-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;background:#fff;color:#202020;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.28);transition:transform .15s ease,box-shadow .15s ease}
+.kofi-float img{width:28px;height:auto;display:block}
+.kofi-float:hover{transform:translateY(-2px);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.kofi-float:focus-visible{outline:3px solid #ff5e5b;outline-offset:3px}
+@media (max-width:520px){.kofi-float span{display:none}.kofi-float{padding:9px}}
+@media (prefers-reduced-motion:reduce){.kofi-float{transition:none}.kofi-float:hover{transform:none}}
+@media print{.kofi-float{display:none}}
