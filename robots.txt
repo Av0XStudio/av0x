@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Plan du site :
-Sitemap: https://av0xstudio.github.io/av0x/sitemap.xml
+Sitemap: https://av0x.fr/sitemap.xml
