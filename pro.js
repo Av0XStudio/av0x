@@ -13,8 +13,8 @@ const SCENES = ["Bureau, administratif, commercial", "Photographie", "Ingénieur
   if (io) root.classList.add("js");                  // active le panneau collant (sans JS : trois cartes simples)
   if (!reduce) root.classList.add("fx");             // active les animations ; .anim-off les coupe sans recharger
 
-  // ---------- Thème (six thèmes Pro, palettes dans pro.css) : appliqué avant l'affichage ----------
-  const THEMES = ["av0x", "papier", "givre", "sauge", "ardoise", "encre", "liquide", "contraste"];
+  // ---------- Thème (neuf thèmes Pro, palettes dans pro.css) : appliqué avant l'affichage ----------
+  const THEMES = ["av0x", "papier", "givre", "sauge", "ardoise", "encre", "liquide", "prune", "moka", "contraste"];
   try { const t = localStorage.getItem("av0x-pro-theme"); if (THEMES.includes(t)) root.dataset.theme = t; } catch {} // valeur validée : jamais de texte libre dans le DOM
 
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];

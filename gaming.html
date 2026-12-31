@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Av0X Core Gaming : panneau de widgets gratuit pour joueurs sous Windows</title>
-<meta name="description" content="Av0X Core Gaming : panneau de widgets gratuit pour Windows 10 et 11 (version bêta). CPU, ping, mode jeu, 11 thèmes animés, 58 mascottes pixel art. Sans pub.">
+<meta name="description" content="Av0X Core Gaming : panneau de widgets gratuit pour Windows 10 et 11 (version bêta). CPU, ping, mode jeu, 14 thèmes animés, 60 mascottes pixel art. Sans pub.">
 <link rel="canonical" href="https://av0xstudio.github.io/av0x/gaming.html">
 <meta property="og:url" content="https://av0xstudio.github.io/av0x/gaming.html">
 <meta property="og:title" content="Av0X Core Gaming : ton PC prêt à jouer">
-<meta property="og:description" content="Panneau de widgets gratuit pour Windows 10 et 11, avec 58 mascottes 8 bits.">
+<meta property="og:description" content="Panneau de widgets gratuit pour Windows 10 et 11, avec 60 mascottes 8 bits.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Av0X Studio">
@@ -47,6 +47,9 @@ html[data-theme=warfare]{--bg:#12140e;--alt:#171a12;--line:#3b4230;--tx:#e8e6d9;
 html[data-theme=girly]{--bg:#1f1219;--alt:#271721;--line:#57364c;--tx:#fff;--sub:#f2bfd8;--ac:#ff8fc7;--ac-dk:#b04f86;--blue:#b57bff}
 html[data-theme=classique]{--bg:#14111f;--alt:#1a1627;--line:#3a3350;--tx:#fff;--sub:#b4accb;--ac:#8f7bff;--ac-dk:#5a47c4;--blue:#a395ff}
 html[data-theme=dot]{--bg:#070707;--alt:#0d0d0d;--line:#2a2a2a;--tx:#fff;--sub:#9a9a9a;--ac:#ee3a40;--ac-dk:#8f1218;--blue:#fff}
+html[data-theme=cosmos]{--bg:#08091a;--alt:#0d0f22;--line:#272b52;--tx:#fff;--sub:#a9afd6;--ac:#b4a2ff;--ac-dk:#6350b8;--blue:#ffd98a}
+html[data-theme=aurore]{--bg:#07151a;--alt:#0a1b21;--line:#1d4047;--tx:#f0fffa;--sub:#9cc9c4;--ac:#6ff2b0;--ac-dk:#2c8a60;--blue:#b79cff}
+html[data-theme=manga]{--bg:#0a0a0a;--alt:#121212;--line:#3a3a3a;--tx:#fff;--sub:#b0b0b0;--ac:#fff;--ac-dk:#8a8a8a;--blue:#d8d8d8}
 *{box-sizing:border-box}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -72,17 +75,17 @@ section:nth-of-type(odd):not(:first-of-type){background:var(--alt)}
 /* --- Barre du haut --- */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:#0d0e14e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
-header .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-block:10px}
+header .wrap{max-width:1320px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-block:10px}
 nav{margin-inline:auto}
 .mini-dl{margin-left:auto}
 .brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font:900 1.5rem var(--fd)}
 .brand .sp{width:30px;height:30px}
-nav{display:flex;gap:18px;flex-wrap:wrap}
+nav{display:flex;gap:14px}
 nav a{color:var(--sub);text-decoration:none;font-weight:500}
 nav a:hover{color:var(--tx)}
 nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 .mini-dl{font:700 .9rem var(--fb);color:#14120a;background:var(--ac);padding:7px 14px;border-radius:6px;text-decoration:none;white-space:nowrap}
-@media (max-width:900px){nav{display:none}}
+@media (max-width:1240px){nav{display:none}}
 
 /* --- Héros --- */
 .hero{position:relative;overflow:hidden;padding-block:56px 0;text-align:center;border-top:0}
@@ -197,6 +200,9 @@ nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 @keyframes sign{0%,68%,76%,100%{opacity:.9}70%{opacity:.2}72%{opacity:.8}74%{opacity:.3}}
 @keyframes drop6{0%{transform:translateY(-100%)}40%,100%{transform:translateY(400%)}}
 @keyframes breathe{to{opacity:.55}}
+@keyframes scintille{to{opacity:.25}}
+@keyframes filante{0%,84%{transform:rotate(-24deg) translateX(0);opacity:0}87%{opacity:1}96%,100%{transform:rotate(-24deg) translateX(-260px);opacity:0}}
+@keyframes rideau{from{transform:translateX(-6%) skewX(-4deg)}to{transform:translateX(6%) skewX(5deg)}}
 @keyframes rise40{to{background-position:0 -80px,17px -60px}}
 @keyframes plancton{to{background-position:0 -72px,14px -36px}}
 .panel[data-t=classique]{--panel:#1e1a2b;--panel2:#2a2440f2;--line:#3a3350;--tx:#fff;--sub:#b4accb;--ac:#8f7bff;--blue:#a395ff;--r:8px}
@@ -237,6 +243,16 @@ nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 .panel[data-t=abysses] .fx{background:linear-gradient(#0e5a7a66,#0000 60%)}
 .panel[data-t=abysses] .fx::after{inset:0;background:repeating-linear-gradient(105deg,#0000 0 60px,#8fe9ff14 60px 85px,#0000 85px 150px);-webkit-mask:linear-gradient(#000,#0000 75%);mask:linear-gradient(#000,#0000 75%);animation:breathe 2s ease-in-out infinite alternate}
 .panel[data-t=abysses] .fx::before{inset:0;background:radial-gradient(#8fe9ff99 1px,#0000 2px) 0 0/28px 36px,radial-gradient(#7cf0c866 1px,#0000 1.6px) 14px 18px/28px 36px;animation:plancton 9s linear infinite}
+.panel[data-t=cosmos]{--panel:#08091a;--panel2:#11132ae6;--line:#272b52;--tx:#fff;--sub:#a9afd6;--ac:#b4a2ff;--blue:#ffd98a;--r:12px}
+.panel[data-t=cosmos] .fx{background:radial-gradient(#ffffff80 .7px,#0000 1.3px) 0 0/37px 41px,radial-gradient(ellipse at 80% 0,#4b3f9e80,#0000 60%)}
+.panel[data-t=cosmos] .fx::before{inset:0;background:radial-gradient(#fff 1px,#0000 1.8px) 8px 12px/61px 53px,radial-gradient(#ffd98a 1px,#0000 1.8px) 40px 34px/97px 83px;animation:scintille 2.6s ease-in-out infinite alternate}
+.panel[data-t=cosmos] .fx::after{right:0;top:12%;width:70px;height:2px;background:linear-gradient(90deg,#fff,#0000);opacity:0;animation:filante 7s 1s ease-in infinite}
+.panel[data-t=aurore]{--panel:#07151a;--panel2:#0e2229e6;--line:#1d4047;--tx:#f0fffa;--sub:#9cc9c4;--ac:#6ff2b0;--blue:#b79cff;--r:14px}
+.panel[data-t=aurore] .fx::before{inset:-10% -20% 30%;background:repeating-linear-gradient(98deg,#0000 0 24px,#2fa37c66 48px,#0000 84px);-webkit-mask:linear-gradient(#0000,#000 30%,#0000);mask:linear-gradient(#0000,#000 30%,#0000);animation:rideau 9s ease-in-out infinite alternate}
+.panel[data-t=aurore] .fx::after{inset:-10% -20% 20%;background:repeating-linear-gradient(82deg,#0000 0 40px,#6a4fc266 76px,#0000 120px);-webkit-mask:linear-gradient(#0000,#000 40%,#0000);mask:linear-gradient(#0000,#000 40%,#0000);animation:rideau 13s ease-in-out infinite alternate-reverse}
+.panel[data-t=manga]{--panel:#17171b;--panel2:#1f1f25e6;--line:#5c5c68;--tx:#fff;--sub:#cfcfd8;--ac:#fff;--blue:#fff;--r:3px}
+.panel[data-t=manga] .fx::before{inset:-12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 36'%3E%3Cdefs%3E%3Cg id='e' fill='%2317171b' stroke='%232e2e37'%3E%3Ccircle cx='32' cy='32' r='29.8' stroke-width='4.5'/%3E%3Ccircle cx='32' cy='32' r='23' stroke-width='3.8'/%3E%3Ccircle cx='32' cy='32' r='16.3' stroke-width='3.2'/%3E%3Ccircle cx='32' cy='32' r='9.6' stroke-width='2.6'/%3E%3Ccircle cx='32' cy='32' r='3.8' fill='%232e2e37'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23e' x='-32' y='-54'/%3E%3Cuse href='%23e' x='32' y='-54'/%3E%3Cuse href='%23e' x='-64' y='-36'/%3E%3Cuse href='%23e' x='0' y='-36'/%3E%3Cuse href='%23e' x='64' y='-36'/%3E%3Cuse href='%23e' x='-32' y='-18'/%3E%3Cuse href='%23e' x='32' y='-18'/%3E%3Cuse href='%23e' x='-64' y='0'/%3E%3Cuse href='%23e' x='0' y='0'/%3E%3Cuse href='%23e' x='64' y='0'/%3E%3Cuse href='%23e' x='-32' y='18'/%3E%3Cuse href='%23e' x='32' y='18'/%3E%3Cuse href='%23e' x='-64' y='36'/%3E%3Cuse href='%23e' x='0' y='36'/%3E%3Cuse href='%23e' x='64' y='36'/%3E%3Cuse href='%23e' x='-32' y='54'/%3E%3Cuse href='%23e' x='32' y='54'/%3E%3C/svg%3E") 0 0/64px 36px;animation:houle 6s linear infinite}
+@keyframes houle{0%,100%{transform:translate(0,-4px)}25%{transform:translate(4px,0)}50%{transform:translate(0,4px)}75%{transform:translate(-4px,0)}}
 /* Liquid Glass : lueurs bleue, violette et rose, reflet miroir net, liseré vif en haut à gauche et doux en bas à droite, lentille au bord, éclat qui passe (comme FxLiquid de l'appli) */
 .panel[data-t=liquide]{--panel:#141821;--panel2:#1f2533e6;--line:#ffffff40;--tx:#fff;--sub:#bac4d8;--ac:#8ad8ff;--blue:#c9a0ff;--r:18px}
 .panel[data-t=liquide] .fx{background:linear-gradient(170deg,#ffffff1f 0 30%,#ffffff05 30.5%,#0000 60%),radial-gradient(circle at 20% 15%,#8ad8ff40,#0000 45%),radial-gradient(circle at 85% 80%,#c9a0ff40,#0000 45%),radial-gradient(circle at 80% 10%,#ffb0d82e,#0000 40%);box-shadow:inset 1px 1px 0 #ffffffa6,inset -1px -1px 0 #ffffff40,inset 0 0 14px #ffffff1f}
@@ -357,6 +373,7 @@ nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 .ticks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-weight:500}
 .ticks li::before{content:"✓ ";color:var(--ok)}
 @media (max-width:860px){.price{grid-template-columns:1fr;gap:10px;text-align:center}.ticks{justify-content:center}.price .lead{margin-inline:auto}}
+.feat .f:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:700px){.feat{grid-template-columns:1fr}}
 
 /* --- FAQ --- */
@@ -391,7 +408,7 @@ footer .marque img{height:54px;width:auto}
   <div class="wrap">
     <a class="brand" href="core.html" aria-label="Av0X Core, retour à l'accueil"><span class="sp" data-m="Flamèche"></span>Av0X</a>
     <nav aria-label="Sections">
-      <a href="#apercu">Aperçu</a><a href="#fonctions">Fonctions</a><a href="#nouveautes">Boîte à outils</a><a href="#mode-jeu">Mode jeu</a><a href="#mascottes">Mascottes</a><a href="#installer">Installer</a><a href="#faq">FAQ</a><a href="pro.html" class="switch">Version Pro</a>
+      <a href="#apercu">Aperçu</a><a href="#fonctions">Fonctions</a><a href="#nouveautes">Nouveautés</a><a href="#boite-a-outils">Boîte à outils</a><a href="#mode-jeu">Mode jeu</a><a href="#mascottes">Mascottes</a><a href="#installer">Installer</a><a href="#faq">FAQ</a><a href="pro.html" class="switch">Version Pro</a>
     </nav>
     <a class="mini-dl" href="https://github.com/Av0XStudio/av0x/releases/latest/download/Av0X-Setup.exe" download>Télécharger</a>
   </div>
@@ -416,7 +433,7 @@ footer .marque img{height:54px;width:auto}
         Télécharger
       </a>
     </div>
-    <p class="dl-meta">Windows 10 et 11 · v1.4.0 · 81 Mo · version bêta</p>
+    <p class="dl-meta">Windows 10 et 11 · v1.5.0 · 82 Mo · version bêta</p>
     <ul class="trust" aria-label="Pourquoi lui faire confiance">
       <li>Gratuit, sans pub</li><li>Sans compte</li><li>Rien envoyé à l'auteur</li><li>Site sans cookie ni traceur</li><li><a href="#installer">Empreinte SHA-256 à vérifier</a></li>
     </ul>
@@ -428,7 +445,7 @@ footer .marque img{height:54px;width:auto}
 <section id="apercu">
   <div class="wrap demo">
     <div>
-      <p class="eyebrow">Aperçu · 11 thèmes animés</p>
+      <p class="eyebrow">Aperçu · 14 thèmes animés</p>
       <h2>Un clic sur l'icône, tout est là.</h2>
       <p class="lead">Le panneau s'ouvre près de l'horloge et se referme quand tu cliques ailleurs. Et il prend l'ambiance que tu veux, avec la mascotte qui va avec :</p>
       <div class="vsel" id="vsel" role="group" aria-label="Affichage du panneau">
@@ -447,6 +464,9 @@ footer .marque img{height:54px;width:auto}
         <button type="button" data-t="warfare" data-d="Grille tactique, balayage radar" data-m2="Treillis" style="--c:#c8a14a" aria-pressed="false">Warfare</button>
         <button type="button" data-t="girly" data-d="Verre rose dépoli, bulles et étincelles" data-m2="Axo" style="--c:#ff8fc7" aria-pressed="false">Girly</button>
         <button type="button" data-t="classique" data-d="Verre dépoli, reflet de lumière qui passe" data-m2="Octet" style="--c:#8f7bff" aria-pressed="false">Classique</button>
+        <button type="button" data-t="cosmos" data-d="Ciel étoilé qui scintille, étoiles filantes" data-m2="Cosmo" style="--c:#b4a2ff" aria-pressed="false">Cosmos</button>
+        <button type="button" data-t="aurore" data-d="Rideaux verts et violets qui ondulent dans la nuit" data-m2="Nimbo" style="--c:#6ff2b0" aria-pressed="false">Aurore boréale</button>
+        <button type="button" data-t="manga" data-d="Vagues japonaises noir et blanc, portées par la houle" data-m2="Oni" style="--c:#fff" aria-pressed="false">Manga</button>
         <button type="button" data-t="dot" data-d="Noir, blanc et rouge, matrice de points" data-m2="Bambou" style="--c:#e01f27" aria-pressed="false">Points</button>
       </div>
       <p class="th-desc" id="thDesc" aria-live="off"></p>
@@ -516,6 +536,26 @@ footer .marque img{height:54px;width:auto}
 </section>
 
 <section id="nouveautes">
+  <div class="wrap">
+    <div class="tb-head">
+      <div><p class="eyebrow">Nouveautés 1.5.0</p>
+      <h2>Av0X sur ton écran Corsair Xeneon Edge</h2>
+      <p class="lead">Tu as un écran Xeneon Edge ? Av0X Core y met un widget iCUE tactile. Le pont entre les deux reste sur ton PC. <a href="edge.html">Voir la page Xeneon Edge</a></p></div>
+    </div>
+    <div class="feat">
+      <div class="f"><span class="sp" data-m="Volt"></span><h3>Un widget pour l'Edge</h3><p>Une bande de cartes à faire glisser au doigt : Mascotte, Discord, Système, Heure et météo, Lecture, Toolbox, Pomodoro et Page web. Le pont Av0X ↔ widget est facultatif et éteint par défaut.</p></div>
+      <div class="f"><span class="sp" data-m="Flamèche"></span><h3>La mascotte ouvre l'IA</h3><p>Tu touches la mascotte et ton assistant IA s'ouvre sur l'Edge, si tu en as réglé un dans Av0X. La Boîte à outils peut aussi s'ouvrir sur l'Edge.</p></div>
+      <div class="f"><span class="sp" data-m="Pingo"></span><h3>Discord sur l'Edge</h3><p>Rejoins, change ou quitte un salon vocal d'un appui, et vois qui est dedans (Discord à relier une fois, étapes dans les Paramètres). Tes notifications s'affichent aussi : un toucher les efface et ouvre Discord.</p></div>
+      <div class="f"><span class="sp" data-m="Pulse"></span><h3>Températures et FPS</h3><p>La carte Système affiche températures, charges et FPS du jeu. Les FPS sont mesurés par iCUE, à garder à jour. Si iCUE ne donne pas la température du processeur, HWiNFO (gratuit) prend le relais. Sa version gratuite coupe le partage au bout de 12 h : la carte te dit quoi recocher.</p></div>
+      <div class="f"><span class="sp" data-m="Clic"></span><h3>Tes sites et ta musique</h3><p>YouTube, la carte d'un jeu, un wiki : le vrai site s'affiche dans la carte Page web. Sur la carte Lecture, un curseur règle le volume de Spotify seul.</p></div>
+      <div class="f"><span class="sp" data-m="Pad"></span><h3>Réglages rangés</h3><p>Douze pages aux noms clairs, avec une phrase d'explication en haut de chacune. Dans la boîte à outils, les outils simples sont séparés des outils experts. Chaque carte a sa position, et un bouton ⤢ l'affiche en plein écran.</p></div>
+      <div class="f"><span class="sp" data-m="Oni"></span><h3>Trois nouveaux thèmes</h3><p>Manga et ses vagues japonaises en noir et blanc, avec sa mascotte Oni. Cosmos et son ciel étoilé. Aurore boréale et ses rideaux de lumière. Ils existent dans l'appli et sur l'Edge, où tous les thèmes ont un vrai décor. <a href="#apercu">Les essayer ici</a></p></div>
+    </div>
+    <p class="note">Les widgets Edge n'ont pas encore été essayés sur tous les PC : c'est une version bêta. Après une mise à jour d'Av0X, supprime l'ancien widget dans iCUE et réinstalle-le.</p>
+  </div>
+</section>
+
+<section id="boite-a-outils">
   <div class="wrap">
     <div class="tb-head">
       <img src="images/toolbox-core.webp" width="180" height="194" loading="lazy" alt="Logo Av0X Core Toolbox">
@@ -591,7 +631,7 @@ footer .marque img{height:54px;width:auto}
 
 <section id="mascottes">
   <div class="wrap">
-    <p class="eyebrow">58 mascottes 8 bits</p>
+    <p class="eyebrow">60 mascottes 8 bits</p>
     <h2>Choisis ton compagnon</h2>
     <p class="lead">Chacune est dessinée à la main sur une grille de 12 × 12 pixels, avec son propre mouvement. Ta mascotte devient l'icône près de l'horloge. Clique sur l'une d'elles.</p>
     <div class="filters" id="filters" role="group" aria-label="Familles de mascottes"></div>
@@ -612,7 +652,8 @@ footer .marque img{height:54px;width:auto}
     <details class="hash">
       <summary>Vérifier que le fichier est authentique (facultatif)</summary>
       <span>Vérifier le fichier (PowerShell) : <code style="color:var(--tx)">Get-FileHash .\Av0X-Setup.exe</code> doit donner :</span>
-      <div class="row"><code id="sha">3522ed18637d5d6a38e1b7b42d1c4c6f734fccda5a8cb1bb4c3b6a521919b6e0</code><button class="btn2" id="copySha" type="button">Copier</button><span class="sr-only" role="status" id="copyMsg"></span></div>
+      <div class="row">
+      <code id="sha">dca663a314f0219ed0346f79c113ddf5252ba500ceb0c6147d0112368663f92a</code><button class="btn2" id="copySha" type="button">Copier</button><span class="sr-only" role="status" id="copyMsg"></span></div>
       <span>Compare avec l'empreinte affichée sur cette page. Si elles ne correspondent pas, ne lance pas le fichier.</span>
     </details>
       <details id="sac" class="hash" open><summary>Windows bloque Av0X Core sans bouton « Exécuter quand même »</summary><p>C'est le <b>Contrôle intelligent des applications</b> de Windows 11 (Smart App Control). Il bloque tout programme non signé que Microsoft ne connaît pas encore, et Av0X Core n'est pas encore signé. Il n'existe aucune exception pour une seule appli : pour utiliser Av0X Core, il faut le désactiver, et le laisser désactivé tant que tu utilises l'appli (Av0X Core lui-même serait bloqué à chaque lancement).</p><ol><li>Vérifie d'abord l'empreinte SHA-256 du setup (section <a href="#installer">Installer</a>). Ne désactive rien pour un fichier reçu par message.</li><li>Menu Démarrer › tape « Sécurité Windows » › ouvre l'appli, puis clique sur « Contrôle des applications et du navigateur ».<img src="images/tuto-sac/etape-1.webp" width="770" height="720" alt="Accueil de Sécurité Windows, la tuile « Contrôle des applications et du navigateur » est encadrée" loading="lazy"></li><li>Clique sur « Paramètres de Contrôle intelligent des applications ».<img src="images/tuto-sac/etape-2.webp" width="639" height="161" alt="Le lien « Paramètres de Contrôle intelligent des applications » est encadré" loading="lazy"></li><li>Choisis « Désactivé ». Si Windows demande une confirmation, clique sur Oui. Puis relance Av0X-Setup.exe.<img src="images/tuto-sac/etape-3.webp" width="668" height="426" alt="L'option « Désactivé » est encadrée et cochée" loading="lazy"></li></ol><p>Ce que ça change : ton PC perd une protection contre les programmes inconnus. L'antivirus (Microsoft Defender) et SmartScreen restent actifs. N'installe ensuite que des logiciels venant de leur site officiel. Pour revenir en arrière : même chemin, « Activé ». Sur un Windows 11 à jour, c'est possible sans réinstaller ; sur une version plus ancienne, la réactivation peut demander de réinitialiser le PC, et dans ce cas l'option « Activé » est grisée. Désactiver ou non reste ton choix : tu peux aussi attendre une version signée.</p></details>
@@ -672,7 +713,7 @@ footer .marque img{height:54px;width:auto}
     <a href="core.html"><img src="images/pied-core-blanc.webp" width="94" height="54" loading="lazy" alt="Av0X Core"><span>Les widgets et la boîte à outils pour Windows (Gaming et Pro).</span></a>
     <a href="impact.html"><img src="images/pied-impact-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Impact"><span>L’appli de tir pour Android, en bêta.</span></a>
   </div>
-    <span>Av0X Core Gaming · fait maison · version bêta · <a href="./">Av0X Studio</a> · <a href="core.html">Av0X Core</a> · <a href="pro.html">Édition Pro</a> · <a href="impact.html">Av0X Impact</a> · <a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">☕ Soutenir Av0X</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="mailto:support.av0x@gmail.com">Signaler un bug / une demande</a></span>
+    <span>Av0X Core Gaming · fait maison · version bêta · <a href="./">Av0X Studio</a> · <a href="core.html">Av0X Core</a> · <a href="pro.html">Édition Pro</a> · <a href="edge.html">Widgets Xeneon Edge</a> · <a href="impact.html">Av0X Impact</a> · <a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a> · <a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">☕ Soutenir Av0X</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="mailto:support.av0x@gmail.com">Signaler un bug / une demande</a></span>
     <span>Windows est une marque de Microsoft. Av0X Studio n'est pas affilié à Microsoft.</span>
   </div>
 </footer>

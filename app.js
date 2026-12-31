@@ -29,7 +29,7 @@ function jump(el){el.classList.remove("jump");void el.offsetWidth;el.classList.a
 
 // Octet parle
 const star=document.querySelector(".star"),bubble=document.querySelector(".bubble");
-const lines=["Salut !","Je surveille ton PC.","Bilan : 92/100 !","Clique sur Télécharger !","Ça lag ? On teste.","58 copains m'attendent.","0 € et zéro pub."];
+const lines=["Salut !","Je surveille ton PC.","Bilan : 92/100 !","Clique sur Télécharger !","Ça lag ? On teste.","60 copains m'attendent.","0 € et zéro pub."];
 let li=0,bt;
 function talk(){jump(star.querySelector(".sp,.bob"));bubble.textContent=lines[li++%lines.length];bubble.classList.add("show");clearTimeout(bt);bt=setTimeout(()=>bubble.classList.remove("show"),2200)}
 star.addEventListener("click",talk);

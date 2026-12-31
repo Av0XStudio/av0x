@@ -1,4 +1,4 @@
-/* Av0X Pro — page claire et calme, sept thèmes (palettes de maquette-pro-av0x.html, source unique).
+/* Av0X Pro — page claire et calme, neuf thèmes (palettes de maquette-pro-av0x.html, source unique).
    Le thème actif est l'attribut data-theme de <html> (posé par pro.js) ; il colore toute la page, les aperçus du panneau et l'emblème.
    Aucune police web : police système (Segoe UI sous Windows), pour une page nettement distincte de la version Gaming.
    Règles : on n'anime que transform et opacity ; une seule animation décorative (la respiration des emblèmes).
@@ -12,6 +12,8 @@
 [data-theme=ardoise]{--t-bg:#1B1D21;--t-side:#16181B;--t-card:#23262B;--t-line:#33373E;--t-tx:#ECEEF1;--t-sub:#A3A9B3;--t-ac:#5B8DEF;--t-act:#0B0D10;--t-hover:#2C3036;--t-r:6px;color-scheme:dark}
 [data-theme=encre]{--t-bg:#0E1A2B;--t-side:#0A1422;--t-card:#142338;--t-line:#24385A;--t-tx:#EAF1FA;--t-sub:#9DB0C8;--t-ac:#E0B25C;--t-act:#1A1306;--t-hover:#1C2E4A;--t-r:4px;color-scheme:dark}
 [data-theme=liquide]{--t-bg:#EEF2F7;--t-side:#E4EAF2;--t-card:#FFFFFF;--t-line:#D2DBE7;--t-tx:#0E1520;--t-sub:#475366;--t-ac:#0A64C2;--t-act:#FFFFFF;--t-hover:#E1E8F2;--t-r:14px;color-scheme:light}
+[data-theme=prune]{--t-bg:#F7F3F7;--t-side:#EFE8EF;--t-card:#FFFFFF;--t-line:#E0D4E0;--t-tx:#1F1420;--t-sub:#5F4E60;--t-ac:#7A3B78;--t-act:#FFFFFF;--t-hover:#ECE2EC;--t-r:10px;color-scheme:light}
+[data-theme=moka]{--t-bg:#1F1916;--t-side:#191412;--t-card:#29211D;--t-line:#43362F;--t-tx:#F3EBE4;--t-sub:#B9A898;--t-ac:#D9A06B;--t-act:#1C120A;--t-hover:#362B25;--t-r:8px;color-scheme:dark}
 [data-theme=contraste]{--t-bg:#FFFFFF;--t-side:#F2F2F2;--t-card:#FFFFFF;--t-line:#1A1A1A;--t-tx:#000000;--t-sub:#333333;--t-ac:#0040A0;--t-act:#FFFFFF;--t-hover:#E6E6E6;--t-r:2px;color-scheme:light}
 
 /* Variables de la page (déduites du thème actif) */
@@ -56,18 +58,18 @@ section{padding-block:72px 80px}
 /* --- Barre du haut --- */
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
-header .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
+header .wrap{max-width:1320px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding-block:10px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none;font-weight:700;font-size:1.3rem;line-height:1}
 .brand .em{width:30px;height:30px}
 .brand small{font-size:.75rem;font-weight:600;color:var(--sub);border:1px solid var(--line2);border-radius:999px;padding:3px 9px}
-nav{display:flex;gap:20px;margin-inline:auto}
+nav{display:flex;gap:14px;margin-inline:auto}
 nav a{color:var(--sub);text-decoration:none;font-weight:500}
 nav a:hover{color:var(--tx);text-decoration:underline;text-underline-offset:4px}
 .mini-dl{margin-left:auto;font-weight:600;font-size:.9rem;color:var(--ac-tx);background:var(--ac);padding:8px 16px;border-radius:var(--r);text-decoration:none;white-space:nowrap}
 nav + .mini-dl,.anim-toggle + .mini-dl{margin-left:0}
 .anim-toggle{font:500 .8rem/1 var(--fb);color:var(--sub);background:none;border:1px solid var(--line2);border-radius:999px;padding:7px 12px;cursor:pointer}
 .anim-toggle:hover{color:var(--tx)}
-@media (max-width:900px){nav{display:none}.anim-toggle{margin-left:auto}.mini-dl{margin-left:0}}
+@media (max-width:1240px){nav{display:none}.anim-toggle{margin-left:auto}.mini-dl{margin-left:0}}
 @media (max-width:600px){.anim-toggle{padding:6px 10px;font-size:.75rem}} /* une seule ligne d'en-tête sur téléphone */
 
 /* --- Héros --- */
@@ -249,7 +251,7 @@ footer .marque a{display:flex;align-items:center;gap:14px;color:inherit;text-dec
 footer .marque a:hover span,footer .marque a:focus-visible span{color:var(--tx);text-decoration:underline}
 footer .marque img{height:54px;width:auto}
 /* Logos du pied : blancs sur les thèmes sombres, noirs sur les clairs */
-[data-theme=ardoise] .lg-c,[data-theme=encre] .lg-c,html:not([data-theme=ardoise]):not([data-theme=encre]) .lg-s{display:none}
+[data-theme=ardoise] .lg-c,[data-theme=encre] .lg-c,[data-theme=moka] .lg-c,html:not([data-theme=ardoise]):not([data-theme=encre]):not([data-theme=moka]) .lg-s{display:none}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .anim-off *,.anim-off *::before,.anim-off *::after{animation:none!important;transition:none!important}
