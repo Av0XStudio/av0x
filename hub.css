@@ -58,6 +58,7 @@ h3{margin:0 0 6px;font:700 1.15rem/1.3 var(--fb)}
 .applis a::after{content:"";position:absolute;bottom:0;left:50%;width:6px;height:3px;margin-left:-3px;border-radius:2px;background:#ffffff73;opacity:0}
 .applis .ouverte::after{opacity:1}
 .bureau:not(.ferme) .applis .ouverte::after{background:var(--e2);transform:scaleX(2.7)}
+.barre-vue .liens-float{opacity:0;visibility:hidden}
 /* bulle au-dessus de l'icône : miniature et nom, comme les aperçus de Windows */
 .bulle{position:absolute;z-index:5;left:50%;bottom:calc(100% + 12px);width:max-content;max-width:250px;translate:-50% 0;padding:10px 14px;border:1px solid #ffffff24;border-radius:10px;background:#1c1613f7;color:#cfc4ba;box-shadow:0 16px 34px #000a;font:400 .9rem/1.35 var(--fb);text-align:center;opacity:0;visibility:hidden;transform:translateY(8px) scale(.96);pointer-events:none}
 .bulle img{display:block;width:220px;height:104px;margin:0 0 8px;border-radius:6px;background:#0a0706;object-fit:contain}
@@ -187,6 +188,8 @@ h3{margin:0 0 6px;font:700 1.15rem/1.3 var(--fb)}
   html:not(.anim-off) .x-wrap{animation:x-arrive 1s var(--ease) both;animation-delay:var(--base,0s)}
   html:not(.anim-off) .braises i{animation:monte var(--d) linear infinite;animation-delay:var(--dl)}
   html:not(.anim-off) .braises.pause i{animation-play-state:paused}
+  html:not(.barre-vue) .bureau :is(.marcheur,.vg-sp,.vg-fx),html:not(.barre-vue) .bureau .vg-fx::before,html:not(.barre-vue) .bureau .vg-fx::after{animation-play-state:paused!important}
+  html:not(.anim-off) .liens-float{transition:opacity .25s,visibility .25s}
   html:not(.anim-off) .mini-cible .tour{animation:tourne 40s linear infinite}
   html:not(.anim-off) .mini-cible .imp{animation:tir 7s ease-out infinite both}
   html:not(.anim-off) .mini-cible .i2,html:not(.anim-off) .mini-cible .i2 .onde{animation-delay:.9s}

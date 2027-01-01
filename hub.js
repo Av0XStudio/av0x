@@ -35,6 +35,10 @@
     }
 
     // --- Héros : parallaxe, lueur, impulsion au toucher, braises ---
+    // Barre des tâches à l'écran : elle a déjà TikTok et Ko-fi (hub.css masque les boutons flottants). Hors écran : ses mascottes s'arrêtent.
+    const barre = $(".taches");
+    if (barre) new IntersectionObserver(es => doc.classList.toggle("barre-vue", es[es.length - 1].isIntersecting)).observe(barre);
+
     // Sur téléphone le bureau n'est pas affiché : rien à animer
     const scene = $("#xScene"), braises = $(".braises");
     if (scene && matchMedia("(min-width:900px)").matches) {
