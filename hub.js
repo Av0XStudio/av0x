@@ -17,9 +17,12 @@
     // --- Barre des tâches du premier écran : la vraie heure du visiteur ---
     const heure = $("#heure");
     if (heure) {
-      const d = new Date(), jour = document.createElement("b");
-      jour.textContent = d.toLocaleDateString("fr-FR");
-      heure.replaceChildren(d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), jour);
+      const maj = () => {
+        const d = new Date(), jour = document.createElement("b");
+        jour.textContent = d.toLocaleDateString("fr-FR");
+        heure.replaceChildren(d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), jour);
+      };
+      maj(); setInterval(maj, 10000);
     }
 
     // --- Apparition au défilement ---
@@ -32,8 +35,9 @@
     }
 
     // --- Héros : parallaxe, lueur, impulsion au toucher, braises ---
+    // Sur téléphone le bureau n'est pas affiché : rien à animer
     const scene = $("#xScene"), braises = $(".braises");
-    if (scene) {
+    if (scene && matchMedia("(min-width:900px)").matches) {
       let raf = 0, cx = 0, cy = 0;
       const place = () => {
         raf = 0;
@@ -81,22 +85,21 @@
         const boucle = () => { passe(); setTimeout(boucle, 6000 + Math.random() * 2000); };
         let lance = false;
         const demarre = () => { if (lance) return; lance = true; setTimeout(boucle, 400); };
-        scene.addEventListener("animationend", demarre, { once: true });   // fin de « x-arrive » : après l'intro
+        scene.querySelector(".x-wrap").addEventListener("animationend", demarre, { once: true });   // fin de « x-arrive » : après l'intro
         setTimeout(demarre, 9000);                                           // filet de sécurité
         scene.addEventListener("pointerdown", passe);
       }
 
-      // Braises : directions et tailles au hasard (variables CSS, compatible CSP). Moins nombreuses sur petit écran.
+      // Braises : directions et tailles au hasard (variables CSS, compatible CSP), aux couleurs du thème affiché.
       if (braises) {
-        const nb = matchMedia("(max-width:700px)").matches ? 14 : 26;
-        for (let i = 0; i < nb; i++) {
+        for (let i = 0; i < 26; i++) {
           const b = document.createElement("i");
           b.style.setProperty("--x", (18 + Math.random() * 64).toFixed(1) + "%");
           b.style.setProperty("--dx", (Math.random() * 120 - 60).toFixed(0) + "px");
           b.style.setProperty("--t", (2 + Math.random() * 4).toFixed(1) + "px");
           b.style.setProperty("--d", (5 + Math.random() * 5).toFixed(1) + "s");
           b.style.setProperty("--dl", (-Math.random() * 10).toFixed(1) + "s");
-          b.style.setProperty("--c", Math.random() < .3 ? "#ffb224" : "#e15501");
+          b.style.setProperty("--c", Math.random() < .3 ? "var(--e2)" : "var(--e1)");
           braises.append(b);
         }
         // Pause quand le héros n'est plus à l'écran (économie de batterie)
@@ -106,20 +109,19 @@
 
     // --- Reconstitution de l'appli Core (vitrine-core.css) : CPU/RAM d'exemple qui bougent, ---
     // La classe .fx déclenche les animations de vitrine-core.css (entrée, reflet) : posée quand l'encart est visible.
-    const pan = $("#pan");
+    const pan = $("#pan"), live = document.querySelectorAll("[data-live]");
     if (pan) {
       let visible = false;
       const ws = pan.querySelectorAll(".ap-w");
       const vals = { cpu: [16, 4, 4, 70], ram: [36, 2, 20, 60] };   // départ, amplitude, min, max
       const montre = () => { for (const k in vals) {
-        const t = Math.round(vals[k][0]) + " %";
-        pan.querySelectorAll('[data-live="' + k + '"]').forEach(el => { el.textContent = t; });
+        live.forEach(el => { if (el.dataset.live === k) el.textContent = Math.round(vals[k][0]) + " %"; });
         pan.querySelectorAll('[data-gauge="' + k + '"]').forEach(el => el.style.setProperty("--v", (vals[k][0] / 100).toFixed(2)));
       } };
       montre();
       new IntersectionObserver(es => { visible = es[0].isIntersecting; ws.forEach(w => w.classList.toggle("fx", visible && anime)); }).observe(pan);
       const tic = () => {
-        if (anime && visible && !document.hidden) {
+        if (anime && !document.hidden && (visible || scrollY < innerHeight)) {   // « Core » ou le premier écran est affiché
           for (const k in vals) { const v = vals[k]; v[0] = Math.min(v[3], Math.max(v[2], v[0] + (Math.random() - .5) * v[1] * 2)); }
           montre();
         }

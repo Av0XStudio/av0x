@@ -61,6 +61,8 @@
   <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-ampoule" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M6 12.8a9 9 0 0 1 12 0M9.3 16.3a4.2 4.2 0 0 1 5.4 0M12 19.5h.01"/></symbol>
+  <symbol id="i-son" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.6"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Aller au contenu</a>
 <!--nav-->
@@ -70,7 +72,8 @@
 <!--/nav-->
 <main id="main">
 
-<!-- Premier écran. Ordinateur : un bureau Windows, le panneau Core ouvert près de l'horloge. Téléphone : un bandeau court, puis une porte par produit. -->
+<!-- Premier écran. Ordinateur : un bureau Windows vivant (le panneau Core sort de la mascotte, près de l'horloge ; le thème change tout le bureau).
+     Téléphone : une porte par produit, le titre reste pour les lecteurs d'écran. -->
 <section class="hero" aria-labelledby="titre">
   <div class="bureau" id="xScene">
     <div class="braises" aria-hidden="true"></div>
@@ -88,10 +91,44 @@
       <p class="lead arr">Des widgets près de l'horloge et sur ton Xeneon Edge. Gratuits, faits maison.</p>
       <p class="actions arr"><a class="btn btn-grand" href="core.html#telecharger">Télécharger Av0X Core</a></p>
     </div>
-    <div class="taches" aria-hidden="true">
-      <img class="panneau" src="images/core-panneau.webp" width="988" height="406" alt="">
-      <i class="d"></i><i></i><i></i><i></i>
-      <time id="heure">21:07<b>01/01/2027</b></time>
+    <span class="marcheur" aria-hidden="true"><span class="vg-sp"></span></span>
+    <span class="souffle" aria-hidden="true"></span>
+    <div class="panneau" aria-hidden="true">
+      <p class="legende">Aperçu, thème <b id="nomTheme">Braise</b></p>
+      <div class="vg" data-t="braise">
+        <span class="vg-fx" aria-hidden="true"></span>
+        <div class="vg-mh"><span class="vg-mt">Av0X Core</span><span class="vg-mx"><svg class="vg-ic pin"><use href="#i-pin"/></svg><svg class="vg-ic"><use href="#i-x"/></svg></span></div>
+        <div class="vg-mr">
+          <span class="vg-sp"></span>
+          <svg class="vg-ic"><use href="#i-nuage"/></svg><span class="vg-mi">12°</span>
+          <span class="vg-mc">Claude<span class="vg-mb"><i>5 h<b><u class="b42"></u></b></i><i>7 j<b><u class="b18"></u></b></i></span></span>
+          <span class="vg-mi"><svg class="vg-ic"><use href="#i-horloge"/></svg>3 h 05</span>
+        </div>
+        <div class="vg-mr">
+          <svg class="vg-ic big"><use href="#i-ampoule"/></svg>
+          <span class="vg-mi two">CPU <span data-live="cpu">16 %</span><br>RAM <span data-live="ram">36 %</span></span>
+          <span class="vg-mi two">↓ 3 Ko/s<br>↑ 0 Ko/s</span>
+          <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-outils"/></svg>Outils</span>
+          <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-jeux"/></svg>Jeux</span>
+          <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-eclair"/></svg>Mode jeu</span>
+        </div>
+        <span class="vg-mp">+</span>
+      </div>
+    </div>
+    <div class="taches">
+      <ul class="applis">
+        <li><a href="#studio" aria-label="Le studio"><img src="images/barre/studio.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/av0x-studio-blanc.webp" alt="" loading="lazy"><b>Av0X Studio</b>Qui fait tout ça</span></a></li>
+        <li><a class="ouverte" href="core.html" aria-label="Av0X Core : widgets et outils pour Windows"><img src="images/barre/core.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/core-panneau.webp" alt="" loading="lazy"><b>Av0X Core</b>Widgets et outils pour Windows</span></a></li>
+        <li><a href="edge.html" aria-label="Widget Xeneon Edge : 23 thèmes"><img src="images/barre/edge.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/edge/core.webp" alt="" loading="lazy"><b>Xeneon Edge</b>Ton écran tactile, 23 thèmes</span></a></li>
+        <li><a href="impact.html" aria-label="Av0X Impact : ton carton de tir compté en photo"><img src="images/barre/impact.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/impact/saisie.webp" alt="" loading="lazy"><b>Av0X Impact</b>Ton carton de tir, compté en photo</span></a></li>
+        <li><a class="t-blanc" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><b>TikTok</b>@av0x.studio</span></a></li>
+        <li><a class="t-blanc" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><b>Ko-fi</b>Soutenir Av0X</span></a></li>
+      </ul>
+      <div class="plateau">
+        <button type="button" id="panneauBtn" aria-expanded="true" aria-label="Aperçu du panneau Av0X Core" hidden><span class="vg-sp"></span><span class="bulle" aria-hidden="true"><b>Av0X Core</b>Clique pour ouvrir ou fermer</span></button>
+        <svg aria-hidden="true"><use href="#i-wifi"/></svg><svg aria-hidden="true"><use href="#i-son"/></svg>
+        <time id="heure" aria-hidden="true">21:07<b>01/01/2027</b></time>
+      </div>
     </div>
   </div>
   <ul class="portes">
@@ -168,11 +205,11 @@
       <p>Thèmes animés, 60 mascottes, mode jeu et raccourcis vers tes jeux.</p>
       <div class="ap-w" id="pan-gaming">
           <div class="vc-bureau" aria-hidden="true">
-            <div class="vg" id="vg" data-t="braise">
+            <div class="vg" data-t="braise">
               <span class="vg-fx" aria-hidden="true"></span>
               <div class="vg-mh"><span class="vg-mt">Av0X Core</span><span class="vg-mx"><svg class="vg-ic pin"><use href="#i-pin"/></svg><svg class="vg-ic"><use href="#i-x"/></svg></span></div>
               <div class="vg-mr">
-                <span class="vg-sp" id="vgMascot"></span>
+                <span class="vg-sp"></span>
                 <svg class="vg-ic"><use href="#i-nuage"/></svg><span class="vg-mi">12°</span>
                 <span class="vg-mc">Claude<span class="vg-mb"><i>5 h<b><u class="b42"></u></b></i><i>7 j<b><u class="b18"></u></b></i></span></span>
                 <span class="vg-mi"><svg class="vg-ic"><use href="#i-horloge"/></svg>3 h 05</span>
