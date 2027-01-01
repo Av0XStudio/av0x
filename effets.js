@@ -1,6 +1,6 @@
 // Av0X Studio : effets animés des thèmes de l'appli Core (d'après ThemeFx.cs), dessinés sur canvas.
 // Deux usages : dans le panneau (.vg-fx, fidèle à l'appli) et en grand sur tout le fond du bureau de l'accueil (.decor).
-// Chargé avec defer, avant vitrine-core.js, qui appelle EFFETS.maj() quand le thème change.
+// Chargé avant vitrine-core.js (accueil, core) ou app.js (gaming), qui appelle EFFETS.maj() quand le thème change.
 // Animations coupées : une seule image fixe. Mode jeu, onglet caché ou scène hors écran : rien ne tourne.
 const EFFETS = (() => {
   const doc = document.documentElement, reduit = matchMedia("(prefers-reduced-motion: reduce)");
@@ -259,10 +259,10 @@ const EFFETS = (() => {
   };
   const prepare = s => {
     const w = s.hote.clientWidth, h = s.hote.clientHeight, id = s.hote.closest("[data-t]")?.dataset.t || "braise";
-    if (!w || !h || !THEMES[id]) { s.effet = null; return; }
+    if (!w || !h || !THEMES[id]) { s.effet = null; s.cv.hidden = true; return; }   // Gaming : les autres thèmes restent en CSS
     if (s.effet && s.id === id && s.w === w && s.h === h) return;
     s.ech = s.grand ? 1 : Math.min(devicePixelRatio || 1, 2);          // le fond est flou par nature : inutile de le dessiner en double
-    Object.assign(s, { id, w, h }); s.cv.width = w * s.ech; s.cv.height = h * s.ech;
+    Object.assign(s, { id, w, h }); s.cv.hidden = false; s.cv.width = w * s.ech; s.cv.height = h * s.ech;
     s.effet = THEMES[id](w, h, s.grand ? 1.5 : w / 380, s.grand);
     dessine(s, .016);
   };

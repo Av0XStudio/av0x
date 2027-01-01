@@ -81,7 +81,7 @@ const whos=[...panel.querySelectorAll(".sp"),...document.querySelectorAll(".bran
 function setTheme(b){
   chips.forEach(x=>x.setAttribute("aria-pressed",x===b));panel.dataset.t=b.dataset.t;$("thDesc").textContent="> "+b.dataset.d;
   document.documentElement.dataset.theme=b.dataset.t;
-  fx.classList.remove("fade");void fx.offsetWidth;fx.classList.add("fade");
+  fx.classList.remove("fade");void fx.offsetWidth;fx.classList.add("fade");EFFETS.maj();
   const m=byName[b.dataset.m2];   // chaque thème a sa mascotte (présente dans les deux vues), comme dans l'appli
   if(m)whos.forEach(who=>{const sp=sprites.find(x=>x.cv.parentNode===who);if(sp){sp.m=m;draw(sp.cv,m);who.className="sp "+m.a;who.title=m.n}});
 }

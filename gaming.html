@@ -184,6 +184,7 @@ nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 /* Couche d'effet animé, propre à chaque thème (reprend les effets de l'appli) */
 .fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .fx::before,.fx::after{content:"";position:absolute}
+.fx canvas{width:100%;height:100%}
 .fx.fade{animation:fade .6s}
 @keyframes fade{from{opacity:0}}
 /* Effets recalés sur l'appli (ThemeFx.cs) : mêmes calques, mêmes rythmes */
@@ -193,20 +194,10 @@ nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 @keyframes scan{to{background-position:0 4px}}
 @keyframes slice{0%{top:12%}20%{top:64%}40%{top:30%}60%{top:84%}80%{top:48%}}
 @keyframes rgb{0%,90%,100%{transform:none;text-shadow:none}92%{transform:translateX(3px);text-shadow:-2px 0 #ff00c8,2px 0 #00f0ff}95%{transform:translateX(-2px)}}
-@keyframes neon{0%,70%,79%,100%{opacity:1}72%{opacity:.3}74%{opacity:.9}76%{opacity:.4}}
-@keyframes beam{0%{transform:translateY(-100%)}35%,100%{transform:translateY(340%)}}
-@keyframes sparkle{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-320px) translateX(14px);opacity:0}}
-@keyframes rise52{to{background-position:0 -104px,23px -78px}}
 @keyframes radar{0%{transform:translateX(-100%)}64%,100%{transform:translateX(1100%)}}
 @keyframes blink{50%{opacity:0}}
-@keyframes rain{to{background-position:-30px 120px}}
-@keyframes sign{0%,68%,76%,100%{opacity:.9}70%{opacity:.2}72%{opacity:.8}74%{opacity:.3}}
 @keyframes drop6{0%{transform:translateY(-100%)}40%,100%{transform:translateY(400%)}}
 @keyframes breathe{to{opacity:.55}}
-@keyframes scintille{to{opacity:.25}}
-@keyframes filante{0%,84%{transform:rotate(-24deg) translateX(0);opacity:0}87%{opacity:1}96%,100%{transform:rotate(-24deg) translateX(-260px);opacity:0}}
-@keyframes rideau{from{transform:translateX(-6%) skewX(-4deg)}to{transform:translateX(6%) skewX(5deg)}}
-@keyframes rise40{to{background-position:0 -80px,17px -60px}}
 @keyframes plancton{to{background-position:0 -72px,14px -36px}}
 .panel[data-t=classique]{--panel:#1e1a2b;--panel2:#2a2440f2;--line:#3a3350;--tx:#fff;--sub:#b4accb;--ac:#8f7bff;--blue:#a395ff;--r:8px}
 .panel[data-t=classique] .fx{background:radial-gradient(#ffffff0d .6px,#0000 1px) 0 0/3px 3px,linear-gradient(#ffffff14,#0000 35%),linear-gradient(140deg,#3a2e6b,#0000 75%)}
@@ -220,39 +211,23 @@ nav a.switch{border:1px solid var(--line);border-radius:14px;padding:0 10px}
 .panel[data-t=glitch] .fx::before{left:0;right:0;height:12px;background:#ff00c833;animation:slice 2s steps(1) infinite}
 .panel[data-t=glitch] .wg{animation:rgb 2.6s steps(1) infinite}
 .panel[data-t=cyberpunk]{--panel:#120b1e;--panel2:#1d1230e6;--line:#3a2457;--tx:#fff;--sub:#c2a8e0;--ac:#fcee0a;--blue:#ff2e88;--r:4px}
-.panel[data-t=cyberpunk] .fx{background:radial-gradient(ellipse at 50% 120%,#ff2e8840,#0000 55%)}
-.panel[data-t=cyberpunk] .fx::after{inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ff2e88,inset 0 0 26px #ff2e8866;animation:neon 7s steps(1) infinite}
-.panel[data-t=cyberpunk] .fx::before{left:0;right:0;top:0;height:22%;background:linear-gradient(#0000,#fcee0a1c 70%,#fcee0a55 72%,#0000 74%);animation:beam 4.5s cubic-bezier(.65,0,.35,1) infinite}
 .panel[data-t=girly]{--panel:#2b1a26;--panel2:#3a2434f2;--line:#57364c;--tx:#fff;--sub:#f2bfd8;--ac:#ff8fc7;--blue:#b57bff;--r:16px}
-.panel[data-t=girly] .fx{background:radial-gradient(circle at 15% 0,#ff9ac855,#0000 60%),radial-gradient(circle at 90% 100%,#b57bff55,#0000 60%);box-shadow:inset 0 0 0 1px #ff8fc755;animation:pulse 1.2s ease-in-out infinite alternate}
-.panel[data-t=girly] .fx::before{inset:0;background:radial-gradient(circle,#0000 2.5px,#ffffff59 3px,#0000 4px) 0 0/46px 52px,radial-gradient(circle,#ff8fc760 2px,#0000 3px) 23px 26px/46px 52px;animation:rise52 6s linear infinite}
-.panel[data-t=girly] .fx::after{content:"✦     ✦";white-space:pre;left:22%;bottom:0;color:#fff;font-size:.8rem;text-shadow:0 0 6px #ff8fc7;animation:sparkle 5s 1s linear infinite}
 .panel[data-t=warfare]{--panel:#1b1e16;--panel2:#252a1ee6;--line:#3b4230;--tx:#e8e6d9;--sub:#a8a88c;--ac:#c8a14a;--blue:#8a9a5b;--r:2px}
 .panel[data-t=warfare] .fx{--k:#c8a14acc;background:linear-gradient(var(--k),var(--k)) 8px 8px/14px 2px,linear-gradient(var(--k),var(--k)) 8px 8px/2px 14px,linear-gradient(var(--k),var(--k)) right 8px top 8px/14px 2px,linear-gradient(var(--k),var(--k)) right 8px top 8px/2px 14px,linear-gradient(var(--k),var(--k)) left 8px bottom 8px/14px 2px,linear-gradient(var(--k),var(--k)) left 8px bottom 8px/2px 14px,linear-gradient(var(--k),var(--k)) right 8px bottom 8px/14px 2px,linear-gradient(var(--k),var(--k)) right 8px bottom 8px/2px 14px,linear-gradient(#c8a14a1a 1px,#0000 1px) 0 0/16px 16px,linear-gradient(90deg,#c8a14a1a 1px,#0000 1px) 0 0/16px 16px;background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,no-repeat,repeat,repeat}
 .panel[data-t=warfare] .fx::before{top:0;bottom:0;left:0;width:10%;background:linear-gradient(90deg,#0000,#c8a14a40 85%,#c8a14acc);animation:radar 5s linear infinite}
 .panel[data-t=warfare] .fx::after{right:26px;top:12px;width:6px;height:6px;border-radius:50%;background:#e0402a;box-shadow:0 0 6px #e0402a;animation:blink 1.2s steps(1) infinite}
 .panel[data-t=neotokyo]{--panel:#0f1020;--panel2:#181a30e6;--line:#2e3256;--tx:#fff;--sub:#b3b8da;--ac:#3fe0d0;--blue:#ff4fa0;--r:6px}
-.panel[data-t=neotokyo] .fx{background:linear-gradient(#0000 55%,#3fe0d026)}
-.panel[data-t=neotokyo] .fx::before{inset:0;background:repeating-linear-gradient(104deg,#3fe0d000 0 18px,#3fe0d040 18px 19px) 0 0/200% 200%;animation:rain .6s linear infinite}
-.panel[data-t=neotokyo] .fx::after{content:"夜市";right:86px;top:6px;font:700 1.5rem var(--fb);color:#ff4fa0;text-shadow:0 0 10px #ff4fa0;opacity:.9;animation:sign 6s steps(1) infinite}
 .panel[data-t=terminal]{--panel:#050a05;--panel2:#0b140be6;--line:#1f3a1f;--tx:#c8ffc8;--sub:#6fcf6f;--ac:#33ff66;--blue:#33ff66;--r:0px}
 .panel[data-t=terminal] .fx{background:repeating-linear-gradient(#0000 0 2px,#0007 2px 3px);box-shadow:inset 0 0 0 1px #33ff6699,inset 0 0 18px #33ff6633}
 .panel[data-t=terminal] .fx::before{left:0;right:0;top:0;height:25%;background:linear-gradient(#0000,#33ff6626,#0000);animation:drop6 6s linear infinite}
 .panel[data-t=terminal] .fx::after{right:14px;bottom:12px;width:7px;height:12px;background:#33ff66;animation:blink 1.06s steps(1) infinite}
 .panel[data-t=braise]{--panel:#1a0f0b;--panel2:#261612e6;--line:#4a2a1e;--tx:#fff1e6;--sub:#e0b9a0;--ac:#ff7a2e;--blue:#ffb020;--r:10px}
-.panel[data-t=braise] .fx::after{inset:0;background:radial-gradient(ellipse at 50% 130%,#ff7a2e88,#0000 60%);animation:breathe 1.1s ease-in-out infinite alternate}
-.panel[data-t=braise] .fx::before{inset:0;background:radial-gradient(#ffb35a 1.5px,#0000 2.5px) 0 0/34px 40px,radial-gradient(#ff7a2a 1px,#0000 2px) 17px 20px/34px 40px;animation:rise40 4s linear infinite}
 .panel[data-t=abysses]{--panel:#04121c;--panel2:#0a1e2ce6;--line:#173a52;--tx:#e6f7ff;--sub:#9cc6da;--ac:#4fd8ff;--blue:#7cf0c8}
 .panel[data-t=abysses] .fx{background:linear-gradient(#0e5a7a66,#0000 60%)}
 .panel[data-t=abysses] .fx::after{inset:0;background:repeating-linear-gradient(105deg,#0000 0 60px,#8fe9ff14 60px 85px,#0000 85px 150px);-webkit-mask:linear-gradient(#000,#0000 75%);mask:linear-gradient(#000,#0000 75%);animation:breathe 2s ease-in-out infinite alternate}
 .panel[data-t=abysses] .fx::before{inset:0;background:radial-gradient(#8fe9ff99 1px,#0000 2px) 0 0/28px 36px,radial-gradient(#7cf0c866 1px,#0000 1.6px) 14px 18px/28px 36px;animation:plancton 9s linear infinite}
 .panel[data-t=cosmos]{--panel:#08091a;--panel2:#11132ae6;--line:#272b52;--tx:#fff;--sub:#a9afd6;--ac:#b4a2ff;--blue:#ffd98a;--r:12px}
-.panel[data-t=cosmos] .fx{background:radial-gradient(#ffffff80 .7px,#0000 1.3px) 0 0/37px 41px,radial-gradient(ellipse at 80% 0,#4b3f9e80,#0000 60%)}
-.panel[data-t=cosmos] .fx::before{inset:0;background:radial-gradient(#fff 1px,#0000 1.8px) 8px 12px/61px 53px,radial-gradient(#ffd98a 1px,#0000 1.8px) 40px 34px/97px 83px;animation:scintille 2.6s ease-in-out infinite alternate}
-.panel[data-t=cosmos] .fx::after{right:0;top:12%;width:70px;height:2px;background:linear-gradient(90deg,#fff,#0000);opacity:0;animation:filante 7s 1s ease-in infinite}
 .panel[data-t=aurore]{--panel:#07151a;--panel2:#0e2229e6;--line:#1d4047;--tx:#f0fffa;--sub:#9cc9c4;--ac:#6ff2b0;--blue:#b79cff;--r:14px}
-.panel[data-t=aurore] .fx::before{inset:-10% -20% 30%;background:repeating-linear-gradient(98deg,#0000 0 24px,#2fa37c66 48px,#0000 84px);-webkit-mask:linear-gradient(#0000,#000 30%,#0000);mask:linear-gradient(#0000,#000 30%,#0000);animation:rideau 9s ease-in-out infinite alternate}
-.panel[data-t=aurore] .fx::after{inset:-10% -20% 20%;background:repeating-linear-gradient(82deg,#0000 0 40px,#6a4fc266 76px,#0000 120px);-webkit-mask:linear-gradient(#0000,#000 40%,#0000);mask:linear-gradient(#0000,#000 40%,#0000);animation:rideau 13s ease-in-out infinite alternate-reverse}
 .panel[data-t=manga]{--panel:#17171b;--panel2:#1f1f25e6;--line:#5c5c68;--tx:#fff;--sub:#cfcfd8;--ac:#fff;--blue:#fff;--r:3px}
 .panel[data-t=manga] .fx::before{inset:-12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 36'%3E%3Cdefs%3E%3Cg id='e' fill='%2317171b' stroke='%232e2e37'%3E%3Ccircle cx='32' cy='32' r='29.8' stroke-width='4.5'/%3E%3Ccircle cx='32' cy='32' r='23' stroke-width='3.8'/%3E%3Ccircle cx='32' cy='32' r='16.3' stroke-width='3.2'/%3E%3Ccircle cx='32' cy='32' r='9.6' stroke-width='2.6'/%3E%3Ccircle cx='32' cy='32' r='3.8' fill='%232e2e37'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23e' x='-32' y='-54'/%3E%3Cuse href='%23e' x='32' y='-54'/%3E%3Cuse href='%23e' x='-64' y='-36'/%3E%3Cuse href='%23e' x='0' y='-36'/%3E%3Cuse href='%23e' x='64' y='-36'/%3E%3Cuse href='%23e' x='-32' y='-18'/%3E%3Cuse href='%23e' x='32' y='-18'/%3E%3Cuse href='%23e' x='-64' y='0'/%3E%3Cuse href='%23e' x='0' y='0'/%3E%3Cuse href='%23e' x='64' y='0'/%3E%3Cuse href='%23e' x='-32' y='18'/%3E%3Cuse href='%23e' x='32' y='18'/%3E%3Cuse href='%23e' x='-64' y='36'/%3E%3Cuse href='%23e' x='0' y='36'/%3E%3Cuse href='%23e' x='64' y='36'/%3E%3Cuse href='%23e' x='-32' y='54'/%3E%3Cuse href='%23e' x='32' y='54'/%3E%3C/svg%3E") 0 0/64px 36px;animation:houle 6s linear infinite}
 @keyframes houle{0%,100%{transform:translate(0,-4px)}25%{transform:translate(4px,0)}50%{transform:translate(0,4px)}75%{transform:translate(-4px,0)}}
@@ -474,7 +449,7 @@ details p{color:var(--sub);margin:10px 0 0}
       <p class="th-desc" id="thDesc" aria-live="off"></p>
     </div>
     <div class="panel" data-t="neotokyo" data-v="mini" role="group" aria-label="Exemple de panneau Av0X Core (valeurs simulées)">
-      <span class="fx" aria-hidden="true"></span>
+      <span class="fx vg-fx" aria-hidden="true"></span>
       <!-- Icônes en SVG inline (aucune police d'icônes) -->
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
         <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-8A5.5 5.5 0 0 0 7 9.5 4.2 4.2 0 0 0 7 18z"/></symbol>
@@ -728,6 +703,7 @@ details p{color:var(--sub);margin:10px 0 0}
 
 <script src="mascottes.js"></script>
 <script src="eclat.js"></script>
+<script src="effets.js"></script>
 <script src="app.js"></script>
 <script src="anim.js"></script>
 </body>

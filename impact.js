@@ -3,7 +3,7 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const cibles = document.querySelectorAll(".rev");
   if (!reduce && "IntersectionObserver" in window) {
-    document.documentElement.classList.add("js");
+    document.documentElement.classList.add("apparait");
     const obs = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("vu"); obs.unobserve(e.target); }
     }), { threshold: .15 });

@@ -1,4 +1,4 @@
-// Av0X — accueil : pose les classes (intro, pause), repère « Ton dernier choix », bouton pause, sortie animée au clic.
+// Av0X — page Core, aussi chargé par Impact et Edge pour la pause : pose les classes (intro, pause), repère « Ton dernier choix », bouton pause, sortie animée au clic.
 // La page marche sans ce fichier (deux vrais liens, partage 50/50 fixe) ; ici on ne fait qu'ajouter du mouvement.
 // Le survol 55/45 est en CSS pur (accueil.css) : aucun suivi de la souris.
 (() => {
@@ -41,7 +41,7 @@
       setTimeout(() => { location.href = href; }, SORTIE_MS);
     }));
     // Retour arrière (cache du navigateur) : on retrouve l'accueil intact
-    addEventListener("pageshow", e => { if (e.persisted) choices.classList.remove("sort-pro", "sort-gaming"); });
+    addEventListener("pageshow", e => { if (e.persisted) choices?.classList.remove("sort-pro", "sort-gaming"); });
 
     // Bouton pause (WCAG 2.2.2) : les reflets et le néon bouclent ; préférence partagée avec les autres pages
     const btn = document.getElementById("animBtn");

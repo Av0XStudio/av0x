@@ -68,20 +68,22 @@ code{background:#0a0908;border:1px solid var(--line);border-radius:6px;padding:2
 .note.attention{border-left-color:#ffb224}
 .hash,.faq details{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 16px;margin:10px 0}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;padding:6px 0}
+summary::after{content:"+";margin-left:auto;padding-left:12px;font-size:1.4rem;color:var(--or-tx)}
+details[open] summary::after{content:"–"}
 details p{margin:0 0 14px;color:var(--sub)}
 details[open]{border-color:var(--ac)}
 .faq{max-width:720px;margin:12px auto 0}
 .fin{text-align:center}
 .legal{color:var(--sub);font-size:.9rem}
 
-/* Apparition au défilement : seulement avec JS (classe .js), sinon tout est visible */
-.js .rev{opacity:0;transform:translateY(18px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
-.js .rev.vu{opacity:1;transform:none}
-.js .fn.vu:hover{transform:translateY(-3px)}
+/* Apparition au défilement : seulement avec JS (classe .apparait), sinon tout est visible */
+.apparait .rev{opacity:0;transform:translateY(18px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1)}
+.apparait .rev.vu{opacity:1;transform:none}
+.apparait .fn.vu:hover{transform:translateY(-3px)}
 
 @media (prefers-reduced-motion:no-preference){
-  .defile img{animation:defile 14s ease-in-out infinite alternate}
-  .btn-grand#dl-haut{animation:glow 2.6s ease-in-out infinite}
+  html:not(.anim-off) .defile img{animation:defile 14s ease-in-out infinite alternate}
+  html:not(.anim-off) .btn-grand#dl-haut{animation:glow 2.6s ease-in-out infinite}
   .hero-txt>*{animation:arrive .6s cubic-bezier(.22,1,.36,1) both}
   .hero-txt>*:nth-child(2){animation-delay:.08s}.hero-txt>*:nth-child(3){animation-delay:.16s}.hero-txt>*:nth-child(4){animation-delay:.24s}.hero-txt>*:nth-child(5){animation-delay:.32s}.hero-txt>*:nth-child(6){animation-delay:.4s}
 }

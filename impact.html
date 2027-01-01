@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="impact.css">
 <link rel="stylesheet" href="cible.css">
 <link rel="stylesheet" href="commun.css">
+<script src="accueil.js"></script>
 <script src="eclat.js" defer></script>
 <script src="cible.js" defer></script>
 <script src="impact.js" defer></script>
@@ -38,7 +39,7 @@
 <a class="skip" href="#main">Aller au contenu</a>
 <!--nav-->
 <header class="site"><nav class="topnav" aria-label="Navigation du site">
-  <a class="tn-logo" href="./"><img src="images/av0x-studio-blanc.webp" width="88" height="50" alt="Av0X Studio, accueil"></a><a href="core.html"><span>Av0X </span>Core</a><a href="edge.html"><span>Xeneon </span>Edge</a><a href="impact.html" aria-current="page"><span>Av0X </span>Impact</a><a href="guides.html">Guides</a><a class="tn-dl" href="core.html#telecharger">Télécharger</a>
+  <a class="tn-logo" href="./"><img src="images/av0x-studio-blanc.webp" width="88" height="50" alt="Av0X Studio, accueil"></a><a href="core.html"><span>Av0X </span>Core</a><a href="edge.html"><span>Xeneon </span>Edge</a><a href="impact.html" aria-current="page"><span>Av0X </span>Impact</a><a href="guides.html">Guides</a><a class="tn-dl" href="#installer">Télécharger</a>
 </nav></header>
 <!--/nav-->
 <main id="main">
@@ -53,7 +54,7 @@
       <a class="btn btn-grand" id="dl-haut" href="https://github.com/Av0XStudio/av0x/releases/download/impact-v1.0-beta13/Av0X-Impact-1.0-beta13.apk" download>Devenir bêta-testeur</a>
       <a class="lien-sec" href="#installer">En savoir plus</a>
     </p>
-    <p class="meta">Android 12+ · gratuite · 18 ans et plus</p>
+    <p class="meta">APK de 3,2 Mo · Android 12+ · gratuite · 18 ans et plus</p>
   </div>
   <div class="hero-vis" data-cible="10">
     <svg class="viseur" viewBox="0 0 300 300" role="img" aria-label="Cible de pistolet 10 mètres : un viseur se pose et trois impacts apparaissent près du centre">
@@ -163,7 +164,8 @@
     </div>
     <p>Av0X Impact arrive bientôt sur le Play Store. En attendant, la bêta s'installe directement : le bouton télécharge l'APK (3,2 Mo, version 1.0-beta13). Ouvre-le sur ton téléphone ; Android te demandera d'autoriser l'installation depuis ton navigateur, c'est normal.</p>
     <p><a class="btn btn-grand" id="dl-bas" href="https://github.com/Av0XStudio/av0x/releases/download/impact-v1.0-beta13/Av0X-Impact-1.0-beta13.apk" download>Devenir bêta-testeur</a></p>
-    <p class="meta">Empreinte SHA-256 de l'APK : <code>a4f74daf502e428dede05ace20adfbb2744d8a7f9b276e17b520ba3f014a6a49</code></p>
+    <p class="meta">Empreinte SHA-256 de l'APK : <code id="sha">a4f74daf502e428dede05ace20adfbb2744d8a7f9b276e17b520ba3f014a6a49</code></p>
+    <p><button type="button" class="copier" id="copier" hidden>Copier l'empreinte</button></p>
     <p class="meta">Un défaut, un trou raté par le scan ? Écris à <a href="mailto:support.av0x@gmail.com?subject=B%C3%AAta-testeur%20Av0X%20Impact">support.av0x@gmail.com</a></p>
   </div>
 </section>
@@ -172,7 +174,7 @@
   <h2 id="t-faq">Questions fréquentes</h2>
   <div class="faq">
     <details><summary>L'appli est-elle gratuite ?</summary><p>Oui, elle est gratuite et sans publicité.</p></details>
-    <details><summary>Pourquoi une « bêta » ?</summary><p>L'appli est en bêta. Elle fonctionne, mais elle a été essayée sur peu de téléphones. Si tu trouves un défaut, ou si le scan rate un trou, tu peux toujours corriger à la main.</p></details>
+    <details><summary>Pourquoi une « bêta » ?</summary><p>L'appli fonctionne, mais elle a été essayée sur peu de téléphones. Si tu trouves un défaut, ou si le scan rate un trou, tu peux toujours corriger à la main.</p></details>
     <details><summary>Le scan est-il fiable ?</summary><p>Il repère la plupart des trous d'un carton bien éclairé et bien cadré, mais pas tous, surtout en lumière très faible. Relis toujours le résultat avant d'enregistrer : tu peux ajouter, déplacer ou supprimer un impact.</p></details>
     <details><summary>Puis-je l'utiliser sans Internet ?</summary><p>Oui, c'est même son mode normal : elle n'a pas d'accès à Internet.</p></details>
     <details><summary>Comment récupérer mes données dans un tableur ?</summary><p>Dans l'appli, exporte tes séances en CSV, puis ouvre le fichier avec Excel ou LibreOffice. Pour déplacer toutes tes données vers un autre téléphone, utilise la sauvegarde.</p></details>
@@ -203,6 +205,7 @@
     <div><b>Légal</b><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#donnees">Données personnelles</a></li><li><a href="impact-confidentialite.html">Confidentialité d'Impact</a></li></ul></div>
   </nav>
   <p class="pied-fin">Av0X Studio (Avox) · fait maison · version bêta. Windows est une marque de Microsoft ; Corsair, iCUE et Xeneon Edge sont des marques de Corsair ; Android est une marque de Google. Av0X Studio n'est affilié à aucune de ces entreprises.</p>
+  <p><button class="anim-toggle" id="animBtn" type="button" hidden>❚❚ Animations</button></p>
   <div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
 </footer>
 <!--/pied-->
