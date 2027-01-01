@@ -101,9 +101,14 @@
   box-shadow:0 30px 60px -20px #000c;transition:background-color .6s,border-color .6s,border-radius .6s,color .6s}
 .vg[data-t=cyberpunk]{--panel:#120b1e;--line:#3a2457;--tx:#fff;--sub:#c2a8e0;--ac:#fcee0a;--blue:#ff2e88;--r:4}
 .vg[data-t=neotokyo]{--panel:#0f1020;--line:#2e3256;--tx:#fff;--sub:#b3b8da;--ac:#3fe0d0;--blue:#ff4fa0;--r:6}
+.vg[data-t=cosmos]{--panel:#08091a;--line:#272b52;--tx:#fff;--sub:#a9afd6;--ac:#b4a2ff;--blue:#ffd98a;--r:12}
+.vg[data-t=aurore]{--panel:#07151a;--line:#1d4047;--tx:#f0fffa;--sub:#9cc9c4;--ac:#6ff2b0;--blue:#b79cff;--r:14}
+.vg[data-t=girly]{--panel:#2b1a26;--line:#57364c;--tx:#fff;--sub:#f2bfd8;--ac:#ff8fc7;--blue:#b57bff;--r:16}
 .vg>*{position:relative;z-index:1}
 .vg>.vg-fx{position:absolute;z-index:0;inset:0;pointer-events:none;overflow:hidden}
-.vg-fx::before,.vg-fx::after{content:"";position:absolute}
+.vg-fx canvas{display:block;width:100%;height:100%}
+/* sans effets.js (qui ajoute un canvas) : braises simples en CSS */
+.vg-fx:empty::before,.vg-fx:empty::after{content:"";position:absolute}
 .vg-fx.fade{animation:vg-fade .8s}
 @keyframes vg-fade{from{opacity:0}}
 /* braise : lueur qui respire + points qui montent */
@@ -111,18 +116,6 @@
 .vg[data-t=braise] .vg-fx::before{inset:0;background:radial-gradient(#ffb35a 1.5px,#0000 2.5px) 0 0/calc(var(--u)*34) calc(var(--u)*40),radial-gradient(#ff7a2a 1px,#0000 2px) calc(var(--u)*17) calc(var(--u)*20)/calc(var(--u)*34) calc(var(--u)*40);animation:vg-rise 4s linear infinite}
 @keyframes vg-breathe{to{opacity:.55}}
 @keyframes vg-rise{to{background-position:0 calc(var(--u)*-80),calc(var(--u)*17) calc(var(--u)*-60)}}
-/* cyberpunk : halo rose, liseré néon qui grésille, faisceau jaune */
-.vg[data-t=cyberpunk] .vg-fx{background:radial-gradient(ellipse at 50% 120%,#ff2e8840,#0000 55%)}
-.vg[data-t=cyberpunk] .vg-fx::after{inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ff2e88,inset 0 0 calc(var(--u)*26) #ff2e8866;animation:vg-neon 7s steps(1) infinite}
-.vg[data-t=cyberpunk] .vg-fx::before{left:0;right:0;top:0;height:42%;background:linear-gradient(#0000,#fcee0a1c 70%,#fcee0a55 72%,#0000 74%);animation:vg-beam 4.5s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes vg-neon{0%,70%,79%,100%{opacity:1}72%{opacity:.3}74%{opacity:.9}76%{opacity:.4}}
-@keyframes vg-beam{0%{transform:translateY(-100%)}35%,100%{transform:translateY(190%)}}
-/* néo-tokyo : pluie turquoise, enseigne rose */
-.vg[data-t=neotokyo] .vg-fx{background:linear-gradient(#0000 55%,#3fe0d026)}
-.vg[data-t=neotokyo] .vg-fx::before{inset:0;background:repeating-linear-gradient(104deg,#3fe0d000 0 18px,#3fe0d040 18px 19px) 0 0/200% 200%;animation:vg-rain .6s linear infinite}
-.vg[data-t=neotokyo] .vg-fx::after{content:"夜市";right:calc(var(--u)*86);top:calc(var(--u)*6);font:700 calc(var(--u)*24) var(--fb);color:#ff4fa0;text-shadow:0 0 10px #ff4fa0;opacity:.9;animation:vg-sign 6s steps(1) infinite}
-@keyframes vg-rain{to{background-position:-30px 120px}}
-@keyframes vg-sign{0%,68%,76%,100%{opacity:.9}70%{opacity:.2}72%{opacity:.8}74%{opacity:.3}}
 /* contenu (gaming.html, vue mini) */
 .vg-ic{width:calc(var(--u)*15);height:calc(var(--u)*15);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .vg-ic.big{width:calc(var(--u)*20);height:calc(var(--u)*20)}
@@ -145,7 +138,7 @@
 .vg-sp canvas{width:100%;height:100%;image-rendering:pixelated;display:block;transition:opacity .5s}
 .vg-sp.sway{animation:vg-sway 3s ease-in-out infinite;transform-origin:50% 100%}
 .vg-sp.squish{animation:vg-squish 2s ease-in-out infinite;transform-origin:50% 100%}
-.vg-sp.bob{animation:vg-bob 2.4s ease-in-out infinite}
+.vg-sp:is(.bob,.float){animation:vg-bob 2.4s ease-in-out infinite}
 .vg-sp.hop{animation:vg-hop 1.6s cubic-bezier(.3,0,.4,1) infinite}
 @keyframes vg-sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @keyframes vg-squish{50%{transform:scale(1.08,.9)}}

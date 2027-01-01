@@ -27,13 +27,18 @@
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="vitrine-core.css">
 <link rel="stylesheet" href="hub.css">
+<link rel="stylesheet" href="cible.css">
+<link rel="stylesheet" href="bureau.css">
 <link rel="stylesheet" href="intro.css">
 <link rel="stylesheet" href="commun.css">
 <link rel="preload" as="image" href="images/intro/x.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="fonts/barlow-condensed-600.woff2" crossorigin>
 <script src="intro.js"></script>
 <script src="mascottes.js" defer></script>
+<script src="effets.js" defer></script>
 <script src="vitrine-core.js" defer></script>
+<script src="cible.js" defer></script>
+<script src="bureau.js" defer></script>
 <script src="hub.js"></script>
 </head>
 <body>
@@ -56,6 +61,7 @@
   <symbol id="i-jeux" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/></symbol>
   <symbol id="i-agrandir" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
   <symbol id="i-nuage" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.95A5.5 5.5 0 0 1 17 9.2 4.4 4.4 0 0 1 17.5 18z"/></symbol>
+  <symbol id="i-moins" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="module" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75"><rect x="4" y="4" width="7" height="7" rx="1.75"/><rect x="4" y="13" width="7" height="7" rx="1.75"/><rect x="13" y="13" width="7" height="7" rx="1.75"/></g><rect x="13" y="4" width="7" height="7" rx="1.75" fill="#2F5BD3"/></symbol>
   <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
@@ -76,7 +82,7 @@
      Téléphone : une porte par produit, le titre reste pour les lecteurs d'écran. -->
 <section class="hero" aria-labelledby="titre">
   <div class="bureau" id="xScene">
-    <div class="braises" aria-hidden="true"></div>
+    <div class="decor" aria-hidden="true"></div>
     <div class="x-wrap" aria-hidden="true">
       <div class="x-fig">
         <picture><source media="(max-width:899px)" srcset="images/intro/x.webp"><img class="x-img" src="images/intro/x-grand.webp" width="790" height="982" alt=""></picture>
@@ -91,36 +97,37 @@
       <p class="lead arr">Des widgets près de l'horloge et sur ton Xeneon Edge. Gratuits, faits maison.</p>
       <p class="actions arr"><a class="btn btn-grand" href="core.html#telecharger">Télécharger Av0X Core</a></p>
     </div>
-    <span class="marcheur" aria-hidden="true"><span class="vg-sp"></span></span>
+    <button type="button" class="marcheur" hidden><span class="vg-sp"></span><span class="bulle" aria-hidden="true"><b data-mascotte>Flamèche</b>Clique ou attrape-moi</span></button>
     <span class="souffle" aria-hidden="true"></span>
-    <div class="panneau" aria-hidden="true">
-      <p class="legende">Aperçu, thème <b id="nomTheme">Braise</b></p>
+    <!-- Les boutons sont activés par bureau.js ; sans lui, le panneau reste une image fidèle -->
+    <div class="panneau" role="group" aria-label="Aperçu du panneau Av0X Core">
+      <div class="legende"><span>Aperçu, thème <b data-theme>Braise</b></span><span class="teintes" role="group" aria-label="Thème de l'aperçu" hidden><button type="button" data-va="braise" aria-label="Braise" aria-pressed="true"></button><button type="button" data-va="cyberpunk" aria-label="Cyberpunk" aria-pressed="false"></button><button type="button" data-va="neotokyo" aria-label="Néo-Tokyo" aria-pressed="false"></button><button type="button" data-va="cosmos" aria-label="Cosmos" aria-pressed="false"></button><button type="button" data-va="aurore" aria-label="Aurore" aria-pressed="false"></button><button type="button" data-va="girly" aria-label="Girly" aria-pressed="false"></button></span></div>
       <div class="vg" data-t="braise">
         <span class="vg-fx" aria-hidden="true"></span>
-        <div class="vg-mh"><span class="vg-mt">Av0X Core</span><span class="vg-mx"><svg class="vg-ic pin"><use href="#i-pin"/></svg><svg class="vg-ic"><use href="#i-x"/></svg></span></div>
-        <div class="vg-mr">
+        <div class="vg-mh"><span class="vg-mt">Av0X Core</span><span class="vg-mx"><button type="button" class="pin" id="epingle" aria-label="Épingler le panneau" aria-pressed="true" disabled><svg class="vg-ic" aria-hidden="true"><use href="#i-pin"/></svg></button><button type="button" id="panneauX" aria-label="Fermer le panneau" disabled><svg class="vg-ic" aria-hidden="true"><use href="#i-x"/></svg></button></span></div>
+        <div class="vg-mr" aria-hidden="true">
           <span class="vg-sp"></span>
           <svg class="vg-ic"><use href="#i-nuage"/></svg><span class="vg-mi">12°</span>
           <span class="vg-mc">Claude<span class="vg-mb"><i>5 h<b><u class="b42"></u></b></i><i>7 j<b><u class="b18"></u></b></i></span></span>
           <span class="vg-mi"><svg class="vg-ic"><use href="#i-horloge"/></svg>3 h 05</span>
         </div>
         <div class="vg-mr">
-          <svg class="vg-ic big"><use href="#i-ampoule"/></svg>
-          <span class="vg-mi two">CPU <span data-live="cpu">16 %</span><br>RAM <span data-live="ram">36 %</span></span>
-          <span class="vg-mi two">↓ 3 Ko/s<br>↑ 0 Ko/s</span>
-          <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-outils"/></svg>Outils</span>
-          <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-jeux"/></svg>Jeux</span>
-          <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-eclair"/></svg>Mode jeu</span>
+          <svg class="vg-ic big" aria-hidden="true"><use href="#i-ampoule"/></svg>
+          <span class="vg-mi two" aria-hidden="true">CPU <span data-live="cpu">16 %</span><br>RAM <span data-live="ram">36 %</span></span>
+          <span class="vg-mi two" aria-hidden="true">↓ 3 Ko/s<br>↑ 0 Ko/s</span>
+          <button type="button" class="vg-mi bt" data-ouvre="fen-outils" aria-haspopup="dialog" disabled><svg class="vg-ic" aria-hidden="true"><use href="#i-outils"/></svg>Outils</button>
+          <button type="button" class="vg-mi bt" popovertarget="volet-jeux" aria-haspopup="dialog" disabled><svg class="vg-ic" aria-hidden="true"><use href="#i-jeux"/></svg>Jeux</button>
+          <button type="button" class="vg-mi bt" popovertarget="volet-mj" aria-haspopup="dialog" disabled><svg class="vg-ic" aria-hidden="true"><use href="#i-eclair"/></svg>Mode jeu</button>
         </div>
-        <span class="vg-mp">+</span>
+        <span class="vg-mp" aria-hidden="true">+</span>
       </div>
     </div>
     <div class="taches">
       <ul class="applis">
         <li><a href="#studio" aria-label="Le studio"><img src="images/barre/studio.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/av0x-studio-blanc.webp" alt="" loading="lazy"><b>Av0X Studio</b>Qui fait tout ça</span></a></li>
-        <li><a class="ouverte" href="core.html" aria-label="Av0X Core : widgets et outils pour Windows"><img src="images/barre/core.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/core-panneau.webp" alt="" loading="lazy"><b>Av0X Core</b>Widgets et outils pour Windows</span></a></li>
-        <li><a href="edge.html" aria-label="Widget Xeneon Edge : 23 thèmes"><img src="images/barre/edge.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/edge/core.webp" alt="" loading="lazy"><b>Xeneon Edge</b>Ton écran tactile, 23 thèmes</span></a></li>
-        <li><a href="impact.html" aria-label="Av0X Impact : ton carton de tir compté en photo"><img src="images/barre/impact.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/impact/saisie.webp" alt="" loading="lazy"><b>Av0X Impact</b>Ton carton de tir, compté en photo</span></a></li>
+        <li><a class="ouverte" href="core.html" data-fen="fen-core" aria-label="Av0X Core : widgets et outils pour Windows"><img src="images/barre/core.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/core-panneau.webp" alt="" loading="lazy"><b>Av0X Core</b>Widgets et outils pour Windows</span></a></li>
+        <li><a href="edge.html" data-fen="fen-edge" aria-label="Widget Xeneon Edge : 23 thèmes"><img src="images/barre/edge.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/edge/core.webp" alt="" loading="lazy"><b>Xeneon Edge</b>Ton écran tactile, 23 thèmes</span></a></li>
+        <li><a href="impact.html" data-fen="fen-impact" aria-label="Av0X Impact : ton carton de tir compté en photo"><img src="images/barre/impact.webp" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><img src="images/impact/saisie.webp" alt="" loading="lazy"><b>Av0X Impact</b>Ton carton de tir, compté en photo</span></a></li>
         <li><a class="t-blanc" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><b>TikTok</b>@av0x.studio</span></a></li>
         <li><a class="t-blanc" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" width="34" height="34" alt=""><span class="bulle" aria-hidden="true"><b>Ko-fi</b>Soutenir Av0X</span></a></li>
       </ul>
@@ -130,9 +137,72 @@
         <time id="heure" aria-hidden="true">21:07<b>01/01/2027</b></time>
       </div>
     </div>
+    <section class="fen" id="fen-core" role="dialog" aria-labelledby="fen-core-t" tabindex="-1" hidden>
+      <div class="fen-barre"><img src="images/barre/core.webp" width="20" height="20" alt="" loading="lazy"><strong id="fen-core-t">Av0X Core</strong><button type="button" data-reduire aria-label="Réduire"><svg aria-hidden="true"><use href="#i-moins"/></svg></button><button type="button" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="fen-corps fen-core">
+        <img src="images/toolbox-core.webp" width="180" height="194" alt="" loading="lazy">
+        <div><p>Météo, CPU, réseau, jeux et boîte à outils, dans un petit panneau près de l'horloge.</p>
+        <p>Gratuit, pour Windows 10 et 11.</p></div>
+      </div>
+      <p class="fen-pied"><a class="btn" href="core.html#telecharger">Télécharger Av0X Core</a><a href="core.html">Voir la page</a></p>
+    </section>
+    <section class="fen" id="fen-edge" role="dialog" aria-labelledby="fen-edge-t" tabindex="-1" hidden>
+      <div class="fen-barre"><img src="images/barre/edge.webp" width="20" height="20" alt="" loading="lazy"><strong id="fen-edge-t">Widget Xeneon Edge</strong><button type="button" data-reduire aria-label="Réduire"><svg aria-hidden="true"><use href="#i-moins"/></svg></button><button type="button" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="fen-corps fen-edge">
+        <img src="images/edge/core.webp" width="1600" height="439" alt="Le widget Xeneon Edge dans le thème choisi" loading="lazy">
+        <fieldset class="choix"><legend class="vh">Thème du widget</legend>
+          <label><input type="radio" name="fen-theme" value="core" checked><span>Points</span></label>
+          <label><input type="radio" name="fen-theme" value="cyberpunk"><span>Cyberpunk</span></label>
+          <label><input type="radio" name="fen-theme" value="manga"><span>Manga</span></label>
+          <label><input type="radio" name="fen-theme" value="papier"><span>Papier</span></label>
+        </fieldset>
+      </div>
+      <p class="fen-pied"><a class="btn" href="edge.html">Voir la page</a><span>Inclus dans Av0X Core</span></p>
+    </section>
+    <section class="fen" id="fen-impact" role="dialog" aria-labelledby="fen-impact-t" tabindex="-1" hidden>
+      <div class="fen-barre"><img src="images/barre/impact.webp" width="20" height="20" alt="" loading="lazy"><strong id="fen-impact-t">Av0X Impact : tir à 10 m</strong><button type="button" data-reduire aria-label="Réduire"><svg aria-hidden="true"><use href="#i-moins"/></svg></button><button type="button" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="fen-corps fen-tir" data-cible="5">
+        <svg class="viseur" viewBox="0 0 300 300" role="img" aria-label="Cible de pistolet 10 mètres">
+          <circle class="noir" cx="150" cy="150" r="53.55"/><circle class="r" cx="150" cy="150" r="139.95"/><circle class="r" cx="150" cy="150" r="125.55"/><circle class="r" cx="150" cy="150" r="111.15"/><circle class="r" cx="150" cy="150" r="96.75"/><circle class="r" cx="150" cy="150" r="82.35"/><circle class="r" cx="150" cy="150" r="67.95"/><circle class="r clair" cx="150" cy="150" r="39.15"/><circle class="r clair" cx="150" cy="150" r="24.75"/><circle class="r clair" cx="150" cy="150" r="10.35"/>
+          <circle class="mouche" cx="150" cy="150" r="4.5"/>
+          <g class="tirs"></g>
+          <g class="croix"><path d="M150 4v60M150 236v60M4 150h60M236 150h60"/><circle cx="150" cy="150" r="18"/></g>
+        </svg>
+        <div class="jeu" hidden>
+          <p class="jeu-score" aria-live="polite"><span class="jeu-dernier">–</span><span class="jeu-total">0,0 · 0/5</span></p>
+          <p class="jeu-aide"></p>
+          <button type="button" class="copier jeu-reset" hidden>Recommencer</button>
+        </div>
+      </div>
+      <p class="fen-pied"><a class="btn" href="impact.html">Voir la page</a><span>Android, en bêta</span></p>
+    </section>
+    <section class="fen" id="fen-outils" role="dialog" aria-labelledby="fen-outils-t" tabindex="-1" hidden>
+      <div class="fen-barre"><img src="images/barre/core.webp" width="20" height="20" alt="" loading="lazy"><strong id="fen-outils-t">Boîte à outils</strong><button type="button" data-reduire aria-label="Réduire"><svg aria-hidden="true"><use href="#i-moins"/></svg></button><button type="button" data-fermer aria-label="Fermer"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="fen-corps fen-outils">
+        <div class="fen-tete"><img src="images/toolbox-core.webp" width="180" height="194" alt="" loading="lazy"><p><b>Mon PC a un problème</b>Choisis le symptôme, un pré-diagnostic automatique te dit où regarder.</p></div>
+        <ul><li>Lent ou lag</li><li>Plantage</li><li>Mises à jour</li><li>Nettoyage</li><li>Installation</li><li>Disque</li></ul>
+        <fieldset class="choix"><legend class="vh">Mode</legend>
+          <label><input type="radio" name="fen-mode" value="debutant" checked><span>Débutant</span></label>
+          <label><input type="radio" name="fen-mode" value="expert"><span>Expert</span></label>
+        </fieldset>
+        <p class="m-deb">Des conseils et un bouton « Réparer automatiquement », avec une seule confirmation.</p>
+        <p class="m-exp">Tout le détail, avec un bandeau BÊTA qui prévient.</p>
+      </div>
+      <p class="fen-pied"><a class="btn" href="gaming.html#boite-a-outils">Voir tous les outils</a></p>
+    </section>
+    <div class="volet" id="volet-jeux" popover role="dialog" aria-labelledby="v-jeux-t">
+      <strong id="v-jeux-t">Jeux</strong>
+      <p>Dans l'appli, tes jeux Steam et Epic sont ici : un clic les lance. Sur ce bureau, il y en a un.</p>
+      <button type="button" data-ouvre="fen-impact"><img src="images/barre/impact.webp" width="30" height="30" alt="" loading="lazy">Tir à 10 m</button>
+    </div>
+    <div class="volet" id="volet-mj" popover role="dialog" aria-labelledby="v-mj-t">
+      <strong id="v-mj-t">Mode jeu</strong>
+      <p id="mjTexte" aria-live="polite">Plan d'alimentation Performances, effets d'Av0X coupés, couleur des LED si tu en as choisi une. Ne touche jamais à ton jeu.</p>
+      <button type="button" id="mjBtn">Activer le mode jeu</button>
+    </div>
   </div>
   <ul class="portes">
-    <li><a class="p-core" href="core.html"><strong>Core</strong> <span>Widgets et outils pour Windows.</span></a></li>
+    <li><a class="p-core" href="core.html"><strong>Core</strong> <span>Widgets et outils pour Windows.</span></a><button type="button" class="p-theme" aria-label="Thème suivant" hidden><b data-theme>Braise</b><svg aria-hidden="true"><use href="#i-convertir"/></svg></button></li>
     <li><a class="p-edge" href="edge.html"><strong>Edge</strong> <span>Ton Xeneon Edge, 23 thèmes.</span></a></li>
     <li><a class="p-impact" href="impact.html"><strong>Impact</strong> <span>Ton carton de tir, compté en photo.</span></a></li>
   </ul>

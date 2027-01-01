@@ -1,4 +1,4 @@
-// Av0X Studio : accueil. Parallaxe du X, braises, apparitions au défilement, aperçus de Core, bouton pause.
+// Av0X Studio : accueil. Parallaxe du X, apparitions au défilement, aperçus de Core, bouton pause.
 // Chargé dans <head> sans defer : pose .anim-off / .rev-on avant le premier affichage (pas de saut visuel).
 // Sans ce script la page reste complète et lisible (rien n'est caché, rien ne bouge).
 (() => {
@@ -34,13 +34,13 @@
       document.querySelectorAll(".rev").forEach(el => obs.observe(el));
     }
 
-    // --- Héros : parallaxe, lueur, impulsion au toucher, braises ---
+    // --- Héros : parallaxe, lueur, impulsion au toucher ---
     // Barre des tâches à l'écran : elle a déjà TikTok et Ko-fi (hub.css masque les boutons flottants). Hors écran : ses mascottes s'arrêtent.
     const barre = $(".taches");
     if (barre) new IntersectionObserver(es => doc.classList.toggle("barre-vue", es[es.length - 1].isIntersecting)).observe(barre);
 
     // Sur téléphone le bureau n'est pas affiché : rien à animer
-    const scene = $("#xScene"), braises = $(".braises");
+    const scene = $("#xScene");
     if (scene && matchMedia("(min-width:900px)").matches) {
       let raf = 0, cx = 0, cy = 0;
       const place = () => {
@@ -91,23 +91,7 @@
         const demarre = () => { if (lance) return; lance = true; setTimeout(boucle, 400); };
         scene.querySelector(".x-wrap").addEventListener("animationend", demarre, { once: true });   // fin de « x-arrive » : après l'intro
         setTimeout(demarre, 9000);                                           // filet de sécurité
-        scene.addEventListener("pointerdown", passe);
-      }
-
-      // Braises : directions et tailles au hasard (variables CSS, compatible CSP), aux couleurs du thème affiché.
-      if (braises) {
-        for (let i = 0; i < 26; i++) {
-          const b = document.createElement("i");
-          b.style.setProperty("--x", (18 + Math.random() * 64).toFixed(1) + "%");
-          b.style.setProperty("--dx", (Math.random() * 120 - 60).toFixed(0) + "px");
-          b.style.setProperty("--t", (2 + Math.random() * 4).toFixed(1) + "px");
-          b.style.setProperty("--d", (5 + Math.random() * 5).toFixed(1) + "s");
-          b.style.setProperty("--dl", (-Math.random() * 10).toFixed(1) + "s");
-          b.style.setProperty("--c", Math.random() < .3 ? "var(--e2)" : "var(--e1)");
-          braises.append(b);
-        }
-        // Pause quand le héros n'est plus à l'écran (économie de batterie)
-        new IntersectionObserver(es => braises.classList.toggle("pause", !es[0].isIntersecting)).observe(scene);
+        scene.addEventListener("pointerdown", e => { if (!e.target.closest("a,button,.fen,.panneau")) passe(); });
       }
     }
 

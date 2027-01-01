@@ -1,0 +1,46 @@
+/* Cible de pistolet 10 m, jouable avec cible.js : page Impact (10 coups) et fenêtre Impact de l'accueil (5 coups) */
+.viseur{width:min(320px,80vw);height:auto;overflow:visible;filter:drop-shadow(0 0 30px #e1550122)}
+.viseur .r{fill:none;stroke:#f4efea;stroke-opacity:.45;stroke-width:1.5}
+.viseur .noir{fill:#161311;stroke:#f4efea;stroke-opacity:.6;stroke-width:1.5}
+.viseur .clair{stroke-opacity:.6}
+.viseur .mouche{fill:var(--ac)}
+.viseur .dash{fill:none;stroke:var(--ac);stroke-width:1.5;stroke-dasharray:3 9;opacity:.8}
+.viseur .tour{transform-box:fill-box;transform-origin:center}
+.viseur .croix{fill:none;stroke:var(--ac);stroke-width:2.5;stroke-linecap:round}
+.viseur .trou{fill:#0a0908;stroke:var(--ac);stroke-width:2}
+.viseur .imp path{stroke:#fff;stroke-width:2.5;stroke-linecap:round}
+.viseur .onde{fill:none;stroke:var(--ac);stroke-width:2;opacity:0}
+.viseur .imp{transform-box:fill-box;transform-origin:center}
+/* cible jouable (activée par cible.js) */
+.viseur.jouable{cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border-radius:50%}
+.viseur.jouable:focus-visible{outline:3px solid var(--ac);outline-offset:6px}
+.viseur.joue .demo{display:none}
+.viseur .coup{transform-box:fill-box;transform-origin:center}
+.viseur .coup path{stroke:#fff;stroke-width:2;stroke-linecap:round}
+.viseur .coup.dernier .trou{fill:var(--ac)}
+.jeu{text-align:center;min-height:5.5em}
+.jeu-aide{margin:0;color:var(--sub);font-size:.95rem}
+.jeu-score{margin:4px 0 8px;display:flex;gap:16px;justify-content:center;align-items:baseline;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-variant-numeric:tabular-nums}
+.jeu-dernier{font-size:2rem;color:var(--ac);min-width:2.5em}
+.jeu-total{font-size:1.25rem}
+/* visée en cours : le viseur est placé par cible.js, il ne sort pas de la cible */
+.viseur.vise{overflow:hidden}
+.viseur.vise .croix{animation:none!important}
+.copier{min-height:44px;min-width:44px;padding:8px 16px;background:none;color:var(--tx);border:1px solid var(--ac);border-radius:8px;font:inherit;font-weight:700;cursor:pointer}
+.copier:hover{background:#e1550126}
+
+@media (prefers-reduced-motion:no-preference){
+  html:not(.anim-off) .viseur .tour{animation:tourne 40s linear infinite}
+  html:not(.anim-off) .viseur .coup{animation:coup .35s ease-out}
+  html:not(.anim-off) .viseur .croix{animation:cible-pose 7s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+  html:not(.anim-off) .viseur .imp{animation:tir 7s ease-out infinite both}
+  html:not(.anim-off) .viseur .i2{animation-delay:.9s}html:not(.anim-off) .viseur .i3{animation-delay:1.8s}
+  html:not(.anim-off) .viseur .onde{animation:onde 7s ease-out infinite;transform-box:fill-box;transform-origin:center}
+  html:not(.anim-off) .viseur .i2 .onde{animation-delay:.9s}html:not(.anim-off) .viseur .i3 .onde{animation-delay:1.8s}
+}
+@keyframes coup{0%{opacity:0;transform:scale(2.2)}60%{opacity:1;transform:scale(.9)}100%{transform:scale(1)}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes cible-pose{0%,100%{transform:scale(1.12)}50%{transform:scale(1)}}
+/* chaque impact apparaît, reste, puis tous s'effacent avant la boucle */
+@keyframes tir{0%,4%{opacity:0;transform:scale(2)}9%{opacity:1;transform:scale(.9)}12%,88%{opacity:1;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}
+@keyframes onde{0%,4%{opacity:0;transform:scale(.6)}6%{opacity:.9}20%{opacity:0;transform:scale(5)}100%{opacity:0;transform:scale(5)}}

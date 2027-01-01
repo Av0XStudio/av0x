@@ -28,7 +28,9 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-400.woff2" crossorigin>
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="impact.css">
+<link rel="stylesheet" href="cible.css">
 <link rel="stylesheet" href="commun.css">
+<script src="cible.js" defer></script>
 <script src="impact.js" defer></script>
 </head>
 <body>
@@ -52,8 +54,8 @@
     </p>
     <p class="meta">Android 12+ · gratuite · 18 ans et plus</p>
   </div>
-  <div class="hero-vis">
-    <svg class="viseur" id="cible" viewBox="0 0 300 300" role="img" aria-label="Cible de pistolet 10 mètres : un viseur se pose et trois impacts apparaissent près du centre">
+  <div class="hero-vis" data-cible="10">
+    <svg class="viseur" viewBox="0 0 300 300" role="img" aria-label="Cible de pistolet 10 mètres : un viseur se pose et trois impacts apparaissent près du centre">
       <circle class="noir" cx="150" cy="150" r="53.55"/><circle class="r" cx="150" cy="150" r="139.95"/><circle class="r" cx="150" cy="150" r="125.55"/><circle class="r" cx="150" cy="150" r="111.15"/><circle class="r" cx="150" cy="150" r="96.75"/><circle class="r" cx="150" cy="150" r="82.35"/><circle class="r" cx="150" cy="150" r="67.95"/><circle class="r clair" cx="150" cy="150" r="39.15"/><circle class="r clair" cx="150" cy="150" r="24.75"/><circle class="r clair" cx="150" cy="150" r="10.35"/>
       <circle class="mouche" cx="150" cy="150" r="4.5"/>
       <g class="tour"><circle class="dash" cx="150" cy="150" r="148"/></g>
@@ -65,10 +67,10 @@
       <g class="tirs"></g>
       <g class="croix"><path d="M150 4v60M150 236v60M4 150h60M236 150h60"/><circle cx="150" cy="150" r="18"/></g>
     </svg>
-    <div class="jeu" id="jeu" hidden>
-      <p class="jeu-aide" id="jeuAide">À toi : touche la cible, 10 coups.</p>
-      <p class="jeu-score" aria-live="polite"><span id="jeuDernier">–</span><span id="jeuTotal">0,0 · 0/10</span></p>
-      <button type="button" class="copier" id="jeuReset" hidden>Recommencer</button>
+    <div class="jeu" hidden>
+      <p class="jeu-aide">À toi : touche la cible, 10 coups.</p>
+      <p class="jeu-score" aria-live="polite"><span class="jeu-dernier">–</span><span class="jeu-total">0,0 · 0/10</span></p>
+      <button type="button" class="copier jeu-reset" hidden>Recommencer</button>
     </div>
   </div>
 </section>
