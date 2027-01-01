@@ -52,3 +52,4 @@ html{scroll-padding-top:76px}
 }
 @media (prefers-reduced-motion:no-preference){.pied .kofi-float:hover{transform:translateY(-2px)}}
 @media print{.site,.pied{display:none}}
+@media (max-width:359px){.site .topnav{padding-inline:8px;gap:0}.site .topnav a:not(.tn-logo){padding-inline:7px}}   /* très petits téléphones : le menu tient sur une ligne */

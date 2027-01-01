@@ -58,8 +58,8 @@ const SCENES = ["Bureau, administratif, commercial", "Photographie", "Ingénieur
 
     // ---------- Bouton global « Animations » ----------
     const ab = $("#animBtn");
-    const majBtn = () => { ab.textContent = root.classList.contains("anim-off") ? "▶ Animations" : "❚❚ Animations"; };
-    ab.hidden = false; majBtn();
+    const majBtn = () => { ab.setAttribute("aria-pressed", root.classList.contains("anim-off")); ab.textContent = root.classList.contains("anim-off") ? "▶ Animations" : "❚❚ Animations"; };
+    ab.hidden = false; ab.setAttribute("aria-label", "Pause des animations"); majBtn();
     ab.addEventListener("click", () => {
       const nowOff = !root.classList.contains("anim-off");
       root.classList.toggle("anim-off", nowOff);

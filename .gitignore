@@ -10,3 +10,5 @@ outils/
 # Sauvegardes locales
 *.avant-*
 LISEZMOI.md
+# Notes de travail et outils
+NOTES.md
