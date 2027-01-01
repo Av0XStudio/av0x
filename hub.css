@@ -45,7 +45,7 @@ h3{margin:0 0 6px;font:700 1.15rem/1.3 var(--fb)}
 /* Panneau Core : --u = 1 px de l'appli (vitrine-core.css) */
 .panneau{--u:calc(min(540px,41vw)/380);position:absolute;z-index:2;right:22px;bottom:70px;translate:calc(var(--px)*-8px + var(--gx,0px)) calc(var(--py)*-5px + var(--gy,0px));transform-origin:calc(100% - 150px) 100%}
 .legende{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin:0 0 8px;color:#e6ddd4;font-size:.85rem;text-align:right}
-.legende b{color:var(--e2)}
+.legende b{color:var(--e2)}[data-t=aurore] .legende b{color:#e9e1ff}
 .panneau .vg{transform-origin:calc(100% - 150px) 110%}
 .bureau.ferme .panneau>*{visibility:hidden;opacity:0;transform:translateY(40px) scale(.7)}
 /* onde de couleur partie de la mascotte quand le thème change */

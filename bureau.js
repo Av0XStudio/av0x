@@ -87,6 +87,7 @@
       // clic du milieu, Ctrl, Maj : le lien garde son comportement normal
       if (!large.matches || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       e.preventDefault();
+      if (e.detail > 1) return;                      // double-clic : le second clic ne referme pas la fenêtre
       if (f.ouverte && +f.style.zIndex === z) range(f, false); else ouvre(f, a);
     });
   });
@@ -142,7 +143,7 @@
 
   addEventListener("resize", () => {
     if (epingle) decale(0, 0);
-    fens.forEach(f => { if (f.ouverte) pose(f, f.offsetLeft, f.offsetTop); });
+    if (large.matches) fens.forEach(f => { if (f.ouverte) pose(f, f.offsetLeft, f.offsetTop); });
     $$(".volet:popover-open").forEach(v => v.hidePopover());
   });
 

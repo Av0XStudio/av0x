@@ -75,6 +75,7 @@
       if (visee && !visee.seul) { visee.x = p.x; visee.y = p.y; } else vise(p.x, p.y, false);
     });
     svg.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && visee && !visee.seul) lache(); });
+    svg.addEventListener("blur", () => { if (visee?.seul) { lache(); affiche(); } });
     svg.addEventListener("click", e => {
       if (calme()) { const p = point(e); return tire(p.x, p.y); }
       if (pointeur === "mouse" && !visee) { const p = point(e); vise(p.x, p.y, false); }
