@@ -14,6 +14,14 @@
   document.addEventListener("DOMContentLoaded", () => {
     const $ = s => document.querySelector(s);
 
+    // --- Barre des tâches du premier écran : la vraie heure du visiteur ---
+    const heure = $("#heure");
+    if (heure) {
+      const d = new Date(), jour = document.createElement("b");
+      jour.textContent = d.toLocaleDateString("fr-FR");
+      heure.replaceChildren(d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), jour);
+    }
+
     // --- Apparition au défilement ---
     if (doc.classList.contains("rev-on")) {
       const obs = new IntersectionObserver(es => es.forEach(e => {
