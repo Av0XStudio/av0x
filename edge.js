@@ -1,3 +1,4 @@
+// Pages Xeneon Edge (tout) et accueil (boucle des thèmes seulement).
 // Les deux seules valeurs à changer quand la version ou la release GitHub existe.
 const VERSION_CORE = "1.5";
 // TODO : renseigner l'URL de la release GitHub (.zip) une fois publiée. Vide = lien masqué, pas de faux lien.
@@ -21,6 +22,6 @@ if (boucle && "IntersectionObserver" in window && !matchMedia("(prefers-reduced-
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     if (!visible) boucle.pause();
-    else if (!pauseManuelle) boucle.play().catch(() => {});
+    else if (!pauseManuelle && !document.documentElement.classList.contains("anim-off")) boucle.play().catch(() => {});
   }, { threshold: .4 }).observe(boucle);
 }

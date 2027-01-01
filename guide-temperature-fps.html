@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voir la température du PC et les FPS sous Windows 10 et 11</title>
+<meta name="description" content="Afficher la température du processeur et de la carte graphique, et les FPS en jeu, avec les outils gratuits de Windows 10 et 11. Et savoir quand s'inquiéter.">
+<link rel="canonical" href="https://av0x.fr/guide-temperature-fps.html">
+<meta property="og:url" content="https://av0x.fr/guide-temperature-fps.html">
+<meta property="og:title" content="Voir la température de ton PC et tes FPS">
+<meta property="og:description" content="Afficher la température du processeur et de la carte graphique, et les FPS en jeu, avec les outils gratuits de Windows 10 et 11. Et savoir quand s'inquiéter.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Av0X Studio">
+<meta property="og:image" content="https://av0x.fr/og-studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Av0X Studio en blanc, avec un X éclaboussé, sur fond sombre">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-700.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-400.woff2" crossorigin>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Voir la température de ton PC et tes FPS", "description": "Afficher la température du processeur et de la carte graphique, et les FPS en jeu, avec les outils gratuits de Windows 10 et 11. Et savoir quand s'inquiéter.", "inLanguage": "fr", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "image": "https://av0x.fr/og-studio.jpg", "mainEntityOfPage": "https://av0x.fr/guide-temperature-fps.html", "author": {"@type": "Organization", "name": "Av0X Studio", "url": "https://av0x.fr/"}, "publisher": {"@type": "Organization", "name": "Av0X Studio", "url": "https://av0x.fr/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://av0x.fr/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://av0x.fr/guides.html"}, {"@type": "ListItem", "position": 3, "name": "Températures et FPS", "item": "https://av0x.fr/guide-temperature-fps.html"}]}]}
+</script>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="contenu.css">
+<link rel="stylesheet" href="commun.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+
+<!--nav-->
+<header class="site"><nav class="topnav" aria-label="Navigation du site">
+  <a class="tn-logo" href="./"><img src="images/av0x-studio-blanc.webp" width="88" height="50" alt="Av0X Studio, accueil"></a><a href="core.html"><span>Av0X </span>Core</a><a href="edge.html"><span>Xeneon </span>Edge</a><a href="impact.html"><span>Av0X </span>Impact</a><a href="guides.html" aria-current="true">Guides</a><a class="tn-dl" href="core.html#telecharger">Télécharger</a>
+</nav></header>
+<!--/nav-->
+
+<main id="main" class="wrap texte" tabindex="-1">
+<p class="eyebrow"><a href="guides.html">Guides</a></p>
+<h1>Voir la température de ton PC et tes FPS</h1>
+<p class="chapo">Pour les FPS et la charge du PC en jeu, la Xbox Game Bar de Windows suffit. Pour la carte graphique, le Gestionnaire des tâches donne la température. Pour le processeur, il faut un outil en plus.</p>
+
+<h2>Les FPS en jeu : Xbox Game Bar</h2>
+<ol class="etapes">
+<li>Dans le jeu, appuie sur <kbd>Windows</kbd> + <kbd>G</kbd>.</li>
+<li>Ouvre le widget « Performances ». Il affiche les FPS, le processeur, la carte graphique et la mémoire.</li>
+<li>Clique sur l'épingle pour le garder à l'écran pendant la partie.</li>
+</ol>
+<p>Si les FPS restent vides, Windows te demande peut-être une autorisation : accepte-la, puis redémarre le PC.</p>
+
+<h2>La carte graphique : Gestionnaire des tâches</h2>
+<p>Appuie sur <kbd>Ctrl</kbd> + <kbd>Maj</kbd> + <kbd>Échap</kbd>, ouvre « Performances », puis clique sur « GPU ». La température est en bas de la page. Elle n'apparaît pas sur tous les PC : ça dépend de la carte et de son pilote.</p>
+
+<h2>Le processeur : un outil en plus</h2>
+<p>Le Gestionnaire des tâches ne donne pas la température du processeur. Un outil gratuit comme HWiNFO la lit directement sur les capteurs. Télécharge-le sur son site officiel.</p>
+
+<h2>À partir de combien s'inquiéter ?</h2>
+<p>Il n'y a pas de chiffre valable pour tous les PC. Intel donne un seuil par modèle, le « Tjunction max », en général entre 100 et 110 °C. Quand il est atteint, le processeur ralentit tout seul pour se protéger. L'atteindre en pleine charge n'est donc pas forcément une panne, mais tu perds en vitesse.</p>
+<p>Ce qui doit t'alerter, c'est un changement : un PC plus chaud qu'avant pour le même jeu, des FPS qui chutent après quelques minutes, ou un PC qui s'éteint d'un coup.</p>
+
+<h2>Faire baisser la température</h2>
+<ul>
+<li>Dégage les grilles d'aération. Un portable posé sur un lit s'étouffe.</li>
+<li>PC éteint et débranché, enlève la poussière des grilles et des ventilateurs.</li>
+<li>Limite les FPS dans les options du jeu : la carte graphique travaille moins.</li>
+<li>Sur un PC de plusieurs années, la pâte thermique du processeur peut être à refaire. Si tu ne l'as jamais fait, demande à quelqu'un qui a l'habitude.</li>
+</ul>
+
+<aside class="encart" aria-label="Avec Av0X Core">
+<h2>Avec Av0X Core, c'est plus court</h2>
+<p>La boîte à outils d'Av0X Core regroupe carte graphique, disque et mémoire au même endroit. Elle ajoute la température du processeur si HWiNFO est lancé. Et si tu as un écran Corsair Xeneon Edge, <a href="edge.html">son widget</a> affiche températures, charges et FPS à côté du jeu.</p>
+<p><a class="btn" href="core.html">Découvrir Av0X Core</a> <span class="mini">Gratuit, sans pub, Windows 10 et 11. Version bêta.</span></p>
+</aside>
+
+<h2>Autres guides</h2>
+<ul><li><a href="guide-pc-lent.html">PC lent : que faire, dans l'ordre</a></li><li><a href="guide-reparer-windows.html">Réparer Windows avec DISM et SFC, sans réinstaller</a></li><li><a href="guide-widgets-windows-11.html">Widgets Windows 11 : les afficher, en ajouter, les enlever</a></li></ul>
+<h2>Sources</h2>
+<ul><li><a href="https://learn.microsoft.com/fr-fr/training/modules/optimize-windows-gaming/4-performance-gaming-features" target="_blank" rel="noopener">Microsoft Learn : fonctions de performance pour le jeu</a></li><li><a href="https://www.intel.com/content/www/us/en/support/articles/000005597/processors.html" target="_blank" rel="noopener">Intel : température des processeurs (en anglais)</a></li></ul>
+<p class="maj">Guide écrit le 1er janvier 2027 par Av0X Studio. Une erreur, une étape qui a changé ? <a href="mailto:support.av0x@gmail.com">Écris au studio</a>.</p>
+</main>
+
+<!--pied-->
+<footer class="pied">
+  <div class="pied-marque">
+    <a href="./"><img src="images/pied-studio-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Studio"><span>Le studio : toutes les applis Av0X.</span></a>
+    <a href="core.html"><img src="images/pied-core-blanc.webp" width="94" height="54" loading="lazy" alt="Av0X Core"><span>Les widgets et la boîte à outils pour Windows.</span></a>
+    <a href="impact.html"><img src="images/pied-impact-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Impact"><span>L'appli de tir pour Android, en bêta.</span></a>
+  </div>
+  <nav class="pied-cols" aria-label="Plan du site">
+    <div><b>Logiciels</b><ul><li><a href="core.html">Av0X Core</a></li><li><a href="gaming.html">Core Gaming</a></li><li><a href="pro.html">Core Pro</a></li><li><a href="edge.html">Widget Xeneon Edge</a></li><li><a href="impact.html">Av0X Impact</a></li></ul></div>
+    <div><b>Guides</b><ul><li><a href="guide-widgets-windows-11.html">Widgets sur Windows 11</a></li><li><a href="guide-pc-lent.html">PC lent : que faire ?</a></li><li><a href="guide-reparer-windows.html">Réparer Windows</a></li><li><a href="guide-temperature-fps.html">Températures et FPS</a></li></ul></div>
+    <div><b>Le studio</b><ul><li><a href="./#studio">Qui sommes-nous</a></li><li><a href="./#nouveautes">Nouveautés</a></li><li><a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">Soutenir Av0X</a></li><li><a href="mailto:support.av0x@gmail.com">Signaler un bug</a></li></ul></div>
+    <div><b>Légal</b><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#donnees">Données personnelles</a></li><li><a href="impact-confidentialite.html">Confidentialité d'Impact</a></li></ul></div>
+  </nav>
+  <p class="pied-fin">Av0X Studio (Avox) · fait maison · version bêta. Windows est une marque de Microsoft ; Corsair, iCUE et Xeneon Edge sont des marques de Corsair ; Android est une marque de Google. Av0X Studio n'est affilié à aucune de ces entreprises.</p>
+  <div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
+</footer>
+<!--/pied-->
+</body>
+</html>

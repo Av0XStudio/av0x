@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- URL de mise en ligne : https://av0x.fr/. Mentions légales exclues : la page est en noindex. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://av0x.fr/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://av0x.fr/core.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://av0x.fr/edge.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://av0x.fr/impact.html</loc></url>
-  <url><loc>https://av0x.fr/impact-confidentialite.html</loc></url>
-  <url><loc>https://av0x.fr/gaming.html</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://av0x.fr/pro.html</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://av0x.fr/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/core.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/gaming.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/pro.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/edge.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/impact.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/guides.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/guide-pc-lent.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/guide-reparer-windows.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/guide-temperature-fps.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/guide-widgets-windows-11.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://av0x.fr/impact-confidentialite.html</loc><lastmod>2027-01-01</lastmod></url>
 </urlset>

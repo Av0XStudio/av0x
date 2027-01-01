@@ -46,8 +46,8 @@ else mountParade();
 // Grille + filtres
 const fams=["Toutes",...new Set(MASCOTS.map(m=>m.f))],grid=document.getElementById("mgrid"),info=document.getElementById("mInfo"),fil=document.getElementById("filters");
 MASCOTS.forEach(m=>{
-  const b=document.createElement("button");b.className="m";b.type="button";b.dataset.f=m.f;b.setAttribute("aria-label",`${m.n}, ${m.t}`);
-  b.innerHTML=`<span class="sp"></span><b></b><small></small>`;b.querySelector("b").textContent=m.n;b.querySelector("small").textContent=m.t;
+  const b=document.createElement("button");b.className="m";b.type="button";b.dataset.f=m.f;
+  b.innerHTML=`<span class="sp"></span><b></b> <small></small>`;b.querySelector("b").textContent=m.n;b.querySelector("small").textContent=m.t;
   mount(b.querySelector(".sp"),m);
   b.addEventListener("click",()=>{jump(b.querySelector(".sp"));info.textContent=`> ${m.n} : ${m.d}`});
   grid.appendChild(b);

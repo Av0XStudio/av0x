@@ -2,14 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Av0X Core : panneau de widgets gratuit pour Windows, version Pro ou Gaming</title>
-<meta name="description" content="Av0X Core, panneau de widgets gratuit pour Windows 10 et 11 (version bêta). Choisis ta version : Professionnel (bureau, administratif, commercial, photo, ingénierie) ou Gaming (mode jeu, thèmes animés, mascottes).">
+<title>Av0X Core : widgets et boîte à outils gratuits pour Windows</title>
+<meta name="description" content="Widgets près de l'horloge, bilan de santé du PC, nettoyage et réparation de Windows 10 et 11. Gratuit, sans pub ni compte. Version Gaming ou Pro, en bêta.">
 <link rel="canonical" href="https://av0x.fr/core.html">
 <meta property="og:url" content="https://av0x.fr/core.html">
-<meta property="og:title" content="Av0X Core — ton PC en un coup d'œil">
+<meta property="og:title" content="Av0X Core : ton PC en un coup d'œil">
 <meta property="og:description" content="Panneau de widgets gratuit pour Windows 10 et 11 : une version Professionnelle et une version Gaming.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -19,6 +19,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Av0X Core en blanc, avec un X éclaboussé, sur fond sombre">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "@id": "https://av0x.fr/core.html#app", "name": "Av0X Core", "url": "https://av0x.fr/core.html", "description": "Panneau de widgets et boîte à outils gratuits pour Windows 10 et 11, en version Gaming ou Pro.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Windows 10, Windows 11", "inLanguage": "fr", "image": "https://av0x.fr/og-core.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Av0X Studio", "url": "https://av0x.fr/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://av0x.fr/"}, {"@type": "ListItem", "position": 2, "name": "Av0X Core", "item": "https://av0x.fr/core.html"}]}]}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -28,15 +31,17 @@
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-400.woff2" crossorigin>
 <!-- Lit la préférence « animations en pause » AVANT l'affichage, pour ne pas jouer l'intro puis la couper -->
 <script src="accueil.js"></script>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="contenu.css">
 <link rel="stylesheet" href="vitrine-core.css">
 <script src="mascottes.js" defer></script>
 <script src="vitrine-core.js" defer></script>
 <link rel="stylesheet" href="accueil.css">
-<link rel="stylesheet" href="kofi.css">
+<link rel="stylesheet" href="commun.css">
 </head>
 <body>
-<!-- Icônes des aperçus (contour, couleur du texte). Décoratives : les aperçus sont masqués aux lecteurs d'écran. -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<!-- Icônes des aperçus (contour, couleur du texte). Décoratives : les aperçus sont masqués aux lecteurs d'écran. -->
+<svg class="reserve" width="0" height="0" aria-hidden="true"><defs>
   <symbol id="i-vue" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5M8 3h8l-1 6 3 4H6l3-4z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
@@ -56,14 +61,19 @@
 </defs></svg>
 <a class="skip" href="#choix">Aller aux deux choix</a>
 
+<!--nav-->
+<header class="site"><nav class="topnav" aria-label="Navigation du site">
+  <a class="tn-logo" href="./"><img src="images/av0x-studio-blanc.webp" width="88" height="50" alt="Av0X Studio, accueil"></a><a href="core.html" aria-current="page"><span>Av0X </span>Core</a><a href="edge.html"><span>Xeneon </span>Edge</a><a href="impact.html"><span>Av0X </span>Impact</a><a href="guides.html">Guides</a><a class="tn-dl" href="core.html#telecharger">Télécharger</a>
+</nav></header>
+<!--/nav-->
 <main id="main" tabindex="-1">
   <div class="intro">
-    <h1><img src="images/av0x-core-blanc.webp" width="200" height="123" alt="Av0X Core"></h1>
-    <p>Ton PC en un coup d'œil. Tu l'utilises pour quoi&nbsp;?</p>
+    <h1><img src="images/av0x-core-blanc.webp" width="170" height="105" alt="Av0X Core"> <span>Widgets et boîte à outils gratuits pour Windows</span></h1>
+    <p>Ton PC, tu l'utilises pour quoi&nbsp;?</p>
   </div>
 
-  <!-- Deux moitiés superposées : Gaming dessous (pleine largeur), Pro dessus, découpée par clip-path à 50 %.
-       Au survol, la découpe passe à 55/45 (accueil.css). Sans JS : deux vrais liens, partage 50/50 fixe. -->
+  <!-- Deux moitiés superposées : Gaming dessous (pleine largeur), Pro dessus, découpée par clip-path à 50 %.
+       Au survol, la découpe passe à 55/45 (accueil.css). Sans JS : deux vrais liens, partage 50/50 fixe. -->
   <div class="choices" id="choix">
     <article class="choice pro" data-c="pro">
       <div class="c-body">
@@ -71,7 +81,7 @@
         <h2><a href="pro.html">Professionnel</a></h2>
         <p class="c-d"><b>Votre journée sous contrôle.</b> Pour le bureau, l’administratif, le commercial, la photo et l’ingénierie.</p>
         <ul class="c-pts" aria-label="Points forts"><li>Agenda</li><li>Fuseaux horaires</li><li>Mode concentration</li></ul>
-        <!-- Aperçu décoratif : le vrai panneau de l'édition Pro (thème Papier, vue Développé), valeurs d'exemple -->
+        <!-- Aperçu décoratif : le vrai panneau de l'édition Pro (thème Papier, vue Développé), valeurs d'exemple -->
         <div class="ap-w" aria-hidden="true">
           <div class="vc-bureau" aria-hidden="true">
             <div class="vc" data-t="papier">
@@ -103,7 +113,7 @@
         <h2><a href="gaming.html">Gaming</a></h2>
         <p class="c-d"><b>Ton PC prêt à jouer.</b> Un panneau qui suit ta machine pendant la partie.</p>
         <ul class="c-pts" aria-label="Points forts"><li>Mode jeu</li><li>Ping en direct</li><li>60 mascottes</li></ul>
-        <!-- Aperçu décoratif : même reconstitution que l'accueil (vitrine-core.css/js), thèmes Gaming qui défilent avec leur mascotte -->
+        <!-- Aperçu décoratif : même reconstitution que l'accueil (vitrine-core.css/js), thèmes Gaming qui défilent avec leur mascotte -->
         <div class="ap-w" aria-hidden="true">
           <div class="vc-bureau" aria-hidden="true">
             <div class="vg" id="vg" data-t="braise">
@@ -130,17 +140,92 @@
         <span class="c-go" aria-hidden="true">Voir Gaming <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
     </article>
-    <!-- Fine ligne centrale : suit la découpe (55/45 au survol), purement décorative -->
+    <!-- Fine ligne centrale : suit la découpe (55/45 au survol), purement décorative -->
     <span class="seam" aria-hidden="true"></span>
+  </div>
+
+  <div class="wrap suite">
+    <section id="fonctions" aria-labelledby="t-fonctions">
+      <p class="eyebrow">Dans les deux versions</p>
+      <h2 id="t-fonctions">Ce qu'Av0X Core fait pour ton PC</h2>
+      <div class="grille">
+        <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-vue"/></svg><h3>Des widgets près de l'horloge</h3><p>Météo, musique, processeur et mémoire, minuteur, notes. Tu coches ceux que tu veux, le panneau se referme quand tu cliques ailleurs.</p></div>
+        <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-outils"/></svg><h3>Réparer en un clic</h3><p>Réseau, nettoyage, mises à jour bloquées, pilote graphique trop vieux. Un point de restauration est créé avant, si Windows l'autorise.</p></div>
+        <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-ampoule"/></svg><h3>Un bilan de santé noté sur 100</h3><p>Sept contrôles : fichiers temporaires, corbeille, espace disque, antivirus, mises à jour, redémarrage en attente et programmes au démarrage.</p></div>
+        <div class="card"><svg class="ic" aria-hidden="true"><use href="#i-eclair"/></svg><h3>« Ça lag en jeu ? »</h3><p>25 pings en 6 secondes, puis un verdict clair : le Wi-Fi, la box ou le serveur du jeu.</p></div>
+      </div>
+    </section>
+
+    <section id="boite-a-outils" aria-labelledby="t-outils">
+      <div class="duo presente">
+        <img src="images/toolbox-core.webp" width="180" height="194" loading="lazy" alt="Logo Av0X Core Toolbox">
+        <div>
+          <p class="eyebrow">Boîte à outils</p>
+          <h2 id="t-outils">Mon PC a un problème</h2>
+          <p>Lent, plantage, mises à jour, nettoyage, installation, disque : tu choisis ce qui t'arrive et un pré-diagnostic te dit où regarder. En mode Débutant, une seule confirmation lance la réparation. En mode Expert, tu vois chaque contrôle et tu décides.</p>
+          <p>Tu ne veux que les outils, sans le panneau ? Active « Boîte à outils seule » à l'installation.</p>
+          <p>Pour le faire à la main : <a href="guide-pc-lent.html">PC lent, que faire ?</a> ou <a href="guide-reparer-windows.html">réparer Windows avec SFC et DISM</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="versions" aria-labelledby="t-versions">
+      <p class="eyebrow">Deux versions, même base</p>
+      <h2 id="t-versions">Gaming ou Pro : laquelle prendre ?</h2>
+      <p>Les deux sont gratuites, et tu peux changer plus tard.</p>
+      <div class="tbl-w" tabindex="0" role="region" aria-label="Tableau comparatif Gaming et Pro">
+        <table class="cmp">
+          <thead><tr><td></td><th scope="col">Gaming</th><th scope="col">Pro</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pour qui</th><td>Jeu et ambiances lumineuses (RGB)</td><td>Bureau, administratif, photo, technique</td></tr>
+            <tr><th scope="row">Habillage</th><td>14 thèmes animés, 60 mascottes pixel art</td><td>9 thèmes sobres, 7 emblèmes</td></tr>
+            <tr><th scope="row">Mode jeu</th><td>Oui</td><td>Masqué</td></tr>
+            <tr><th scope="row">Widgets de travail</th><td colspan="2">Notes, fuseaux, unités, lumière du jour, chrono, concentration</td></tr>
+            <tr><th scope="row">En savoir plus</th><td><a href="gaming.html">Voir Core Gaming</a></td><td><a href="pro.html">Voir Core Pro</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="telecharger" aria-labelledby="t-dl">
+      <p class="eyebrow">Windows 10 et 11, version bêta</p>
+      <h2 id="t-dl">Télécharger Av0X Core</h2>
+      <p>Pas d'abonnement, pas de pub, pas de version bridée. Aucune donnée n'est envoyée à l'auteur. Tu es sur ton téléphone ? Envoie-toi le lien de cette page et ouvre-le sur ton PC.</p>
+      <div class="cards">
+        <div class="card"><h3>Av0X Core Gaming</h3><p>Thèmes animés, mascottes, mode jeu.</p><a class="btn" href="https://github.com/Av0XStudio/av0x/releases/latest/download/Av0X-Setup.exe">Télécharger Gaming</a><p class="mini">Av0X-Setup.exe, 82 Mo. <a href="gaming.html#installer">Installer et vérifier le fichier</a></p></div>
+        <div class="card"><h3>Av0X Core Pro</h3><p>Thèmes sobres, outils de bureau.</p><a class="btn" href="https://github.com/Av0XStudio/av0x/releases/latest/download/Av0X-Pro-Setup.exe">Télécharger Pro</a><p class="mini">Av0X-Pro-Setup.exe, 82 Mo. <a href="pro.html#installer">Installer et vérifier le fichier</a></p></div>
+      </div>
+      <p class="note">Le setup n'est pas encore signé, donc Windows peut t'avertir. Choisis « Informations complémentaires », puis « Exécuter quand même », seulement si tu l'as téléchargé ici et comparé son empreinte. Pas de bouton ? <a href="gaming.html#sac">Voir le Contrôle intelligent des applications</a>.</p>
+    </section>
+
+    <section id="faq" aria-labelledby="t-faq">
+      <h2 id="t-faq">Questions fréquentes</h2>
+      <details><summary>Av0X Core est-il vraiment gratuit ?</summary><p>Oui, les deux versions, pour un usage personnel ou au travail. Tu peux soutenir le studio sur Ko-fi si tu veux : un don ne débloque aucune fonction.</p></details>
+      <details><summary>Que supprime le nettoyage ?</summary><p>Les fichiers temporaires de plus de 24 heures et la corbeille. Les fichiers en cours d'utilisation sont laissés en place, et Av0X Core ne nettoie pas le registre.</p></details>
+      <details><summary>La boîte à outils peut-elle casser mon PC ?</summary><p>Elle lance des commandes Windows classiques, comme SFC et DISM, et un risque nul n'existe pas. Chaque action sensible demande ta confirmation. Sauvegarde tes fichiers importants avant un gros nettoyage.</p></details>
+      <details><summary>Est-ce que l'appli envoie mes données ?</summary><p>Rien n'est envoyé à l'auteur : pas de compte, pas de statistiques. L'appli contacte quelques services, comme Open-Meteo pour la météo et GitHub pour vérifier les mises à jour. Le détail est dans les <a href="mentions-legales.html#donnees">mentions légales</a>.</p></details>
+      <details><summary>Ça marche sur un Mac, Linux ou un téléphone ?</summary><p>Non, seulement sur Windows 10 et 11. Pour Android, le studio fait une autre appli : <a href="impact.html">Av0X Impact</a>, pour le tir sportif.</p></details>
+    </section>
   </div>
 </main>
 
-<footer>
-  <span class="studio"><img src="images/av0x-studio-blanc.webp" width="88" height="50" loading="lazy" alt="Av0X Studio"></span>
-  <span>Nouveau : Av0X Core 1.5.0, un widget pour l'écran Corsair Xeneon Edge (<a href="edge.html">voir le widget Xeneon Edge</a>) (<a href="gaming.html#nouveautes">Gaming</a> · <a href="pro.html#nouveautes">Pro</a>)</span>
-  <span>Av0X Core · fait maison · version bêta · gratuit, sans compte, sans traceur · <a href="./">Av0X Studio</a> · <a href="gaming.html">Gaming</a> · <a href="pro.html">Pro</a> · <a href="edge.html">Widgets Xeneon Edge</a> · <a href="impact.html">Impact</a> · <a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a> · <a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">☕ Soutenir Av0X</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="mailto:support.av0x@gmail.com">Signaler un bug / une demande</a></span>
-  <button class="anim-toggle" id="animBtn" type="button" hidden>❚❚ Animations</button>
+<!--pied-->
+<footer class="pied">
+  <div class="pied-marque">
+    <a href="./"><img src="images/pied-studio-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Studio"><span>Le studio : toutes les applis Av0X.</span></a>
+    <a href="core.html"><img src="images/pied-core-blanc.webp" width="94" height="54" loading="lazy" alt="Av0X Core"><span>Les widgets et la boîte à outils pour Windows.</span></a>
+    <a href="impact.html"><img src="images/pied-impact-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Impact"><span>L'appli de tir pour Android, en bêta.</span></a>
+  </div>
+  <nav class="pied-cols" aria-label="Plan du site">
+    <div><b>Logiciels</b><ul><li><a href="core.html">Av0X Core</a></li><li><a href="gaming.html">Core Gaming</a></li><li><a href="pro.html">Core Pro</a></li><li><a href="edge.html">Widget Xeneon Edge</a></li><li><a href="impact.html">Av0X Impact</a></li></ul></div>
+    <div><b>Guides</b><ul><li><a href="guide-widgets-windows-11.html">Widgets sur Windows 11</a></li><li><a href="guide-pc-lent.html">PC lent : que faire ?</a></li><li><a href="guide-reparer-windows.html">Réparer Windows</a></li><li><a href="guide-temperature-fps.html">Températures et FPS</a></li></ul></div>
+    <div><b>Le studio</b><ul><li><a href="./#studio">Qui sommes-nous</a></li><li><a href="./#nouveautes">Nouveautés</a></li><li><a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">Soutenir Av0X</a></li><li><a href="mailto:support.av0x@gmail.com">Signaler un bug</a></li></ul></div>
+    <div><b>Légal</b><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#donnees">Données personnelles</a></li><li><a href="impact-confidentialite.html">Confidentialité d'Impact</a></li></ul></div>
+  </nav>
+  <p class="pied-fin">Av0X Studio (Avox) · fait maison · version bêta. Windows est une marque de Microsoft ; Corsair, iCUE et Xeneon Edge sont des marques de Corsair ; Android est une marque de Google. Av0X Studio n'est affilié à aucune de ces entreprises.</p>
+  <p><button class="anim-toggle" id="animBtn" type="button" hidden>❚❚ Animations</button></p>
+  <div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
 </footer>
-<div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
+<!--/pied-->
 </body>
 </html>

@@ -1,0 +1,61 @@
+/* Pages de contenu (Xeneon Edge, guides, mentions légales, bas de la page Core) : s'appuie sur studio.css (couleurs, polices, boutons). */
+.hero{text-align:center;padding:16px 0 8px}
+.hero h1{font:700 clamp(1.8rem,6vw,2.8rem)/1.15 var(--fb);margin:8px 0}
+.hero h1 b{font-family:"Doto",monospace;font-weight:900;color:var(--ac)}
+section{margin:36px 0}
+.shot{margin:16px 0}
+.shot img,.shot video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.shot figcaption{color:var(--sub);font-size:.9rem;margin-top:6px;text-align:center}
+.duo{display:grid;gap:16px;grid-template-columns:1fr}
+.grille{display:grid;gap:12px;grid-template-columns:1fr;margin:16px 0}
+.grille .card{text-align:left;align-items:flex-start}
+.grille h3{margin:0;font-size:1.1rem}
+p code,.grille code,.note code,li code{background:#2e2824;padding:1px 6px;border-radius:4px;font-size:.9em}
+details{margin:16px 0;border:1px solid var(--line);border-radius:12px;padding:0 16px}
+summary{cursor:pointer;padding:12px 0;min-height:44px;font-weight:600}
+.etapes{padding-left:24px}
+.etapes li{margin:8px 0}
+.etapes li::marker{color:var(--ac);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin:12px 0}
+.liste-fx{columns:2;padding-left:20px;max-width:30rem}
+@media (min-width:760px){.duo{grid-template-columns:1fr 1fr}.grille{grid-template-columns:1fr 1fr}.liste-fx{columns:3}}
+[hidden]{display:none!important}
+
+/* Textes longs : mentions légales, confidentialité, guides */
+.texte{max-width:792px;padding-top:28px}
+.texte h1{font:700 clamp(1.9rem,6vw,2.9rem)/1.12 var(--fb);text-wrap:balance}
+.texte h2{margin-top:44px;text-wrap:balance}
+.texte h3{margin:28px 0 4px;font-size:1.15rem}
+.texte li{margin:6px 0}
+.maj,.mini{color:var(--sub);font-size:.9rem}
+
+/* Bas de la page Core */
+.suite{padding-top:24px}
+.suite section{margin:72px 0}
+.suite h2{font-size:clamp(1.6rem,4vw,2.3rem);text-wrap:balance}
+.ic{width:28px;height:28px;color:#ff8a4d;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cards .card h3{margin:0;font-size:1.25rem}
+.presente{align-items:center;justify-items:start;gap:32px}
+.presente img{width:180px}
+.tbl-w{overflow-x:auto;margin:16px 0}
+.cmp{width:100%;border-collapse:collapse;text-align:left}
+.cmp :is(td,th){padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{color:#ff8a4d;font-size:1.15rem}
+.cmp tbody th{width:28%;font-weight:500;color:var(--sub)}
+@media (max-width:619px){.cmp{font-size:.9rem}.cmp :is(td,th){padding:10px 8px}.suite section{margin:52px 0}.presente img{width:140px}}
+@media (min-width:760px){.duo.presente{grid-template-columns:auto 1fr}}
+
+/* Guides */
+.chapo{margin:16px 0 0;color:var(--sub);font-size:1.15rem}
+.texte .eyebrow a{text-decoration:none}
+.texte h1+.maj{margin-top:12px}
+pre{overflow-x:auto;margin:16px 0;padding:16px;background:#161311;border:1px solid var(--line);border-left:4px solid var(--ac);border-radius:8px;font-size:.95rem}
+pre code{user-select:all}
+kbd{padding:1px 8px;border:1px solid #4a413a;border-bottom-width:3px;border-radius:6px;background:#1f1a17;font:500 .88em var(--fb);white-space:nowrap}
+.encart{margin:56px 0 0;padding:24px;border:1px solid var(--line);border-radius:16px;background:radial-gradient(ellipse 70% 90% at 100% 0,#e1550126,#0000),var(--panel)}
+.encart h2{margin-top:0}
+.encart .mini{display:inline-block;margin:8px 0 0}
+.encart .btn{margin-right:12px}
+.guides{padding:0;list-style:none}
+.texte .guides h2{margin:0;font-size:1.25rem}
+.texte .guides li{margin:0}

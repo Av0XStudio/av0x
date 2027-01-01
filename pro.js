@@ -58,7 +58,7 @@ const SCENES = ["Bureau, administratif, commercial", "Photographie", "Ingénieur
 
     // ---------- Bouton global « Animations » ----------
     const ab = $("#animBtn");
-    const majBtn = () => { ab.textContent = root.classList.contains("anim-off") ? "Animations : en pause" : "Animations : actives"; };
+    const majBtn = () => { ab.textContent = root.classList.contains("anim-off") ? "▶ Animations" : "❚❚ Animations"; };
     ab.hidden = false; majBtn();
     ab.addEventListener("click", () => {
       const nowOff = !root.classList.contains("anim-off");

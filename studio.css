@@ -32,8 +32,6 @@ h2{margin:0 0 8px;font:700 clamp(1.4rem,5vw,1.8rem)/1.2 var(--fb)}
 .hero-impact{text-align:center}
 .hero-impact .logo{display:block;margin:12px auto;width:200px;max-width:60%;border-radius:24px}
 ul.pts{padding-left:20px}
-footer{margin-top:32px;padding:20px 16px 32px;border-top:1px solid var(--line);text-align:center;color:var(--sub);font-size:.9rem}
-footer p{margin:4px 0}
 /* Arrivée douce : seulement transform et opacity, coupée si l'utilisateur réduit les animations */
 @media (prefers-reduced-motion:no-preference){
   .card,.banner{animation:arrive .5s cubic-bezier(.22,1,.36,1) both}
@@ -42,4 +40,9 @@ footer p{margin:4px 0}
 @keyframes arrive{from{opacity:0;transform:translateY(10px)}}
 @media (min-width:760px){.cards{grid-template-columns:1fr 1fr}}
 .eyebrow a{color:inherit}
+/* Carte entièrement cliquable par son lien de titre */
+.carte-lien{position:relative}
+.carte-lien a{color:var(--tx);text-decoration:none}
+.carte-lien a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.carte-lien:hover a{color:#ff8a4d;text-decoration:underline;text-underline-offset:4px}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}

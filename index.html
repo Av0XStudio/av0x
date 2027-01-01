@@ -2,15 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Av0X Studio (Avox) : Av0X Core pour Windows et Av0X Impact pour le tir</title>
-<meta name="description" content="Av0X Studio (Avox), des petits logiciels faits maison. Av0X Core : panneau de widgets gratuit pour Windows 10 et 11 (versions Gaming et Pro, version bêta). Av0X Impact : appli Android pour le tir à 10, 25 et 50 m (bientôt sur Google Play).">
+<title>Av0X Studio (Avox) : logiciels gratuits pour Windows et Android</title>
+<meta name="description" content="Logiciels gratuits et sans pub : Av0X Core, widgets et boîte à outils pour Windows 10 et 11, un widget pour le Corsair Xeneon Edge, et Av0X Impact pour le tir.">
 <link rel="canonical" href="https://av0x.fr/">
 <meta property="og:url" content="https://av0x.fr/">
-<meta property="og:title" content="Av0X Studio : Core et Impact">
-<meta property="og:description" content="Av0X Studio (Avox), des petits logiciels faits maison. Av0X Core : panneau de widgets gratuit pour Windows 10 et 11 (versions Gaming et Pro, version bêta). Av0X Impact : appli Android pour le tir à 10, 25 et 50 m (bientôt sur Google Play).">
+<meta property="og:title" content="Av0X Studio : logiciels gratuits pour Windows et Android">
+<meta property="og:description" content="Logiciels gratuits et sans pub : Av0X Core, widgets et boîte à outils pour Windows 10 et 11, un widget pour le Corsair Xeneon Edge, et Av0X Impact pour le tir.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Av0X Studio">
@@ -19,7 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Av0X Studio en blanc, avec un X éclaboussé, sur fond sombre">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Av0X Studio","alternateName":["Avox","Avox Studio","AV0X"],"url":"https://av0x.fr/","logo":"https://av0x.fr/icon-192.png","sameAs":["https://www.tiktok.com/@av0x.studio"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://av0x.fr/#studio","name":"Av0X Studio","alternateName":["Avox","Avox Studio","AV0X"],"url":"https://av0x.fr/","logo":"https://av0x.fr/icon-192.png","sameAs":["https://www.tiktok.com/@av0x.studio","https://ko-fi.com/av0xstudio","https://github.com/Av0XStudio"]},{"@type":"WebSite","@id":"https://av0x.fr/#site","name":"Av0X Studio","alternateName":["Avox","av0x.fr"],"url":"https://av0x.fr/","inLanguage":"fr","publisher":{"@id":"https://av0x.fr/#studio"}}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -28,13 +28,14 @@
 <link rel="stylesheet" href="vitrine-core.css">
 <link rel="stylesheet" href="hub.css">
 <link rel="stylesheet" href="intro.css">
-<link rel="stylesheet" href="kofi.css">
-<link rel="preload" as="image" href="images/logo-studio-blanc.webp">
-<link rel="preload" as="image" href="images/intro/x.webp">
+<link rel="stylesheet" href="commun.css">
+<link rel="preload" as="image" href="images/intro/x.webp" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="fonts/barlow-condensed-600.woff2" crossorigin>
 <script src="intro.js"></script>
 <script src="mascottes.js" defer></script>
 <script src="vitrine-core.js" defer></script>
 <script src="hub.js"></script>
+<script src="edge.js" defer></script>
 </head>
 <body>
 <div class="splash" aria-hidden="true">
@@ -63,10 +64,14 @@
   <symbol id="i-eclair" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Aller au contenu</a>
-<header class="wrap"><h1><img class="wordmark" src="images/logo-studio-blanc.webp" width="640" height="362" alt="Av0X Studio"></h1></header>
+<!--nav-->
+<header class="site"><nav class="topnav" aria-label="Navigation du site">
+  <a class="tn-logo" href="./" aria-current="page"><img src="images/av0x-studio-blanc.webp" width="88" height="50" alt="Av0X Studio, accueil"></a><a href="core.html"><span>Av0X </span>Core</a><a href="edge.html"><span>Xeneon </span>Edge</a><a href="impact.html"><span>Av0X </span>Impact</a><a href="guides.html">Guides</a><a class="tn-dl" href="core.html#telecharger">Télécharger</a>
+</nav></header>
+<!--/nav-->
 <main id="main">
 
-<section class="wrap hero" aria-label="Présentation du studio">
+<section class="wrap hero" aria-labelledby="titre">
   <div class="x-scene" id="xScene">
     <div class="braises" aria-hidden="true"></div>
     <div class="x-spot" aria-hidden="true"></div>
@@ -75,7 +80,7 @@
       <span class="x-ring" aria-hidden="true"></span>
       <div class="x-fig">
         <img class="x-img" src="images/intro/x.webp" width="418" height="520" alt="">
-        <!-- Contour du X (tracé potrace de l'image, même repère 418x520) : discret en permanence, le laser le parcourt de temps en temps -->
+        <!-- Contour du X (tracé potrace de l'image, même repère 418x520) : discret en permanence, le laser le parcourt de temps en temps -->
         <svg class="x-contour" viewBox="0 0 418 520" aria-hidden="true" focusable="false"><g transform="translate(0 520) scale(1 -1)">
           <path class="trait" pathLength="1" d="M392 504 c-2 -3 -7 -8 -11 -12 -3 -5 -9 -11 -12 -15 -8 -8 -22 -25 -30 -34 -11 -14 -16 -17 -16 -12 0 3 -2 2 -7 -5 -11 -12 -23 -26 -24 -26 -1 0 -2 -1 -2 -3 -3 -7 -16 -19 -19 -17 0 1 1 3 2 5 3 6 1 5 -7 -4 -13 -14 -35 -43 -39 -49 -2 -5 -7 -11 -9 -11 -1 0 -9 10 -13 17 -2 4 -5 8 -7 10 -2 3 -6 8 -9 12 -7 9 -9 12 -11 12 -1 0 -1 -2 5 -11 8 -13 4 -11 -8 5 -16 20 -20 26 -16 27 2 1 3 4 1 6 -1 1 -2 1 -4 -1 -1 -1 -1 -1 -4 2 -11 13 -14 8 -3 -6 11 -15 16 -22 13 -22 -2 0 -8 7 -11 11 -4 8 -14 17 -12 11 0 -1 2 -5 4 -9 3 -7 3 -7 -1 -4 -2 2 -3 2 -4 1 0 -1 -3 -1 -5 0 -2 2 -7 0 -7 -3 0 -2 -1 -3 -1 -3 -2 -1 1 -8 4 -12 2 -2 4 -4 5 -6 2 -4 12 -18 17 -25 3 -4 8 -12 8 -14 0 0 -1 0 -2 1 -3 1 1 -8 8 -16 9 -11 16 -26 10 -20 -3 3 -5 0 -4 -7 0 -8 -2 -13 -7 -11 -4 1 -23 1 -23 0 0 -1 4 -3 8 -4 8 -3 10 -5 6 -5 -7 0 -7 -6 0 -7 4 -1 5 -2 4 -4 0 -1 -1 -2 -2 -1 -1 0 -2 0 -2 -1 0 -1 1 -2 2 -2 3 0 1 -6 -5 -13 -4 -3 -7 -7 -7 -9 -2 -4 -12 -14 -13 -12 -4 4 -11 0 -8 -5 3 -4 -4 -17 -9 -17 -2 0 -2 -1 -3 -3 0 -2 -1 -3 -2 -3 -3 0 -5 -3 -5 -7 1 -3 1 -5 -1 -7 -1 -2 -3 -5 -4 -7 -2 -2 -5 -7 -8 -10 -6 -6 -8 -10 -6 -11 3 -2 -2 -12 -8 -15 -2 0 -3 -2 -3 -3 0 -1 -2 -4 -4 -7 -3 -3 -5 -5 -5 -6 0 -1 -1 -3 -3 -4 -4 -4 -10 -16 -8 -17 2 -1 -3 -9 -8 -15 -2 -3 -5 -6 -6 -8 -1 -3 -5 -9 -10 -15 -8 -12 -19 -29 -18 -30 1 0 17 17 25 28 2 3 7 9 9 12 3 3 7 8 9 11 2 4 5 6 6 6 2 0 8 6 14 15 4 6 5 8 10 10 3 1 7 4 10 7 3 4 5 6 7 6 1 0 5 3 11 10 10 11 12 13 7 6 -3 -4 -4 -6 -2 -7 1 -1 19 16 22 21 1 3 3 4 3 2 0 -1 -3 -6 -4 -7 -2 -1 -2 -2 -1 -4 0 -3 0 -3 -2 -3 -2 0 -2 -1 -1 -3 1 -1 1 -1 4 1 2 3 3 3 6 3 3 -1 5 1 3 5 0 1 1 3 2 5 1 1 2 3 2 3 0 1 4 6 10 12 5 6 11 14 13 17 3 2 6 6 7 8 2 2 3 3 4 3 2 -1 2 0 1 2 0 3 3 9 13 22 2 3 7 9 10 14 7 10 8 10 14 2 5 -8 5 -8 1 -11 -4 -2 -6 -7 -2 -7 3 0 8 2 8 4 0 1 4 -3 18 -22 3 -5 13 -18 19 -26 2 -3 4 -5 5 -5 1 0 1 1 0 3 -1 1 -10 18 -10 18 1 0 3 -3 6 -6 7 -10 23 -25 24 -24 2 0 16 -13 16 -15 0 -1 13 -17 23 -27 4 -4 15 -19 26 -32 17 -24 25 -33 26 -33 1 2 -3 10 -10 20 -4 6 -11 15 -14 21 -3 6 -10 15 -13 20 -13 18 -15 21 -10 22 2 0 4 -1 10 -10 16 -23 25 -26 9 -3 -3 6 -8 12 -9 14 -2 2 -3 4 -3 5 0 4 -2 9 -5 10 -4 3 -15 16 -19 24 -2 3 -5 8 -7 10 -4 6 1 8 6 2 1 -1 3 -4 4 -5 2 -2 4 -3 4 -1 0 0 -4 7 -8 14 -6 9 -8 14 -8 17 0 2 -1 3 -2 4 -1 1 -1 1 0 3 1 2 1 9 -1 11 0 2 -5 -3 -4 -5 1 -3 -6 -1 -8 3 -1 2 -3 5 -5 6 -2 2 -3 5 -4 7 -1 3 -3 5 -6 8 -8 7 -12 13 -9 17 3 2 4 6 2 7 -2 2 -1 5 2 7 2 1 3 2 3 3 0 1 -1 1 -3 -1 -5 -2 -6 -3 -9 0 -2 2 -2 2 -4 0 -4 -2 -11 1 -11 5 0 3 6 9 12 14 3 2 8 7 11 11 3 3 8 10 12 14 15 14 27 30 20 26 -3 -2 -2 0 2 5 2 2 5 5 7 7 1 3 5 7 7 10 6 7 6 9 2 9 -8 1 -5 8 14 32 7 9 14 18 15 21 2 3 4 6 6 7 8 5 10 10 4 9 -4 0 -6 -1 -6 -5 -1 -3 -8 -11 -9 -11 -1 0 -2 -1 -3 -1 -1 -1 -2 -2 -3 -2 -2 0 -6 -2 -11 -6 -8 -7 0 6 16 25 10 12 21 25 26 32 1 3 5 8 8 13 3 4 8 10 10 13 5 7 5 9 -1 4z"/><path class="laser" id="xLaser" pathLength="1" d="M392 504 c-2 -3 -7 -8 -11 -12 -3 -5 -9 -11 -12 -15 -8 -8 -22 -25 -30 -34 -11 -14 -16 -17 -16 -12 0 3 -2 2 -7 -5 -11 -12 -23 -26 -24 -26 -1 0 -2 -1 -2 -3 -3 -7 -16 -19 -19 -17 0 1 1 3 2 5 3 6 1 5 -7 -4 -13 -14 -35 -43 -39 -49 -2 -5 -7 -11 -9 -11 -1 0 -9 10 -13 17 -2 4 -5 8 -7 10 -2 3 -6 8 -9 12 -7 9 -9 12 -11 12 -1 0 -1 -2 5 -11 8 -13 4 -11 -8 5 -16 20 -20 26 -16 27 2 1 3 4 1 6 -1 1 -2 1 -4 -1 -1 -1 -1 -1 -4 2 -11 13 -14 8 -3 -6 11 -15 16 -22 13 -22 -2 0 -8 7 -11 11 -4 8 -14 17 -12 11 0 -1 2 -5 4 -9 3 -7 3 -7 -1 -4 -2 2 -3 2 -4 1 0 -1 -3 -1 -5 0 -2 2 -7 0 -7 -3 0 -2 -1 -3 -1 -3 -2 -1 1 -8 4 -12 2 -2 4 -4 5 -6 2 -4 12 -18 17 -25 3 -4 8 -12 8 -14 0 0 -1 0 -2 1 -3 1 1 -8 8 -16 9 -11 16 -26 10 -20 -3 3 -5 0 -4 -7 0 -8 -2 -13 -7 -11 -4 1 -23 1 -23 0 0 -1 4 -3 8 -4 8 -3 10 -5 6 -5 -7 0 -7 -6 0 -7 4 -1 5 -2 4 -4 0 -1 -1 -2 -2 -1 -1 0 -2 0 -2 -1 0 -1 1 -2 2 -2 3 0 1 -6 -5 -13 -4 -3 -7 -7 -7 -9 -2 -4 -12 -14 -13 -12 -4 4 -11 0 -8 -5 3 -4 -4 -17 -9 -17 -2 0 -2 -1 -3 -3 0 -2 -1 -3 -2 -3 -3 0 -5 -3 -5 -7 1 -3 1 -5 -1 -7 -1 -2 -3 -5 -4 -7 -2 -2 -5 -7 -8 -10 -6 -6 -8 -10 -6 -11 3 -2 -2 -12 -8 -15 -2 0 -3 -2 -3 -3 0 -1 -2 -4 -4 -7 -3 -3 -5 -5 -5 -6 0 -1 -1 -3 -3 -4 -4 -4 -10 -16 -8 -17 2 -1 -3 -9 -8 -15 -2 -3 -5 -6 -6 -8 -1 -3 -5 -9 -10 -15 -8 -12 -19 -29 -18 -30 1 0 17 17 25 28 2 3 7 9 9 12 3 3 7 8 9 11 2 4 5 6 6 6 2 0 8 6 14 15 4 6 5 8 10 10 3 1 7 4 10 7 3 4 5 6 7 6 1 0 5 3 11 10 10 11 12 13 7 6 -3 -4 -4 -6 -2 -7 1 -1 19 16 22 21 1 3 3 4 3 2 0 -1 -3 -6 -4 -7 -2 -1 -2 -2 -1 -4 0 -3 0 -3 -2 -3 -2 0 -2 -1 -1 -3 1 -1 1 -1 4 1 2 3 3 3 6 3 3 -1 5 1 3 5 0 1 1 3 2 5 1 1 2 3 2 3 0 1 4 6 10 12 5 6 11 14 13 17 3 2 6 6 7 8 2 2 3 3 4 3 2 -1 2 0 1 2 0 3 3 9 13 22 2 3 7 9 10 14 7 10 8 10 14 2 5 -8 5 -8 1 -11 -4 -2 -6 -7 -2 -7 3 0 8 2 8 4 0 1 4 -3 18 -22 3 -5 13 -18 19 -26 2 -3 4 -5 5 -5 1 0 1 1 0 3 -1 1 -10 18 -10 18 1 0 3 -3 6 -6 7 -10 23 -25 24 -24 2 0 16 -13 16 -15 0 -1 13 -17 23 -27 4 -4 15 -19 26 -32 17 -24 25 -33 26 -33 1 2 -3 10 -10 20 -4 6 -11 15 -14 21 -3 6 -10 15 -13 20 -13 18 -15 21 -10 22 2 0 4 -1 10 -10 16 -23 25 -26 9 -3 -3 6 -8 12 -9 14 -2 2 -3 4 -3 5 0 4 -2 9 -5 10 -4 3 -15 16 -19 24 -2 3 -5 8 -7 10 -4 6 1 8 6 2 1 -1 3 -4 4 -5 2 -2 4 -3 4 -1 0 0 -4 7 -8 14 -6 9 -8 14 -8 17 0 2 -1 3 -2 4 -1 1 -1 1 0 3 1 2 1 9 -1 11 0 2 -5 -3 -4 -5 1 -3 -6 -1 -8 3 -1 2 -3 5 -5 6 -2 2 -3 5 -4 7 -1 3 -3 5 -6 8 -8 7 -12 13 -9 17 3 2 4 6 2 7 -2 2 -1 5 2 7 2 1 3 2 3 3 0 1 -1 1 -3 -1 -5 -2 -6 -3 -9 0 -2 2 -2 2 -4 0 -4 -2 -11 1 -11 5 0 3 6 9 12 14 3 2 8 7 11 11 3 3 8 10 12 14 15 14 27 30 20 26 -3 -2 -2 0 2 5 2 2 5 5 7 7 1 3 5 7 7 10 6 7 6 9 2 9 -8 1 -5 8 14 32 7 9 14 18 15 21 2 3 4 6 6 7 8 5 10 10 4 9 -4 0 -6 -1 -6 -5 -1 -3 -8 -11 -9 -11 -1 0 -2 -1 -3 -1 -1 -1 -2 -2 -3 -2 -2 0 -6 -2 -11 -6 -8 -7 0 6 16 25 10 12 21 25 26 32 1 3 5 8 8 13 3 4 8 10 10 13 5 7 5 9 -1 4z"/><circle class="tete" r="4"/></g></svg>
         <span class="etincelles" aria-hidden="true"></span>
@@ -83,27 +88,25 @@
     </div>
   </div>
   <div class="hero-txt">
-    <p class="eyebrow arr">Av0X Studio · version bêta</p>
-    <p class="accroche arr">Faits maison.<span>Nés de vrais besoins.</span></p>
-    <p class="lead arr">L'atelier derrière deux projets faits maison, nés de besoins réels&nbsp;: un panneau de widgets pour le PC, et une appli pour le tir sportif. Gratuits, sans pub, sans compte, sans traceur sur ce site.</p>
+    <h1 class="arr" id="titre"><span class="eyebrow">Av0X Studio, logiciels gratuits pour Windows et Android</span> <span class="accroche">Faits maison. <span>Nés de vrais besoins.</span></span></h1>
+    <p class="lead arr">Des widgets et une boîte à outils pour ton PC, un widget pour l'écran Xeneon Edge, une appli pour le tir sportif. Sans pub, sans compte, et rien n'est envoyé au studio.</p>
     <p class="actions arr">
-      <a class="btn btn-grand" href="core.html">Av0X Core</a>
-      <a class="btn btn-grand" href="impact.html">Av0X Impact</a>
-      <a class="lien-sec" href="#nouveautes">Les nouveautés</a>
+      <a class="btn btn-grand" href="core.html#telecharger">Télécharger Av0X Core</a>
+      <a class="lien-sec" href="#projets">Voir tous les logiciels</a>
     </p>
   </div>
 </section>
 
 <section class="wrap" id="projets" aria-labelledby="t-projets">
-  <h2 id="t-projets" class="rev">Deux projets</h2>
+  <h2 id="t-projets" class="rev">Pour ton PC, ton écran tactile et ton stand de tir</h2>
 
   <article class="vit vit-core rev">
     <div class="vit-txt">
       <h3><img class="wordmark" src="images/logo-core-blanc.webp" width="640" height="363" alt="Av0X Core" loading="lazy"></h3>
       <p class="eyebrow">Windows 10 et 11 · <span class="badge">BÊTA</span></p>
-      <p>Ton PC en un coup d'œil : un panneau de widgets près de l'horloge. Deux versions, Gaming pour jouer et Pro pour travailler.</p>
+      <p>Ton PC en un coup d'œil : un panneau de widgets près de l'horloge, et une boîte à outils qui cherche ce qui cloche et répare. Deux versions, Gaming pour jouer et Pro pour travailler.</p>
       <ul class="chiffres" aria-label="En bref">
-        <li><b data-n="2">2</b> versions : Gaming et Pro</li>
+        <li><b data-n="2">2</b> versions : Gaming et Pro</li>
         <li><b data-n="60">60</b> mascottes en version Gaming</li>
         <li><b>0</b> compte à créer</li>
       </ul>
@@ -115,7 +118,7 @@
           <button type="button" data-ed="gaming" aria-pressed="true">Gaming</button>
           <button type="button" data-ed="pro" aria-pressed="false">Pro</button>
         </div>
-        <!-- Aperçus décoratifs, reconstitués d'après le code WPF (vitrine-core.css). Gaming : thème Classique, vue Miniature (réglages par défaut). Pro : thème Papier, vue Développé (réglages par défaut). -->
+        <!-- Aperçus décoratifs, reconstitués d'après le code WPF (vitrine-core.css). Gaming : thème Classique, vue Miniature (réglages par défaut). Pro : thème Papier, vue Développé (réglages par défaut). -->
         <div class="ap-w" id="pan-gaming">
           <div class="vc-bureau" aria-hidden="true">
             <div class="vg" id="vg" data-t="braise">
@@ -169,14 +172,32 @@
     </div>
   </article>
 
+  <article class="vit vit-edge rev">
+    <div class="vit-txt">
+      <h3>Le widget pour le Corsair Xeneon Edge</h3>
+      <p class="eyebrow">iCUE 5 · inclus dans Av0X Core · <span class="badge">BÊTA</span></p>
+      <p>Températures, FPS, Discord, musique, météo et tes sites favoris sur une seule barre tactile. Tu glisses d'une carte à l'autre avec le doigt.</p>
+      <ul class="chiffres" aria-label="En bref">
+        <li><b data-n="23">23</b> thèmes</li>
+        <li><b data-n="8">8</b> cartes tactiles</li>
+        <li><b data-n="14">14</b> effets animés</li>
+      </ul>
+      <p class="actions"><a class="btn btn-grand" href="edge.html">Voir le widget Xeneon Edge</a></p>
+    </div>
+    <figure class="vit-film">
+      <video id="boucle-themes" src="images/edge/themes.mp4" poster="images/edge/themes.jpg" width="1480" height="720" controls muted loop playsinline preload="none" aria-label="Vidéo muette de 14 secondes : le widget passe par sept thèmes Gaming (Manga, Néo-Tokyo, Braise, Abysses, Girly, Cosmos, Aurore boréale), chacun avec sa mascotte et les jauges du PC"></video>
+      <figcaption>Sept des 23 thèmes, données de démonstration.</figcaption>
+    </figure>
+  </article>
+
   <article class="vit vit-impact inv rev">
     <div class="vit-txt">
       <h3><img class="wordmark" src="images/logo-impact-blanc.webp" width="640" height="360" alt="Av0X Impact" loading="lazy"></h3>
       <p class="eyebrow">Android · tir à 10, 25 et 50 m · <span class="badge">BÊTA</span></p>
-      <p>Relever tes cartons de tir et suivre ta progression. Photographie ton carton ou pointe tes impacts à la main : le score se calcule tout seul.</p>
+      <p>Relever tes cartons de tir et suivre ta progression. Photographie ton carton ou pointe tes impacts à la main : le score se calcule tout seul.</p>
       <ul class="chiffres" aria-label="En bref">
         <li><b data-n="5">5</b> cibles ISSF, de 10 à 50 m</li>
-        <li><b data-n="2">2</b> façons de relever : scan ou saisie</li>
+        <li><b data-n="2">2</b> façons de relever : scan ou saisie</li>
         <li><b>0</b> compte, 0 pub, 0 accès Internet</li>
       </ul>
       <p class="actions"><a class="btn btn-grand" href="impact.html">Découvrir Av0X Impact</a></p>
@@ -190,12 +211,22 @@
         <g class="imp i3"><circle class="onde" cx="156" cy="142" r="6"/><circle class="trou" cx="156" cy="142" r="5"/></g>
       </svg>
       <div class="tels">
-        <figure class="tel-m g"><div class="ecran"><img src="images/impact/accueil.webp" width="400" height="800" alt="Accueil d'Av0X Impact : nombre de séances, moyenne, record et mini-courbe" loading="lazy"></div></figure>
-        <figure class="tel-m c"><div class="ecran"><img src="images/impact/saisie.webp" width="400" height="800" alt="Saisie d'un carton de pistolet 10 mètres : chaque impact affiche sa valeur, score 63 sur 100" loading="lazy"></div></figure>
-        <figure class="tel-m d"><div class="ecran"><img src="images/impact/nouvelleseance.webp" width="400" height="800" alt="Écran Nouvelle séance : choix de l'arme, de la cible et du mode" loading="lazy"></div></figure>
+        <figure class="tel-m g"><div class="ecran"><img src="images/impact/accueil.webp" width="400" height="800" alt="Accueil d'Av0X Impact : nombre de séances, moyenne, record et mini-courbe" loading="lazy"></div></figure>
+        <figure class="tel-m c"><div class="ecran"><img src="images/impact/saisie.webp" width="400" height="800" alt="Saisie d'un carton de pistolet 10 mètres : chaque impact affiche sa valeur, score 63 sur 100" loading="lazy"></div></figure>
+        <figure class="tel-m d"><div class="ecran"><img src="images/impact/nouvelleseance.webp" width="400" height="800" alt="Écran Nouvelle séance : choix de l'arme, de la cible et du mode" loading="lazy"></div></figure>
       </div>
     </div>
   </article>
+</section>
+
+<section class="wrap" id="guides" aria-labelledby="t-guides">
+  <h2 id="t-guides" class="rev">Un souci avec Windows ? Commence ici</h2>
+  <ul class="studio-liste">
+    <li class="carte-lien rev"><h3><a href="guide-pc-lent.html">Mon PC est lent</a></h3><p>Trouver ce qui le ralentit et faire de la place, sans rien casser.</p></li>
+    <li class="carte-lien rev"><h3><a href="guide-reparer-windows.html">Windows bugue</a></h3><p>Réparer les fichiers système avec SFC et DISM, dans le bon ordre.</p></li>
+    <li class="carte-lien rev"><h3><a href="guide-temperature-fps.html">Mon PC chauffe ?</a></h3><p>Afficher les températures et les FPS, et savoir les lire.</p></li>
+    <li class="carte-lien rev"><h3><a href="guide-widgets-windows-11.html">Je veux des widgets</a></h3><p>Ceux de Windows 11, comment en ajouter, et les alternatives.</p></li>
+  </ul>
 </section>
 
 <section class="wrap" id="studio" aria-labelledby="t-studio">
@@ -213,36 +244,59 @@
   <ol class="tl">
     <li class="rev"><time datetime="2026-12-31">31 décembre 2026</time>
       <h3><span class="tag tag-core">Core</span> 1.5.0</h3>
-      <p>Un widget iCUE pour l'écran Corsair Xeneon Edge : cartes Mascotte, Discord, Système, Heure et météo, Lecture, Toolbox, Pomodoro et Page web. Les salons vocaux Discord se rejoignent d'un appui, tes sites s'affichent dans la carte, la mascotte ouvre l'IA sur l'Edge, les FPS sont mesurés par iCUE et le volume de Spotify se règle au doigt. Cinq nouveaux thèmes : Manga, Cosmos et Aurore boréale en Gaming, Prune et Moka en Pro. <a href="edge.html">Voir la page Xeneon Edge</a></p></li>
+      <p>Un widget iCUE pour l'écran Corsair Xeneon Edge : cartes Mascotte, Discord, Système, Heure et météo, Lecture, Toolbox, Pomodoro et Page web. Les salons vocaux Discord se rejoignent d'un appui, tes sites s'affichent dans la carte, la mascotte ouvre l'IA sur l'Edge, les FPS sont mesurés par iCUE et le volume de Spotify se règle au doigt. Cinq nouveaux thèmes : Manga, Cosmos et Aurore boréale en Gaming, Prune et Moka en Pro. <a href="edge.html">Voir la page Xeneon Edge</a></p></li>
     <li class="rev"><time datetime="2026-12-18">18 décembre 2026</time>
       <h3><span class="tag tag-core">Core</span> 1.4.0</h3>
-      <p>Boîte à outils : nouvelle tuile « Écran / carte graphique » (carte désactivée, pilote qui ne se charge plus, relance de la carte en un clic). Réparation automatique plus claire. <a href="core.html">Voir Av0X Core</a></p></li>
+      <p>Boîte à outils : nouvelle tuile « Écran / carte graphique » (carte désactivée, pilote qui ne se charge plus, relance de la carte en un clic). Réparation automatique plus claire. <a href="core.html">Voir Av0X Core</a></p></li>
     <li class="rev"><time datetime="2026-12-17">17 décembre 2026</time>
       <h3><span class="tag tag-core">Core</span> 1.3.0</h3>
-      <p>Mode Expert : outils avancés (désinstallation forcée, pilotes, réparation de Windows Update). La boîte à outils peut s'installer seule. Nouveau thème Liquid Glass. <a href="core.html">Voir Av0X Core</a></p></li>
-    <li class="rev"><time datetime="2026-12-17">17 décembre 2026</time>
+      <p>Mode Expert : outils avancés (désinstallation forcée, pilotes, réparation de Windows Update). La boîte à outils peut s'installer seule. Nouveau thème Liquid Glass. <a href="core.html">Voir Av0X Core</a></p></li>
+  </ol>
+  <details class="tl-plus">
+  <summary>Les versions précédentes</summary>
+  <ol class="tl">
+    <li><time datetime="2026-12-17">17 décembre 2026</time>
       <h3><span class="tag tag-core">Core</span> 1.2.0</h3>
-      <p>La boîte à outils tout-en-un : « Mon PC a un problème », modes Débutant et Expert, constantes du PC, aide au passage à Windows 11. <a href="core.html">Voir Av0X Core</a></p></li>
-    <li class="rev"><time datetime="2026-12-16">16 décembre 2026</time>
+      <p>La boîte à outils tout-en-un : « Mon PC a un problème », modes Débutant et Expert, constantes du PC, aide au passage à Windows 11. <a href="core.html">Voir Av0X Core</a></p></li>
+    <li><time datetime="2026-12-16">16 décembre 2026</time>
       <h3><span class="tag">Impact</span> 1.0-beta13</h3>
-      <p>Un bouton « Écrire » dans l'écran À propos pour joindre le support depuis l'appli. <a href="impact.html#installer">Télécharger la bêta</a></p></li>
-    <li class="rev"><time datetime="2026-12-16">16 décembre 2026</time>
+      <p>Un bouton « Écrire » dans l'écran À propos pour joindre le support depuis l'appli. <a href="impact.html#installer">Télécharger la bêta</a></p></li>
+    <li><time datetime="2026-12-16">16 décembre 2026</time>
       <h3><span class="tag tag-core">Core</span> 1.1.1</h3>
-      <p>Un bouton « Écrire à l'équipe » dans Paramètres, page « Aide et mises à jour », pour les versions Gaming et Pro. <a href="core.html">Voir Av0X Core</a></p></li>
-    <li class="rev"><time datetime="2026-12-16">16 décembre 2026</time>
+      <p>Un bouton « Écrire à l'équipe » dans Paramètres, page « Aide et mises à jour », pour les versions Gaming et Pro. <a href="core.html">Voir Av0X Core</a></p></li>
+    <li><time datetime="2026-12-16">16 décembre 2026</time>
       <h3><span class="tag">Impact</span> 1.0-beta12</h3>
       <p>Première version de l'appli signée avec la clé de publication.</p></li>
-    <li class="rev"><time datetime="2026-12-16">16 décembre 2026</time>
+    <li><time datetime="2026-12-16">16 décembre 2026</time>
       <h3><span class="tag tag-core">Core</span> 1.1.0</h3>
-      <p>Av0X Core en version bêta : Gaming et Pro, gratuits, pour Windows 10 et 11.</p></li>
+      <p>Av0X Core en version bêta : Gaming et Pro, gratuits, pour Windows 10 et 11.</p></li>
   </ol>
+  </details>
+</section>
+
+<section class="wrap final rev" aria-labelledby="t-final">
+  <h2 id="t-final">Essaie Av0X Core, c'est gratuit</h2>
+  <p class="lead">Windows 10 et 11, version Gaming ou Pro. Aucun compte à créer, et il se désinstalle comme n'importe quel programme.</p>
+  <p class="actions"><a class="btn btn-grand" href="core.html#telecharger">Télécharger Av0X Core</a></p>
 </section>
 </main>
-<footer>
-  <p>Av0X Studio (Avox) · fait maison · version bêta · <a href="core.html">Av0X Core</a> · <a href="edge.html">Widgets Xeneon Edge</a> · <a href="impact.html">Av0X Impact</a> · <a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a> · <a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">☕ Soutenir Av0X</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="mailto:support.av0x@gmail.com">Signaler un bug / une demande</a></p>
-  <p>Windows est une marque de Microsoft. Av0X Studio n'est pas affilié à Microsoft.</p>
+<!--pied-->
+<footer class="pied">
+  <div class="pied-marque">
+    <a href="./"><img src="images/pied-studio-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Studio"><span>Le studio : toutes les applis Av0X.</span></a>
+    <a href="core.html"><img src="images/pied-core-blanc.webp" width="94" height="54" loading="lazy" alt="Av0X Core"><span>Les widgets et la boîte à outils pour Windows.</span></a>
+    <a href="impact.html"><img src="images/pied-impact-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Impact"><span>L'appli de tir pour Android, en bêta.</span></a>
+  </div>
+  <nav class="pied-cols" aria-label="Plan du site">
+    <div><b>Logiciels</b><ul><li><a href="core.html">Av0X Core</a></li><li><a href="gaming.html">Core Gaming</a></li><li><a href="pro.html">Core Pro</a></li><li><a href="edge.html">Widget Xeneon Edge</a></li><li><a href="impact.html">Av0X Impact</a></li></ul></div>
+    <div><b>Guides</b><ul><li><a href="guide-widgets-windows-11.html">Widgets sur Windows 11</a></li><li><a href="guide-pc-lent.html">PC lent : que faire ?</a></li><li><a href="guide-reparer-windows.html">Réparer Windows</a></li><li><a href="guide-temperature-fps.html">Températures et FPS</a></li></ul></div>
+    <div><b>Le studio</b><ul><li><a href="./#studio">Qui sommes-nous</a></li><li><a href="./#nouveautes">Nouveautés</a></li><li><a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">Soutenir Av0X</a></li><li><a href="mailto:support.av0x@gmail.com">Signaler un bug</a></li></ul></div>
+    <div><b>Légal</b><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#donnees">Données personnelles</a></li><li><a href="impact-confidentialite.html">Confidentialité d'Impact</a></li></ul></div>
+  </nav>
+  <p class="pied-fin">Av0X Studio (Avox) · fait maison · version bêta. Windows est une marque de Microsoft ; Corsair, iCUE et Xeneon Edge sont des marques de Corsair ; Android est une marque de Google. Av0X Studio n'est affilié à aucune de ces entreprises.</p>
   <p><button class="anim-toggle" id="animBtn" type="button" hidden>❚❚ Animations</button></p>
+  <div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
 </footer>
-<div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
+<!--/pied-->
 </body>
 </html>

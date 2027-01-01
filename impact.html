@@ -19,22 +19,25 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo Av0X Impact en blanc, avec un X éclaboussé, sur fond sombre">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "MobileApplication", "@id": "https://av0x.fr/impact.html#app", "name": "Av0X Impact", "url": "https://av0x.fr/impact.html", "description": "Appli Android de suivi du tir à 10, 25 et 50 m : scan ou saisie des cartons, historique et statistiques, hors ligne.", "applicationCategory": "SportsApplication", "operatingSystem": "Android 12", "inLanguage": "fr", "image": "https://av0x.fr/og-impact.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Av0X Studio", "url": "https://av0x.fr/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://av0x.fr/"}, {"@type": "ListItem", "position": 2, "name": "Av0X Impact", "item": "https://av0x.fr/impact.html"}]}]}
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-400.woff2" crossorigin>
 <link rel="stylesheet" href="studio.css">
 <link rel="stylesheet" href="impact.css">
-<link rel="stylesheet" href="kofi.css">
+<link rel="stylesheet" href="commun.css">
 <script src="impact.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<header class="wrap">
-  <nav class="topnav" aria-label="Navigation du site">
-    <a href="./">Av0X Studio</a><a href="core.html">Av0X Core</a><a href="impact.html" aria-current="page">Av0X Impact</a>
-  </nav>
-</header>
+<!--nav-->
+<header class="site"><nav class="topnav" aria-label="Navigation du site">
+  <a class="tn-logo" href="./"><img src="images/av0x-studio-blanc.webp" width="88" height="50" alt="Av0X Studio, accueil"></a><a href="core.html"><span>Av0X </span>Core</a><a href="edge.html"><span>Xeneon </span>Edge</a><a href="impact.html" aria-current="page"><span>Av0X </span>Impact</a><a href="guides.html">Guides</a><a class="tn-dl" href="core.html#telecharger">Télécharger</a>
+</nav></header>
+<!--/nav-->
 <main id="main">
 
 <section class="wrap hero" aria-labelledby="titre">
@@ -42,7 +45,7 @@
     <p class="eyebrow">Android · tir à 10, 25 et 50 m · <span class="badge">BÊTA</span></p>
     <h1 id="titre"><img class="wordmark" src="images/logo-impact-blanc.webp" width="640" height="360" alt="Av0X Impact"></h1>
     <p class="accroche">Chaque impact compte. <span>Garde la trace de tous les tiens.</span></p>
-    <p class="lead">Photographie ton carton ou pointe tes impacts à la main : Av0X Impact calcule le score, garde l'historique de tes séances et te montre si tu progresses. Sans compte, sans Internet.</p>
+    <p class="lead">Photographie ton carton ou pointe tes impacts à la main : Av0X Impact calcule le score, garde l'historique de tes séances et te montre si tu progresses. Sans compte, sans Internet.</p>
     <p class="actions">
       <a class="btn btn-grand" id="dl-haut" href="https://github.com/Av0XStudio/av0x/releases/download/impact-v1.0-beta13/Av0X-Impact-1.0-beta13.apk" download>Devenir bêta-testeur</a>
       <a class="lien-sec" href="#installer">En savoir plus</a>
@@ -63,7 +66,7 @@
       <g class="croix"><path d="M150 4v60M150 236v60M4 150h60M236 150h60"/><circle cx="150" cy="150" r="18"/></g>
     </svg>
     <div class="jeu" id="jeu" hidden>
-      <p class="jeu-aide" id="jeuAide">À toi : touche la cible, 10 coups.</p>
+      <p class="jeu-aide" id="jeuAide">À toi : touche la cible, 10 coups.</p>
       <p class="jeu-score" aria-live="polite"><span id="jeuDernier">–</span><span id="jeuTotal">0,0 · 0/10</span></p>
       <button type="button" class="copier" id="jeuReset" hidden>Recommencer</button>
     </div>
@@ -72,7 +75,7 @@
 
 <section class="wrap bande" aria-label="En bref">
   <ul class="chiffres">
-    <li><b>2</b> façons de relever un carton : scan ou saisie</li>
+    <li><b>2</b> façons de relever un carton : scan ou saisie</li>
     <li><b>5</b> cibles ISSF, de 10 à 50 m</li>
     <li><b>0</b> compte, 0 pub, 0 accès Internet</li>
   </ul>
@@ -84,27 +87,27 @@
   <div class="galerie rev" role="region" aria-label="Captures d'écran de l'appli" tabindex="0">
     <figure class="tel">
       <div class="ecran"><img src="images/impact/accueil.webp" width="400" height="800" alt="Accueil d'Av0X Impact : bouton Nouvelle séance, nombre de séances, moyenne, record, mini-courbe, et accès à l'historique, l'évolution et l'analyse"></div>
-      <figcaption>L'accueil : tes chiffres et ta progression.</figcaption>
+      <figcaption>L'accueil : tes chiffres et ta progression.</figcaption>
     </figure>
     <figure class="tel">
       <div class="ecran"><img src="images/impact/nouvelleseance.webp" width="400" height="800" alt="Écran Nouvelle séance : choix de l'arme, de la cible (pistolet ou carabine 10 m…), du mode (compétition, entraînement, match), tirs par carton et nombre de cartons"></div>
-      <figcaption>Nouvelle séance : arme, cible, mode, munitions.</figcaption>
+      <figcaption>Nouvelle séance : arme, cible, mode, munitions.</figcaption>
     </figure>
     <figure class="tel">
       <div class="ecran"><img src="images/impact/saisie.webp" width="400" height="800" alt="Saisie d'un carton de pistolet 10 mètres : chaque impact affiche sa valeur, score 63 sur 100, 3 tirs restants"></div>
-      <figcaption>La saisie : chaque impact est marqué, le score se met à jour.</figcaption>
+      <figcaption>La saisie : chaque impact est marqué, le score se met à jour.</figcaption>
     </figure>
     <figure class="tel">
       <div class="ecran defile defile-a"><img src="images/impact/analyse.webp" width="400" height="2444" alt="Écran Analyse : carte de chaleur des impacts, répartition des points, taux de 10 et lecture du groupe"></div>
-      <figcaption>L'analyse : carte de chaleur et répartition des points.</figcaption>
+      <figcaption>L'analyse : carte de chaleur et répartition des points.</figcaption>
     </figure>
     <figure class="tel">
       <div class="ecran defile defile-b"><img src="images/impact/detailmatch.webp" width="400" height="1222" alt="Bilan d'une séance en mode Match : score 176 sur 200, forme du jour, chrono, séries de 10 et liste des cartons"></div>
-      <figcaption>Le bilan d'une séance : score, forme du jour, séries, cartons.</figcaption>
+      <figcaption>Le bilan d'une séance : score, forme du jour, séries, cartons.</figcaption>
     </figure>
     <figure class="tel">
       <div class="ecran"><img src="images/impact/choixmain.webp" width="400" height="800" alt="Question au premier lancement : tu tires de quelle main ? Boutons Droitier et Gaucher"></div>
-      <figcaption>Droitier ou gaucher : l'analyse en tient compte.</figcaption>
+      <figcaption>Droitier ou gaucher : l'analyse en tient compte.</figcaption>
     </figure>
   </div>
 </section>
@@ -112,7 +115,7 @@
 <section class="wrap" id="fonctions" aria-labelledby="t-fonc">
   <h2 id="t-fonc">Ce que fait l'appli</h2>
   <div class="fonctions">
-    <article class="fn rev"><h3>Scan du carton</h3><p>Prends ton carton en photo (ou choisis une image de la galerie) : l'appli repère les trous et propose les impacts. Un conseil s'affiche si la photo est trop sombre ou floue. À toi de vérifier : tu peux déplacer, ajouter ou supprimer un impact.</p></article>
+    <article class="fn rev"><h3>Scan du carton</h3><p>Prends ton carton en photo (ou choisis une image de la galerie) : l'appli repère les trous et propose les impacts. Un conseil s'affiche si la photo est trop sombre ou floue. À toi de vérifier : tu peux déplacer, ajouter ou supprimer un impact.</p></article>
     <article class="fn rev"><h3>Saisie à la main</h3><p>Touche la cible pour poser chaque impact, avec une loupe pour viser juste. Le score de chaque tir et le total du carton se calculent tout seuls. Annuler en un geste.</p></article>
     <article class="fn rev"><h3>Cibles ISSF</h3><p>Pistolet et carabine à 10 m, mais aussi pistolet 25 m (précision et vitesse) et carabine 50 m. Les cibles sont dessinées d'après les cotes du règlement ISSF. Calibre réglable dans ton râtelier d'armes.</p></article>
     <article class="fn rev"><h3>Droitier ou gaucher</h3><p>Tu le choisis au premier lancement, et tu peux le changer ensuite. La lecture de ton groupe en tient compte.</p></article>
@@ -128,7 +131,7 @@
   <ol class="etapes">
     <li class="rev"><span class="num" aria-hidden="true">1</span><h3>Prépare ta séance</h3><p>Choisis ton arme, ta cible et ton mode (entraînement, compétition ou match).</p></li>
     <li class="rev"><span class="num" aria-hidden="true">2</span><h3>Relève ton carton</h3><p>Photographie-le pour un relevé automatique, ou pointe les impacts à la main.</p></li>
-    <li class="rev"><span class="num" aria-hidden="true">3</span><h3>Suis ta progression</h3><p>Enregistre la séance : score, statistiques et courbe sont mis à jour.</p></li>
+    <li class="rev"><span class="num" aria-hidden="true">3</span><h3>Suis ta progression</h3><p>Enregistre la séance : score, statistiques et courbe sont mis à jour.</p></li>
   </ol>
 </section>
 
@@ -136,10 +139,10 @@
   <h2 id="t-conf">Tes données restent chez toi</h2>
   <div class="conf rev">
     <ul class="pts">
-      <li>L'appli n'a <b>pas d'accès à Internet</b> : elle n'envoie rien, nulle part.</li>
+      <li>L'appli n'a <b>pas d'accès à Internet</b> : elle n'envoie rien, nulle part.</li>
       <li>Pas de compte, pas de publicité, pas de statistiques d'usage.</li>
       <li>Tes séances sont stockées sur ton téléphone. Seule la sauvegarde Android, si tu l'as activée dans tes réglages, peut en garder une copie.</li>
-      <li>Les photos de cartons ne servent qu'au relevé des impacts : l'appli ne les garde pas.</li>
+      <li>Les photos de cartons ne servent qu'au relevé des impacts : l'appli ne les garde pas.</li>
     </ul>
     <p><a href="impact-confidentialite.html">Lire la politique de confidentialité</a></p>
   </div>
@@ -155,37 +158,50 @@
         <p class="meta">Android 12+ · gratuite · réservée aux 18 ans et plus</p>
       </div>
     </div>
-    <p>Av0X Impact arrive bientôt sur le Play Store. En attendant, la bêta s'installe directement : le bouton télécharge l'APK (3,2 Mo, version 1.0-beta13). Ouvre-le sur ton téléphone ; Android te demandera d'autoriser l'installation depuis ton navigateur, c'est normal.</p>
+    <p>Av0X Impact arrive bientôt sur le Play Store. En attendant, la bêta s'installe directement : le bouton télécharge l'APK (3,2 Mo, version 1.0-beta13). Ouvre-le sur ton téléphone ; Android te demandera d'autoriser l'installation depuis ton navigateur, c'est normal.</p>
     <p><a class="btn btn-grand" id="dl-bas" href="https://github.com/Av0XStudio/av0x/releases/download/impact-v1.0-beta13/Av0X-Impact-1.0-beta13.apk" download>Devenir bêta-testeur</a></p>
-    <p class="meta">Empreinte SHA-256 de l'APK : <code>3d6a21e0502ba8fb5fe094cfe9ddef7d42e9c4ff74b03e90082275ddabb97ece</code></p>
-    <p class="meta">Un défaut, un trou raté par le scan ? Écris à <a href="mailto:support.av0x@gmail.com?subject=B%C3%AAta-testeur%20Av0X%20Impact">support.av0x@gmail.com</a></p>
+    <p class="meta">Empreinte SHA-256 de l'APK : <code>a4f74daf502e428dede05ace20adfbb2744d8a7f9b276e17b520ba3f014a6a49</code></p>
+    <p class="meta">Un défaut, un trou raté par le scan ? Écris à <a href="mailto:support.av0x@gmail.com?subject=B%C3%AAta-testeur%20Av0X%20Impact">support.av0x@gmail.com</a></p>
   </div>
 </section>
 
 <section class="wrap" id="faq" aria-labelledby="t-faq">
   <h2 id="t-faq">Questions fréquentes</h2>
   <div class="faq">
-    <details><summary>L'appli est-elle gratuite ?</summary><p>Oui, elle est gratuite et sans publicité.</p></details>
-    <details><summary>Pourquoi une « bêta » ?</summary><p>L'appli est en bêta. Elle fonctionne, mais elle a été essayée sur peu de téléphones. Si tu trouves un défaut, ou si le scan rate un trou, tu peux toujours corriger à la main.</p></details>
-    <details><summary>Le scan est-il fiable ?</summary><p>Il repère la plupart des trous d'un carton bien éclairé et bien cadré, mais pas tous, surtout en lumière très faible. Relis toujours le résultat avant d'enregistrer : tu peux ajouter, déplacer ou supprimer un impact.</p></details>
-    <details><summary>Puis-je l'utiliser sans Internet ?</summary><p>Oui, c'est même son mode normal : elle n'a pas d'accès à Internet.</p></details>
-    <details><summary>Comment récupérer mes données dans un tableur ?</summary><p>Dans l'appli, exporte tes séances en CSV, puis ouvre le fichier avec Excel ou LibreOffice. Pour déplacer toutes tes données vers un autre téléphone, utilise la sauvegarde.</p></details>
-    <details><summary>Sur quels Android fonctionne-t-elle ?</summary><p>Android 12 ou plus récent.</p></details>
-    <details><summary>Qui peut l'utiliser ?</summary><p>L'appli est réservée aux personnes de 18 ans et plus.</p></details>
-    <details><summary>Est-ce une appli officielle de l'ISSF ou de GEF ?</summary><p>Non. Les cibles sont dessinées d'après les cotes du règlement ISSF, mais l'appli n'est pas affiliée à l'ISSF ni à GEF.</p></details>
+    <details><summary>L'appli est-elle gratuite ?</summary><p>Oui, elle est gratuite et sans publicité.</p></details>
+    <details><summary>Pourquoi une « bêta » ?</summary><p>L'appli est en bêta. Elle fonctionne, mais elle a été essayée sur peu de téléphones. Si tu trouves un défaut, ou si le scan rate un trou, tu peux toujours corriger à la main.</p></details>
+    <details><summary>Le scan est-il fiable ?</summary><p>Il repère la plupart des trous d'un carton bien éclairé et bien cadré, mais pas tous, surtout en lumière très faible. Relis toujours le résultat avant d'enregistrer : tu peux ajouter, déplacer ou supprimer un impact.</p></details>
+    <details><summary>Puis-je l'utiliser sans Internet ?</summary><p>Oui, c'est même son mode normal : elle n'a pas d'accès à Internet.</p></details>
+    <details><summary>Comment récupérer mes données dans un tableur ?</summary><p>Dans l'appli, exporte tes séances en CSV, puis ouvre le fichier avec Excel ou LibreOffice. Pour déplacer toutes tes données vers un autre téléphone, utilise la sauvegarde.</p></details>
+    <details><summary>Sur quels Android fonctionne-t-elle ?</summary><p>Android 12 ou plus récent.</p></details>
+    <details><summary>Qui peut l'utiliser ?</summary><p>L'appli est réservée aux personnes de 18 ans et plus.</p></details>
+    <details><summary>Est-ce une appli officielle de l'ISSF ou de GEF ?</summary><p>Non. Les cibles sont dessinées d'après les cotes du règlement ISSF, mais l'appli n'est pas affiliée à l'ISSF ni à GEF.</p></details>
   </div>
 </section>
 
 <section class="wrap fin" aria-label="Pour finir">
-  <p class="eyebrow">Prêt à tirer ?</p>
+  <p class="eyebrow">Prêt à tirer ?</p>
   <p><a class="btn btn-grand" href="https://github.com/Av0XStudio/av0x/releases/download/impact-v1.0-beta13/Av0X-Impact-1.0-beta13.apk" download>Devenir bêta-testeur</a></p>
-  <p>Tu cherches plutôt le panneau de widgets pour Windows ? <a href="core.html">Voir Av0X Core</a>.</p>
+  <p>Tu cherches plutôt le panneau de widgets pour Windows ? <a href="core.html">Voir Av0X Core</a>.</p>
   <p class="legal">Appli non affiliée à l'ISSF ni à GEF.</p>
 </section>
 </main>
-<footer>
-  <p>Av0X Impact · bêta · fait maison · <a href="./">Av0X Studio</a> · <a href="core.html">Av0X Core</a> · <a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a> · <a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">☕ Soutenir Av0X</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="impact-confidentialite.html">Confidentialité</a></p>
+<!--pied-->
+<footer class="pied">
+  <div class="pied-marque">
+    <a href="./"><img src="images/pied-studio-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Studio"><span>Le studio : toutes les applis Av0X.</span></a>
+    <a href="core.html"><img src="images/pied-core-blanc.webp" width="94" height="54" loading="lazy" alt="Av0X Core"><span>Les widgets et la boîte à outils pour Windows.</span></a>
+    <a href="impact.html"><img src="images/pied-impact-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Impact"><span>L'appli de tir pour Android, en bêta.</span></a>
+  </div>
+  <nav class="pied-cols" aria-label="Plan du site">
+    <div><b>Logiciels</b><ul><li><a href="core.html">Av0X Core</a></li><li><a href="gaming.html">Core Gaming</a></li><li><a href="pro.html">Core Pro</a></li><li><a href="edge.html">Widget Xeneon Edge</a></li><li><a href="impact.html">Av0X Impact</a></li></ul></div>
+    <div><b>Guides</b><ul><li><a href="guide-widgets-windows-11.html">Widgets sur Windows 11</a></li><li><a href="guide-pc-lent.html">PC lent : que faire ?</a></li><li><a href="guide-reparer-windows.html">Réparer Windows</a></li><li><a href="guide-temperature-fps.html">Températures et FPS</a></li></ul></div>
+    <div><b>Le studio</b><ul><li><a href="./#studio">Qui sommes-nous</a></li><li><a href="./#nouveautes">Nouveautés</a></li><li><a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">Soutenir Av0X</a></li><li><a href="mailto:support.av0x@gmail.com">Signaler un bug</a></li></ul></div>
+    <div><b>Légal</b><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#donnees">Données personnelles</a></li><li><a href="impact-confidentialite.html">Confidentialité d'Impact</a></li></ul></div>
+  </nav>
+  <p class="pied-fin">Av0X Studio (Avox) · fait maison · version bêta. Windows est une marque de Microsoft ; Corsair, iCUE et Xeneon Edge sont des marques de Corsair ; Android est une marque de Google. Av0X Studio n'est affilié à aucune de ces entreprises.</p>
+  <div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
 </footer>
-<div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
+<!--/pied-->
 </body>
 </html>

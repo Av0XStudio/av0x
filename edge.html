@@ -19,29 +19,29 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Widget Av0X pour Xeneon Edge : mascotte, températures, FPS, heure et météo">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Av0X Studio","item":"https://av0x.fr/"},{"@type":"ListItem","position":2,"name":"Widgets Xeneon Edge","item":"https://av0x.fr/edge.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://av0x.fr/"},{"@type":"ListItem","position":2,"name":"Widgets Xeneon Edge","item":"https://av0x.fr/edge.html"}]}</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-400.woff2" crossorigin>
 <link rel="stylesheet" href="studio.css">
-<link rel="stylesheet" href="edge.css">
-<link rel="stylesheet" href="kofi.css">
+<link rel="stylesheet" href="contenu.css">
+<link rel="stylesheet" href="commun.css">
 <script src="edge.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-<header class="wrap">
-  <nav class="topnav" aria-label="Navigation du site">
-    <a href="./">Av0X Studio</a><a href="core.html">Av0X Core</a><a href="edge.html" aria-current="page">Xeneon Edge</a><a href="impact.html">Av0X Impact</a>
-  </nav>
-</header>
+<!--nav-->
+<header class="site"><nav class="topnav" aria-label="Navigation du site">
+  <a class="tn-logo" href="./"><img src="images/av0x-studio-blanc.webp" width="88" height="50" alt="Av0X Studio, accueil"></a><a href="core.html"><span>Av0X </span>Core</a><a href="edge.html" aria-current="page"><span>Xeneon </span>Edge</a><a href="impact.html"><span>Av0X </span>Impact</a><a href="guides.html">Guides</a><a class="tn-dl" href="core.html#telecharger">Télécharger</a>
+</nav></header>
+<!--/nav-->
 <main id="main" class="wrap" tabindex="-1">
 
 <section class="hero" aria-labelledby="titre">
   <p class="eyebrow">iCUE 5 · Corsair Xeneon Edge · <span class="badge">BÊTA</span></p>
   <h1 id="titre">Le widget Xeneon Edge d'<b>Av0X</b></h1>
-  <p class="lead">Un widget gratuit et tactile pour l'écran Corsair Xeneon Edge : heure, météo, musique, jauges du PC, sites favoris, Discord. Vingt-trois thèmes, une mascotte, et un pont facultatif pour suivre Av0X Core.</p>
+  <p class="lead">Un widget gratuit et tactile pour l'écran Corsair Xeneon Edge : heure, météo, musique, jauges du PC, sites favoris, Discord. Vingt-trois thèmes, une mascotte, et un pont facultatif pour suivre Av0X Core.</p>
   <p class="actions">
     <a class="btn" href="#installer">Installer avec Av0X Core</a>
     <a class="btn" id="dl-zip" href="#sans-av0x" download hidden>Télécharger les widgets (.zip)</a>
@@ -61,38 +61,38 @@
     <div class="card"><h3>Système</h3><p>Températures, charges et FPS du jeu.</p></div>
     <div class="card"><h3>Heure et météo</h3><p>Prévisions sur 5 jours, ville réglable.</p></div>
     <div class="card"><h3>Lecture</h3><p>Morceau en cours et volume de Spotify.</p></div>
-    <div class="card"><h3>Page web</h3><p>Tes sites favoris : wiki, carte d'un jeu, YouTube…</p></div>
+    <div class="card"><h3>Page web</h3><p>Tes sites favoris : wiki, carte d'un jeu, YouTube…</p></div>
   </div>
   <p>Et aussi la Toolbox et un Pomodoro. Chaque carte peut passer en plein écran.</p>
   <details>
-    <summary>Tu veux une seule fonction sur l'écran ? 5 widgets séparés, facultatifs</summary>
+    <summary>Tu veux une seule fonction sur l'écran ? 5 widgets séparés, facultatifs</summary>
     <p>Ils sont dans le sous-dossier <code>facultatif</code>. Inutiles si tu as déjà <code>av0x-core</code>.</p>
     <div class="grille">
       <div class="card"><h3>av0x-meteo</h3><p>Heure, date et météo, ville réglable.</p></div>
       <div class="card"><h3>av0x-media</h3><p>Morceau en cours, pochette et boutons tactiles.</p></div>
-      <div class="card"><h3>av0x-systeme</h3><p>Quatre jauges au choix parmi les capteurs d'iCUE : température ou charge du processeur, de la carte graphique… Pas besoin du pont.</p></div>
-      <div class="card"><h3>av0x-web</h3><p>Tes sites favoris en plein cadre, jusqu'à 6 onglets tactiles : carte d'un jeu, wiki, YouTube… Avec Av0X, le vrai site s'affiche dans la carte. Sans Av0X, certains sites refusent d'être intégrés.</p></div>
-      <div class="card"><h3>av0x-discord</h3><p>Les notifications Discord reçues via Av0X (un toucher les efface et ouvre Discord), et tes salons vocaux une fois Discord relié : rejoindre, changer ou quitter d'un appui, avec la liste des personnes présentes.</p></div>
+      <div class="card"><h3>av0x-systeme</h3><p>Quatre jauges au choix parmi les capteurs d'iCUE : température ou charge du processeur, de la carte graphique… Pas besoin du pont.</p></div>
+      <div class="card"><h3>av0x-web</h3><p>Tes sites favoris en plein cadre, jusqu'à 6 onglets tactiles : carte d'un jeu, wiki, YouTube… Avec Av0X, le vrai site s'affiche dans la carte. Sans Av0X, certains sites refusent d'être intégrés.</p></div>
+      <div class="card"><h3>av0x-discord</h3><p>Les notifications Discord reçues via Av0X (un toucher les efface et ouvre Discord), et tes salons vocaux une fois Discord relié : rejoindre, changer ou quitter d'un appui, avec la liste des personnes présentes.</p></div>
     </div>
     <div class="duo">
       <figure class="shot"><img src="images/edge/media.webp" width="1200" height="329" alt="Widget av0x-media : pochette, titre de démonstration, artiste d'exemple et trois boutons précédent, pause, suivant"><figcaption>av0x-media</figcaption></figure>
-      <figure class="shot"><img src="images/edge/systeme.webp" width="1200" height="329" alt="Widget av0x-systeme : quatre jauges, températures et charges du processeur et de la carte graphique, l'une en rouge au-dessus du seuil"><figcaption>av0x-systeme : le rouge signale le seuil dépassé.</figcaption></figure>
+      <figure class="shot"><img src="images/edge/systeme.webp" width="1200" height="329" alt="Widget av0x-systeme : quatre jauges, températures et charges du processeur et de la carte graphique, l'une en rouge au-dessus du seuil"><figcaption>av0x-systeme : le rouge signale le seuil dépassé.</figcaption></figure>
     </div>
   </details>
 </section>
 
 <section aria-labelledby="t-themes">
   <h2 id="t-themes">23 thèmes pour ton widget Xeneon Edge</h2>
-  <p>Les thèmes d'Av0X Core, dans tous les widgets : 14 <strong>Gaming</strong> (Abysses, Aurore boréale, Braise, Classique, Cosmos, Cyberpunk, Girly, Glitch, Liquid Glass, Manga, Néo-Tokyo, Points, Terminal, Warfare) et 9 <strong>Pro</strong> (Ardoise, Contraste élevé, Encre marine, Givre, Liquid Glass, Moka, Papier, Prune, Sauge). Un thème règle fond, cartes, accent, texte, arrondi et effet animé. Les thèmes clairs passent seuls au logo sombre.</p>
+  <p>Les thèmes d'Av0X Core, dans tous les widgets : 14 <strong>Gaming</strong> (Abysses, Aurore boréale, Braise, Classique, Cosmos, Cyberpunk, Girly, Glitch, Liquid Glass, Manga, Néo-Tokyo, Points, Terminal, Warfare) et 9 <strong>Pro</strong> (Ardoise, Contraste élevé, Encre marine, Givre, Liquid Glass, Moka, Papier, Prune, Sauge). Un thème règle fond, cartes, accent, texte, arrondi et effet animé. Les thèmes clairs passent seuls au logo sombre.</p>
   <figure class="shot"><video id="boucle-themes" src="images/edge/themes.mp4" poster="images/edge/themes.jpg" width="1480" height="720" controls muted loop playsinline preload="none" aria-label="Vidéo muette de 14 secondes : le widget passe par sept thèmes Gaming (Manga, Néo-Tokyo, Braise, Abysses, Girly, Cosmos, Aurore boréale), chacun avec sa mascotte et les jauges du PC"></video><figcaption>Sept des 14 thèmes Gaming en mouvement (données de démonstration).</figcaption></figure>
   <figure class="shot"><img src="images/edge/planche.webp" width="1600" height="1000" alt="Planche de 23 aperçus du widget, un par thème, du sombre au clair, chacun avec sa mascotte ou son emblème et l'heure en police à points"><figcaption>Les 23 thèmes côte à côte.</figcaption></figure>
-  <figure class="shot"><img src="images/edge/manga.webp" width="1600" height="439" alt="Thème Gaming Manga : vagues japonaises en noir et blanc, mascotte Oni rouge à cornes blanches, cartes noires système, heure et météo aux textes blancs"><figcaption>Nouveau, Gaming : Manga, ses vagues japonaises portées par la houle et sa mascotte Oni</figcaption></figure>
+  <figure class="shot"><img src="images/edge/manga.webp" width="1600" height="439" alt="Thème Gaming Manga : vagues japonaises en noir et blanc, mascotte Oni rouge à cornes blanches, cartes noires système, heure et météo aux textes blancs"><figcaption>Nouveau, Gaming : Manga, ses vagues japonaises portées par la houle et sa mascotte Oni</figcaption></figure>
   <div class="duo">
-    <figure class="shot"><img src="images/edge/cyberpunk.webp" width="1600" height="439" alt="Thème Gaming Cyberpunk : soleil couchant sur une ville la nuit, grille rose au sol, mascotte robot Titan, cartes système, heure et météo"><figcaption>Gaming : Cyberpunk</figcaption></figure>
-    <figure class="shot"><img src="images/edge/papier.webp" width="1600" height="439" alt="Thème Pro Papier : fond clair du bleu au crème, emblème de quatre blocs dont un bleu, cartes claires système, heure et météo"><figcaption>Pro : Papier</figcaption></figure>
+    <figure class="shot"><img src="images/edge/cyberpunk.webp" width="1600" height="439" alt="Thème Gaming Cyberpunk : soleil couchant sur une ville la nuit, grille rose au sol, mascotte robot Titan, cartes système, heure et météo"><figcaption>Gaming : Cyberpunk</figcaption></figure>
+    <figure class="shot"><img src="images/edge/papier.webp" width="1600" height="439" alt="Thème Pro Papier : fond clair du bleu au crème, emblème de quatre blocs dont un bleu, cartes claires système, heure et météo"><figcaption>Pro : Papier</figcaption></figure>
   </div>
   <h3>Les 14 effets animés</h3>
-  <p>Discrets, derrière les cartes :</p>
+  <p>Discrets, derrière les cartes :</p>
   <ul class="liste-fx"><li>aurore</li><li>balayage</li><li>braises</li><li>bulles</li><li>étoiles</li><li>glitch</li><li>liquide</li><li>néon</li><li>plancton</li><li>pluie</li><li>points</li><li>radar</li><li>vagues</li><li>verre</li></ul>
   <div class="duo">
     <figure class="shot"><img src="images/edge/fx-braises.webp" width="840" height="346" alt="Effet braises : des étincelles montent au-dessus de flammes orange, derrière les cartes, mascotte Flamèche"><figcaption>Braises</figcaption></figure>
@@ -105,50 +105,62 @@
 
 <section aria-labelledby="t-pont">
   <h2 id="t-pont">Le pont avec Av0X Core</h2>
-  <p>Facultatif et désactivé par défaut. Une fois activé, le thème, l'effet et la mascotte du widget suivent ceux de l'appli. Le widget peut aussi afficher les notifications Discord, tes salons vocaux, les jauges Système et tes sites, et régler le volume de Spotify. Réglages du pont : Av0X &gt; Paramètres &gt; Écran Corsair Edge.</p>
-  <h3>Discord : le vocal en un appui</h3>
-  <p>Tes serveurs et leurs salons vocaux s'affichent sur l'Edge, avec qui est dedans. La liaison se fait une seule fois : tu crées ta propre application sur le portail Discord (gratuit), puis tu colles son « Client ID » dans Av0X. Les étapes sont écrites dans les Paramètres.</p>
+  <p>Facultatif et désactivé par défaut. Une fois activé, le thème, l'effet et la mascotte du widget suivent ceux de l'appli. Le widget peut aussi afficher les notifications Discord, tes salons vocaux, les jauges Système et tes sites, et régler le volume de Spotify. Réglages du pont : Av0X &gt; Paramètres &gt; Écran Corsair Edge.</p>
+  <h3>Discord : le vocal en un appui</h3>
+  <p>Tes serveurs et leurs salons vocaux s'affichent sur l'Edge, avec qui est dedans. La liaison se fait une seule fois : tu crées ta propre application sur le portail Discord (gratuit), puis tu colles son « Client ID » dans Av0X. Les étapes sont écrites dans les Paramètres.</p>
   <h3>Températures et FPS</h3>
-  <p>Les FPS du jeu sont mesurés par iCUE : garde-le à jour, rien d'autre à installer. HWiNFO (gratuit, 7.63 ou plus récent) reste utile dans deux cas : la température du processeur si iCUE ne la donne pas, et les FPS en secours. À régler une seule fois dans HWiNFO, puis à laisser ouvert : coche « Shared Memory Support » (mémoire partagée), « Auto Start » (lancement avec Windows) et « Minimize Sensors on Startup » (fenêtre réduite). La version gratuite décoche « Shared Memory Support » au bout de 12 h : si les valeurs disparaissent, recoche-la.</p>
+  <p>Les FPS du jeu sont mesurés par iCUE : garde-le à jour, rien d'autre à installer. HWiNFO (gratuit, 7.63 ou plus récent) reste utile dans deux cas : la température du processeur si iCUE ne la donne pas, et les FPS en secours. À régler une seule fois dans HWiNFO, puis à laisser ouvert : coche « Shared Memory Support » (mémoire partagée), « Auto Start » (lancement avec Windows) et « Minimize Sensors on Startup » (fenêtre réduite). La version gratuite décoche « Shared Memory Support » au bout de 12 h : si les valeurs disparaissent, recoche-la.</p>
   <div class="note"><p>Le pont reste sur ton PC (adresse locale uniquement) et demande un code de liaison, que tu peux renouveler dans Av0X. Sans le pont, les widgets fonctionnent seuls.</p></div>
 </section>
 
 <section id="installer" aria-labelledby="t-install">
   <h2 id="t-install">Installer le widget sur ton Xeneon Edge</h2>
-  <p>Le widget est inclus dans <span class="js-version">Av0X Core</span> : rien d'autre à télécharger.</p>
-  <p><strong>Prérequis :</strong> iCUE 5 à jour (5.47 minimum) et un Xeneon Edge.</p>
+  <p>Le widget est inclus dans <span class="js-version">Av0X Core</span> : rien d'autre à télécharger.</p>
+  <p><strong>Prérequis :</strong> iCUE 5 à jour (5.47 minimum) et un Xeneon Edge.</p>
   <ol class="etapes">
-    <li>Dans Av0X Core : Paramètres &gt; Écran Corsair Edge, bouton « Installer sur l'écran Corsair ». Le dossier du widget s'ouvre et le pont s'active.</li>
-    <li>Dans iCUE : Widgets, puis « + » (ajouter), et choisis <code>av0x-core</code>, le seul fichier du dossier.</li>
+    <li>Dans Av0X Core : Paramètres &gt; Écran Corsair Edge, bouton « Installer sur l'écran Corsair ». Le dossier du widget s'ouvre et le pont s'active.</li>
+    <li>Dans iCUE : Widgets, puis « + » (ajouter), et choisis <code>av0x-core</code>, le seul fichier du dossier.</li>
     <li>Pose-le sur l'Edge et choisis sa taille.</li>
-    <li>Si iCUE demande d'autoriser l'adresse locale (localhost), accepte : c'est la liaison avec Av0X. Rien d'autre à régler.</li>
+    <li>Si iCUE demande d'autoriser l'adresse locale (localhost), accepte : c'est la liaison avec Av0X. Rien d'autre à régler.</li>
   </ol>
-  <p>Le widget affiche « code refusé » ? Il était sans doute déjà posé avant. Dans Av0X, Paramètres &gt; Écran Corsair Edge, copie le « Code de liaison », puis colle-le dans iCUE : réglages du widget, « Liaison avec Av0X ».</p>
-  <p>Après une mise à jour d'Av0X, iCUE garde l'ancien widget : supprime-le dans iCUE, puis refais les étapes ci-dessus.</p>
-  <p>Retour arrière : supprime le widget dans iCUE, puis décoche « Autoriser l'écran Edge à communiquer avec Av0X » dans les Paramètres d'Av0X.</p>
+  <p>Le widget affiche « code refusé » ? Il était sans doute déjà posé avant. Dans Av0X, Paramètres &gt; Écran Corsair Edge, copie le « Code de liaison », puis colle-le dans iCUE : réglages du widget, « Liaison avec Av0X ».</p>
+  <p>Après une mise à jour d'Av0X, iCUE garde l'ancien widget : supprime-le dans iCUE, puis refais les étapes ci-dessus.</p>
+  <p>Retour arrière : supprime le widget dans iCUE, puis décoche « Autoriser l'écran Edge à communiquer avec Av0X » dans les Paramètres d'Av0X.</p>
 </section>
 
 <section id="sans-av0x" aria-labelledby="t-sans">
   <h2 id="t-sans">Sans Av0X</h2>
-  <p>Les widgets sont indépendants d'Av0X Core : ils marchent seuls, avec iCUE 5 (5.47 minimum) et un Xeneon Edge. Seul le pont a besoin de l'appli.</p>
+  <p>Les widgets sont indépendants d'Av0X Core : ils marchent seuls, avec iCUE 5 (5.47 minimum) et un Xeneon Edge. Seul le pont a besoin de l'appli.</p>
   <p id="dl-attente" class="note">Le téléchargement séparé (.zip) n'est pas encore en ligne. En attendant, passe par Av0X Core.</p>
-  <p>Météo : iCUE demande d'autoriser <code>open-meteo.com</code> à la première utilisation ; accepte, puis tape ta ville dans les réglages.</p>
+  <p>Météo : iCUE demande d'autoriser <code>open-meteo.com</code> à la première utilisation ; accepte, puis tape ta ville dans les réglages.</p>
 </section>
 
 <section id="questions" aria-labelledby="t-questions">
   <h2 id="t-questions">Questions sur les widgets Xeneon Edge</h2>
-  <details><summary>Le widget Av0X est-il gratuit ?</summary><p>Oui, comme Av0X Core, qui le contient. Pas de compte à créer.</p></details>
-  <details><summary>Comment ajouter un widget sur le Xeneon Edge ?</summary><p>Dans iCUE, ouvre Widgets, clique sur « + », puis choisis un fichier <code>.icuewidget</code>. Pour celui d'Av0X, l'appli prépare le fichier : suis <a href="#installer">les étapes d'installation</a>. N'importe que des widgets dont tu connais la source.</p></details>
-  <details><summary>Faut-il garder iCUE ouvert ?</summary><p>Oui. C'est iCUE, le logiciel de Corsair, qui affiche les widgets sur l'écran. Il faut la version 5.47 ou plus récente, sous Windows.</p></details>
-  <details><summary>Peut-on afficher les FPS et les températures ?</summary><p>Oui, sur la carte Système. Les FPS viennent d'iCUE. Si iCUE ne donne pas la température du processeur, HWiNFO prend le relais avec Av0X Core.</p></details>
+  <details><summary>Le widget Av0X est-il gratuit ?</summary><p>Oui, comme Av0X Core, qui le contient. Pas de compte à créer.</p></details>
+  <details><summary>Comment ajouter un widget sur le Xeneon Edge ?</summary><p>Dans iCUE, ouvre Widgets, clique sur « + », puis choisis un fichier <code>.icuewidget</code>. Pour celui d'Av0X, l'appli prépare le fichier : suis <a href="#installer">les étapes d'installation</a>. N'importe que des widgets dont tu connais la source.</p></details>
+  <details><summary>Faut-il garder iCUE ouvert ?</summary><p>Oui. C'est iCUE, le logiciel de Corsair, qui affiche les widgets sur l'écran. Il faut la version 5.47 ou plus récente, sous Windows.</p></details>
+  <details><summary>Peut-on afficher les FPS et les températures ?</summary><p>Oui, sur la carte Système. Les FPS viennent d'iCUE. Si iCUE ne donne pas la température du processeur, HWiNFO prend le relais avec Av0X Core.</p></details>
 </section>
 
 </main>
 
-<footer>
-  <p><a href="./">Av0X Studio</a> · <a href="core.html">Av0X Core</a> · <a href="pro.html">Pro</a> · <a href="gaming.html">Gaming</a> · <a href="impact.html">Impact</a> · <a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a> · <a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">☕ Soutenir Av0X</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="mailto:support.av0x@gmail.com">Signaler un bug / une demande</a></p>
-  <p class="marques">Corsair, iCUE et Xeneon Edge sont des marques de Corsair. Av0X Studio n'est pas affilié à Corsair.</p>
+<!--pied-->
+<footer class="pied">
+  <div class="pied-marque">
+    <a href="./"><img src="images/pied-studio-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Studio"><span>Le studio : toutes les applis Av0X.</span></a>
+    <a href="core.html"><img src="images/pied-core-blanc.webp" width="94" height="54" loading="lazy" alt="Av0X Core"><span>Les widgets et la boîte à outils pour Windows.</span></a>
+    <a href="impact.html"><img src="images/pied-impact-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Impact"><span>L'appli de tir pour Android, en bêta.</span></a>
+  </div>
+  <nav class="pied-cols" aria-label="Plan du site">
+    <div><b>Logiciels</b><ul><li><a href="core.html">Av0X Core</a></li><li><a href="gaming.html">Core Gaming</a></li><li><a href="pro.html">Core Pro</a></li><li><a href="edge.html">Widget Xeneon Edge</a></li><li><a href="impact.html">Av0X Impact</a></li></ul></div>
+    <div><b>Guides</b><ul><li><a href="guide-widgets-windows-11.html">Widgets sur Windows 11</a></li><li><a href="guide-pc-lent.html">PC lent : que faire ?</a></li><li><a href="guide-reparer-windows.html">Réparer Windows</a></li><li><a href="guide-temperature-fps.html">Températures et FPS</a></li></ul></div>
+    <div><b>Le studio</b><ul><li><a href="./#studio">Qui sommes-nous</a></li><li><a href="./#nouveautes">Nouveautés</a></li><li><a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">Soutenir Av0X</a></li><li><a href="mailto:support.av0x@gmail.com">Signaler un bug</a></li></ul></div>
+    <div><b>Légal</b><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#donnees">Données personnelles</a></li><li><a href="impact-confidentialite.html">Confidentialité d'Impact</a></li></ul></div>
+  </nav>
+  <p class="pied-fin">Av0X Studio (Avox) · fait maison · version bêta. Windows est une marque de Microsoft ; Corsair, iCUE et Xeneon Edge sont des marques de Corsair ; Android est une marque de Google. Av0X Studio n'est affilié à aucune de ces entreprises.</p>
+  <div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
 </footer>
-<div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
+<!--/pied-->
 </body>
 </html>

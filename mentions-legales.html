@@ -3,119 +3,126 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,follow">
 <meta name="description" content="Mentions légales, confidentialité et crédits d'Av0X Studio : éditeur, hébergeur, données, licences.">
 <link rel="canonical" href="https://av0x.fr/mentions-legales.html">
 <meta name="theme-color" content="#0a0908">
-<title>Mentions légales — Av0X Studio</title>
+<title>Mentions légales | Av0X Studio</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-/* Mêmes polices auto-hébergées que les autres pages (fichiers dans fonts/) ; repli système si absentes */
-@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url(fonts/space-grotesk-400.woff2) format("woff2")}
-@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url(fonts/space-grotesk-700.woff2) format("woff2")}
-@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(fonts/vt323-400.woff2) format("woff2")}
-:root{color-scheme:dark;--bg:#0a0908;--panel:#15110e;--line:#2e2620;--tx:#f3eee9;--sub:#b5aba2;--ac:#e15501;
-  --fb:"Space Grotesk","Segoe UI",system-ui,sans-serif;--fm:"VT323","Consolas",monospace}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.7 var(--fb)}
-a{color:var(--ac)}
-a:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:3px}
-main{max-width:760px;margin:0 auto;padding:32px 16px 64px}
-.back{font-family:var(--fm);font-size:1.3rem;text-decoration:none}
-h1{font-size:clamp(2rem,6vw,2.8rem);line-height:1.1;margin:24px 0 8px}
-h2{font-size:1.25rem;margin:36px 0 8px;color:var(--ac);font-family:var(--fm);font-weight:400;letter-spacing:.02em;font-size:1.7rem}
-p,li{color:var(--sub)}
-b,strong{color:var(--tx)}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px 18px}
-.maj{font-size:.9rem}
-.todo{color:var(--ac);font-style:italic}
-footer{max-width:760px;margin:0 auto;padding:20px 16px 40px;border-top:1px solid var(--line);color:var(--sub);font-size:.9rem}
-</style>
+<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="contenu.css">
+<link rel="stylesheet" href="commun.css">
 </head>
 <body>
-<main>
-<a class="back" href="./">&lt; Retour à Av0X Studio</a>
-<img src="images/studio-large.jpg" alt="Av0X Studio" width="1000" height="429" style="width:100%;height:auto;border-radius:10px;margin-bottom:20px" loading="lazy">
+<a class="skip" href="#main">Aller au contenu</a>
+<!--nav-->
+<header class="site"><nav class="topnav" aria-label="Navigation du site">
+  <a class="tn-logo" href="./"><img src="images/av0x-studio-blanc.webp" width="88" height="50" alt="Av0X Studio, accueil"></a><a href="core.html"><span>Av0X </span>Core</a><a href="edge.html"><span>Xeneon </span>Edge</a><a href="impact.html"><span>Av0X </span>Impact</a><a href="guides.html">Guides</a><a class="tn-dl" href="core.html#telecharger">Télécharger</a>
+</nav></header>
+<!--/nav-->
+<main id="main" class="wrap texte" tabindex="-1">
 <h1>Mentions légales</h1>
-<p class="maj">Dernière mise à jour : 31 décembre 2026</p>
+<p class="maj">Dernière mise à jour : 1er janvier 2027</p>
 
 <h2>Éditeur du site</h2>
 <div class="box">
 <p>Ce site est édité par une personne physique, à titre non professionnel. Il est gratuit, sans publicité et sans but lucratif.</p>
-<p><b>Identité :</b> éditeur non professionnel (personne physique).<br>
-<b>Nom ou pseudonyme :</b> Av0X Studio<br>
-<b>Contact (e-mail) :</b> <a href="mailto:support.av0x@gmail.com">support.av0x@gmail.com</a><br>
-<b>Directeur de la publication :</b> l'éditeur, cité ci-dessus.</p>
+<p><b>Éditeur et directeur de la publication :</b> Av0X Studio (pseudonyme d'une personne physique).<br>
+<b>Contact :</b> <a href="mailto:support.av0x@gmail.com">support.av0x@gmail.com</a></p>
+<p>L'article 1-1, II de la <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000801164" rel="noopener">loi n° 2004-575 du 21 juin 2004</a> permet à un éditeur non professionnel de ne pas publier son identité, à condition d'indiquer le nom et l'adresse de son hébergeur et de lui avoir communiqué ses éléments d'identification.</p>
 </div>
 
 <h2>Hébergeur</h2>
 <div class="box">
-<p>Le site est hébergé par GitHub Pages, un service de <b>GitHub, Inc.</b><br>
-88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>
-<a href="https://github.com" rel="noopener">github.com</a></p>
-<p>Le fichier d'installation d'Av0X Core est distribué par le même hébergeur, via les « Releases » GitHub.</p>
+<p>Le site est hébergé par GitHub Pages, un service de <b>GitHub, Inc.</b>, 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://github.com" rel="noopener">github.com</a>).</p>
+<p>Pour les personnes situées dans l'Espace économique européen : <b>GitHub B.V.</b>, Prins Bernhardplein 200, 1097 JB Amsterdam, Pays-Bas.</p>
+<p>Les fichiers d'installation d'Av0X Core et d'Av0X Impact sont distribués par le même hébergeur, via les « Releases » GitHub. Le nom de domaine av0x.fr est enregistré chez OVHcloud.</p>
 </div>
 
 <h2>Conditions d'utilisation et responsabilité</h2>
 <div class="box">
-<p><b>Logiciel gratuit, fourni « en l'état ».</b> Av0X Core (Gaming, Pro), Av0X Impact (version bêta) et ce site sont proposés gratuitement par Av0X Studio, sans garantie d'aucune sorte : ni de fonctionnement continu, ni d'absence d'erreur, ni d'adaptation à un besoin précis. Ce sont des versions bêta.</p>
+<p><b>Logiciel gratuit, fourni « en l'état ».</b> Av0X Core (Gaming, Pro), Av0X Impact (version bêta) et ce site sont proposés gratuitement par Av0X Studio, sans garantie d'aucune sorte : ni de fonctionnement continu, ni d'absence d'erreur, ni d'adaptation à un besoin précis. Ce sont des versions bêta.</p>
 <p><b>Usage sous ta responsabilité.</b> Tu utilises les applications, la boîte à outils et les réglages à tes risques. Certaines fonctions agissent sur ton ordinateur (commandes Windows, installation de programmes, réglages réseau, pilotes). Avant toute action sensible, sauvegarde tes données et lis ce que l'application demande de confirmer.</p>
-<p><b>Limitation de responsabilité.</b> Dans la limite permise par la loi, Av0X Studio n'est pas responsable des dommages directs ou indirects liés à l'usage ou à la mauvaise utilisation des applications ou du site : perte de données, panne, mauvais réglage, interruption de service, usage détourné, ou installation d'un fichier qui n'est pas le fichier officiel. Cette limitation ne s'applique ni en cas de faute lourde ou intentionnelle, ni aux droits que la loi ne permet pas d'écarter, notamment ceux des consommateurs.</p>
-<p><b>Av0X Impact (bêta).</b> L'application est une aide d'entraînement au tir : les scores et analyses sont indicatifs et ne remplacent ni un arbitrage officiel, ni les consignes d'un moniteur ou d'un club. La pratique du tir se fait dans le respect de la réglementation et des règles de sécurité en vigueur ; l'éditeur n'est pas responsable de la manière dont l'application est utilisée sur un pas de tir.</p>
-<p><b>Services et contenus tiers.</b> Les services contactés par les applications (météo, GitHub, assistants IA, Google Agenda, etc.) et les sites vers lesquels pointent des liens ont leurs propres conditions. Les réponses d'un assistant IA peuvent être fausses : vérifie-les avant de t'en servir.</p>
+<p><b>Limitation de responsabilité.</b> Dans la limite permise par la loi, Av0X Studio n'est pas responsable des dommages directs ou indirects liés à l'usage ou à la mauvaise utilisation des applications ou du site : perte de données, panne, mauvais réglage, interruption de service, usage détourné, ou installation d'un fichier qui n'est pas le fichier officiel. Cette limitation ne s'applique ni en cas de faute lourde ou intentionnelle, ni aux droits que la loi ne permet pas d'écarter, notamment ceux des consommateurs.</p>
+<p><b>Av0X Impact (bêta).</b> L'application est une aide d'entraînement au tir : les scores et analyses sont indicatifs et ne remplacent ni un arbitrage officiel, ni les consignes d'un moniteur ou d'un club. La pratique du tir se fait dans le respect de la réglementation et des règles de sécurité en vigueur ; l'éditeur n'est pas responsable de la manière dont l'application est utilisée sur un pas de tir.</p>
+<p><b>Services et contenus tiers.</b> Les services contactés par les applications (météo, GitHub, assistants IA, Google Agenda, etc.) et les sites vers lesquels pointent des liens ont leurs propres conditions. Les réponses d'un assistant IA peuvent être fausses : vérifie-les avant de t'en servir.</p>
 <p><b>Usage libre.</b> Tu peux utiliser les applications gratuitement, pour toi, à titre personnel ou dans ton travail. La copie, la revente et la republication du code, des mascottes et des visuels sans autorisation ne sont pas permises. L'éditeur peut faire évoluer ou retirer les applications et le site à tout moment.</p>
-<p><b>Droit applicable.</b> Droit français. En cas de litige, une solution à l'amiable est recherchée d'abord par le contact indiqué ci-dessus ; un consommateur peut aussi recourir à un médiateur de la consommation.</p>
+<p><b>Dons.</b> Les dons sur Ko-fi sont libres et sans contrepartie : ils ne débloquent aucune fonction et ne donnent droit à aucun service. Ko-fi et le moyen de paiement choisi appliquent leurs propres conditions.</p>
+<p><b>Droit applicable.</b> Droit français. En cas de litige, une solution à l'amiable est recherchée d'abord par le contact indiqué ci-dessus.</p>
 </div>
 
 <h2>Propriété intellectuelle</h2>
 <p>Les mascottes en pixel art, les textes, le code du site et le programme Av0X Core sont l'œuvre de l'éditeur. Tous droits réservés. Voir aussi les conditions d'utilisation ci-dessus.</p>
-<p>Les polices Space Grotesk, VT323 et Doto (site et Av0X Core) et Barlow Condensed (Av0X Impact) sont sous licence SIL Open Font License ; leurs textes de licence accompagnent les fichiers. Windows est une marque de Microsoft ; Claude et Anthropic sont des marques d'Anthropic ; Corsair, iCUE et Xeneon Edge sont des marques de Corsair ; Discord, Spotify, HWiNFO, GitHub et les autres noms cités appartiennent à leurs propriétaires. Av0X Studio n'est affilié à aucun d'eux : ces noms ne servent qu'à décrire la compatibilité.</p>
+<p>Les polices Space Grotesk, VT323 et Doto (site et Av0X Core) et Barlow Condensed (Av0X Impact) sont sous licence SIL Open Font License ; leurs textes de licence accompagnent les fichiers. Windows est une marque de Microsoft ; Claude et Anthropic sont des marques d'Anthropic ; Corsair, iCUE et Xeneon Edge sont des marques de Corsair ; Discord, Spotify, HWiNFO, GitHub et les autres noms cités appartiennent à leurs propriétaires. Av0X Studio n'est affilié à aucun d'eux : ces noms ne servent qu'à décrire la compatibilité.</p>
 <p>Les logos, visuels et mascottes ont été réalisés avec l'aide d'outils d'intelligence artificielle, retouchés et choisis par l'éditeur.</p>
 <p>Les données météo viennent d'<a href="https://open-meteo.com" rel="noopener">Open-Meteo.com</a> (licence CC BY 4.0).</p>
 
-<h2>Données personnelles : ce site</h2>
-<p>Ce site n'utilise <b>aucun cookie, aucun traceur, aucun outil de mesure d'audience</b>. Il ne charge aucune ressource d'un service tiers : les polices et les images viennent du site lui-même. Seul le stockage local du navigateur (localStorage) retient quatre préférences d'affichage : <code>av0x-pro-theme</code> (thème de la page Pro), <code>av0x-gaming-theme</code> (thème de la page Gaming), <code>av0x-anim</code> (pause des animations) et <code>av0x-choix</code> (dernier choix Gaming ou Pro sur l'accueil). Le stockage de session retient aussi <code>av0x-intro</code> (animation d'accueil déjà vue), effacé à la fermeture de l'onglet. Ces valeurs restent dans ton navigateur, ne sont jamais envoyées et s'effacent dans ses réglages. Elles servent uniquement à personnaliser l'interface : la CNIL dispense de consentement les traceurs de personnalisation de l'interface lorsque cette personnalisation est un élément intrinsèque et attendu du service.</p>
-<p>Comme tout hébergeur web, GitHub peut enregistrer des informations techniques sur les visites (adresse IP, date et heure, pages consultées), selon sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité</a>. L'éditeur n'a pas accès à ces journaux pour identifier les visiteurs et ne s'en sert pas. Ces données peuvent être traitées hors de l'Union européenne ; GitHub indique s'appuyer sur les clauses contractuelles types de la Commission européenne.</p>
-<p>Le bouton de téléchargement envoie vers GitHub, qui reçoit alors l'adresse IP du visiteur. Les liens TikTok et Ko-fi sont de simples liens : rien n'est chargé depuis ces sites tant que tu ne cliques pas dessus.</p>
+<h2 id="donnees">Données personnelles : ce site</h2>
+<p>Ce site n'utilise <b>aucun cookie, aucun traceur publicitaire et aucun outil de mesure d'audience</b>. Il ne charge aucune ressource d'un service tiers : les polices, les images et les vidéos viennent du site lui-même. Seul le stockage local du navigateur (localStorage) retient quatre préférences d'affichage : <code>av0x-pro-theme</code> (thème de la page Pro), <code>av0x-gaming-theme</code> (thème de la page Gaming), <code>av0x-anim</code> (pause des animations) et <code>av0x-choix</code> (dernier choix Gaming ou Pro sur la page Av0X Core). Le stockage de session retient aussi <code>av0x-intro</code> (animation d'accueil déjà vue), effacé à la fermeture de l'onglet. Ces valeurs restent dans ton navigateur, ne sont jamais envoyées et s'effacent dans ses réglages. Elles servent uniquement à personnaliser l'interface : la CNIL dispense de consentement les traceurs de personnalisation de l'interface lorsque cette personnalisation est un élément intrinsèque et attendu du service.</p>
+<p>GitHub, l'hébergeur, indique que l'adresse IP de chaque visiteur d'un site GitHub Pages est enregistrée et conservée à des fins de sécurité (<a href="https://docs.github.com/fr/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">documentation de GitHub Pages</a>). L'éditeur n'a pas accès à ces journaux. Ces données peuvent être traitées hors de l'Union européenne : GitHub indique s'appuyer sur les clauses contractuelles types de la Commission européenne et sur le cadre de protection des données UE-États-Unis (Data Privacy Framework). Détails dans sa <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité</a> ; contact : privacy@github.com.</p>
+<p>Le bouton de téléchargement envoie vers GitHub, qui reçoit alors l'adresse IP du visiteur. Les liens TikTok et Ko-fi sont de simples liens : rien n'est chargé depuis ces sites tant que tu ne cliques pas dessus.</p>
 
-<h2>Données personnelles : l'application Av0X Core</h2>
+<h2>Données personnelles : l'application Av0X Core</h2>
 <p>Av0X Core ne crée pas de compte, n'envoie aucune statistique et ne contient pas de publicité. <b>L'éditeur ne reçoit aucune donnée</b> venant de l'application. Les réglages restent sur l'ordinateur de l'utilisateur.</p>
-<p>Pour fonctionner, l'application contacte tout de même certains services, directement depuis l'ordinateur de l'utilisateur. Chacun reçoit au minimum son adresse IP :</p>
+<p>Pour fonctionner, l'application contacte tout de même certains services, directement depuis l'ordinateur de l'utilisateur. Chacun reçoit au minimum son adresse IP :</p>
 <ul>
-<li><b>Météo (Open-Meteo)</b> : la ville cherchée, puis ses coordonnées. Open-Meteo indique pouvoir conserver des journaux techniques (adresse IP, coordonnées) pendant 90 jours, sans lien avec une identité. <a href="https://open-meteo.com/en/terms" rel="noopener">Conditions d'Open-Meteo</a>.</li>
-<li><b>Fonctions facultatives</b> : test de connexion (Microsoft, 1.1.1.1), affichage de l'adresse IP publique (api.ipify.org), et, si l'utilisateur les active et fournit son propre jeton, les notifications GitHub. Ces services appliquent leurs propres règles.</li>
-<li><b>Liaison avec Claude Code</b>, seulement si tu relies Av0X Core à Claude Code dans ses paramètres : Av0X Core ajoute alors aux réglages de Claude Code une ligne d'état (réglage « statusLine »), qui écrit ta consommation dans un fichier local lu par le widget, et des hooks, qui signalent à Av0X Core quand Claude travaille ou attend ton accord. Av0X Core ne lit pas ton jeton de connexion, ne se connecte pas à Anthropic et n'envoie rien sur Internet pour cette fonction. Délier Av0X Core retire ces réglages.</li>
-<li><b>Agenda (Google Agenda)</b>, si l'utilisateur colle son adresse iCal secrète : l'application lit l'agenda chez Google. Cette adresse est chiffrée sur l'ordinateur (Windows DPAPI) et n'est jamais incluse dans l'export des réglages.</li>
-<li><b>Widget Corsair Xeneon Edge</b>, désactivé par défaut : Av0X Core et le widget iCUE se parlent sur l'ordinateur seulement (adresse locale), avec un code de liaison chiffré par Windows (DPAPI). Les températures et les FPS sont lus sur l'ordinateur auprès de Windows, de HWiNFO s'il est lancé, ou d'iCUE.</li>
-<li><b>Notifications Discord sur l'Edge</b>, si l'utilisateur les active : Av0X Core lit, avec l'accord demandé par Windows, les notifications Discord affichées sur l'ordinateur. Elles vont au widget et nulle part ailleurs.</li>
-<li><b>Liaison vocale Discord</b>, seulement si l'utilisateur relie son compte avec sa propre application Discord : Av0X Core parle au logiciel Discord installé sur l'ordinateur (serveurs, salons vocaux et personnes présentes) et contacte discord.com pour obtenir l'accord. Cet accord est chiffré sur l'ordinateur (DPAPI) et se retire dans Discord, Paramètres &gt; Applications autorisées.</li>
-<li><b>Page web sur l'Edge</b> : les sites choisis par l'utilisateur s'ouvrent dans une fenêtre d'Av0X Core (moteur Microsoft Edge WebView2). Ils reçoivent son adresse IP et appliquent leurs propres règles. Leurs cookies et connexions restent sur l'ordinateur, dans un dossier d'Av0X Core séparé du navigateur. Pour placer cette fenêtre au bon endroit, Av0X Core regarde l'image affichée sur l'écran Edge et y cherche le cadre du widget : cette image reste en mémoire le temps du calcul, elle n'est ni enregistrée ni envoyée.</li>
-<li><b>ArtCraft Launcher</b>, seulement si l'utilisateur accepte de l'installer : l'application interroge GitHub (dépôt storytold/craft-launcher) pour trouver et vérifier le fichier.</li>
-<li><b>Vérification des mises à jour</b> : au plus une fois par jour, l'application demande à GitHub (api.github.com) quelle est la dernière version publiée. Elle n'envoie aucun identifiant ni donnée personnelle : seule la requête HTTPS part vers GitHub, qui voit l'adresse IP comme pour toute visite. Une fenêtre ne s'affiche que s'il y a une nouvelle version, et un indicateur apparaît près de la mascotte. Rien n'est installé automatiquement, et ce contrôle se désactive dans les Paramètres.</li>
-<li><b>Aucune télémétrie</b> : l'application n'envoie ni statistiques d'usage ni rapport de plantage.</li>
-<li><b>Alerte en arrière-plan</b> (boîte à outils) : désactivée par défaut ; si l'utilisateur l'active, la surveillance se fait en local sur l'ordinateur, sans envoi de données.</li>
-<li><b>« Demander de l'aide »</b> : le bouton copie un rapport créé en local, sans nom d'utilisateur ni de PC. Il n'est partagé que si l'utilisateur le décide.</li>
-<li><b>« Signaler un bug / Faire une demande »</b> : ce bouton ouvre le programme de messagerie de l'utilisateur avec un message vers support.av0x@gmail.com. Rien n'est envoyé tant que l'utilisateur n'envoie pas le mail lui-même.</li>
-<li><b>Liens externes</b> (Tailscale, assistants IA, sites de pilotes NVIDIA/AMD, OpenRGB…) : ils s'ouvrent dans le navigateur, uniquement au clic. Le site visité applique alors ses propres règles.</li>
-<li><b>Home Assistant, Proxmox</b> : uniquement les adresses du réseau local saisies par l'utilisateur ; les jetons sont chiffrés (DPAPI).</li>
+<li><b>Météo (Open-Meteo)</b> : la ville cherchée, puis ses coordonnées. Open-Meteo indique pouvoir conserver des journaux techniques (adresse IP, coordonnées) pendant 90 jours, sans lien avec une identité. <a href="https://open-meteo.com/en/terms" rel="noopener">Conditions d'Open-Meteo</a>.</li>
+<li><b>Fonctions facultatives</b> : test de connexion (Microsoft, 1.1.1.1), affichage de l'adresse IP publique (api.ipify.org), et, si l'utilisateur les active et fournit son propre jeton, les notifications GitHub. Ces services appliquent leurs propres règles.</li>
+<li><b>Liaison avec Claude Code</b>, seulement si tu relies Av0X Core à Claude Code dans ses paramètres : Av0X Core ajoute alors aux réglages de Claude Code une ligne d'état (réglage « statusLine »), qui écrit ta consommation dans un fichier local lu par le widget, et des hooks, qui signalent à Av0X Core quand Claude travaille ou attend ton accord. Av0X Core ne lit pas ton jeton de connexion, ne se connecte pas à Anthropic et n'envoie rien sur Internet pour cette fonction. Délier Av0X Core retire ces réglages.</li>
+<li><b>Agenda (Google Agenda)</b>, si l'utilisateur colle son adresse iCal secrète : l'application lit l'agenda chez Google. Cette adresse est chiffrée sur l'ordinateur (Windows DPAPI) et n'est jamais incluse dans l'export des réglages.</li>
+<li><b>Widget Corsair Xeneon Edge</b>, désactivé par défaut : Av0X Core et le widget iCUE se parlent sur l'ordinateur seulement (adresse locale), avec un code de liaison chiffré par Windows (DPAPI). Les températures et les FPS sont lus sur l'ordinateur auprès de Windows, de HWiNFO s'il est lancé, ou d'iCUE.</li>
+<li><b>Notifications Discord sur l'Edge</b>, si l'utilisateur les active : Av0X Core lit, avec l'accord demandé par Windows, les notifications Discord affichées sur l'ordinateur. Elles vont au widget et nulle part ailleurs.</li>
+<li><b>Liaison vocale Discord</b>, seulement si l'utilisateur relie son compte avec sa propre application Discord : Av0X Core parle au logiciel Discord installé sur l'ordinateur (serveurs, salons vocaux et personnes présentes) et contacte discord.com pour obtenir l'accord. Cet accord est chiffré sur l'ordinateur (DPAPI) et se retire dans Discord, Paramètres &gt; Applications autorisées.</li>
+<li><b>Page web sur l'Edge</b> : les sites choisis par l'utilisateur s'ouvrent dans une fenêtre d'Av0X Core (moteur Microsoft Edge WebView2). Ils reçoivent son adresse IP et appliquent leurs propres règles. Leurs cookies et connexions restent sur l'ordinateur, dans un dossier d'Av0X Core séparé du navigateur. Pour placer cette fenêtre au bon endroit, Av0X Core regarde l'image affichée sur l'écran Edge et y cherche le cadre du widget : cette image reste en mémoire le temps du calcul, elle n'est ni enregistrée ni envoyée.</li>
+<li><b>ArtCraft Launcher</b>, seulement si l'utilisateur accepte de l'installer : l'application interroge GitHub (dépôt storytold/craft-launcher) pour trouver et vérifier le fichier.</li>
+<li><b>Vérification des mises à jour</b> : au plus une fois par jour, l'application demande à GitHub (api.github.com) quelle est la dernière version publiée. Elle n'envoie aucun identifiant ni donnée personnelle : seule la requête HTTPS part vers GitHub, qui voit l'adresse IP comme pour toute visite. Une fenêtre ne s'affiche que s'il y a une nouvelle version, et un indicateur apparaît près de la mascotte. Rien n'est installé automatiquement, et ce contrôle se désactive dans les Paramètres.</li>
+<li><b>Aucune télémétrie</b> : l'application n'envoie ni statistiques d'usage ni rapport de plantage.</li>
+<li><b>Alerte en arrière-plan</b> (boîte à outils) : désactivée par défaut ; si l'utilisateur l'active, la surveillance se fait en local sur l'ordinateur, sans envoi de données.</li>
+<li><b>« Demander de l'aide »</b> : le bouton copie un rapport créé en local, sans nom d'utilisateur ni de PC. Il n'est partagé que si l'utilisateur le décide.</li>
+<li><b>« Signaler un bug / Faire une demande »</b> : ce bouton ouvre le programme de messagerie de l'utilisateur avec un message vers support.av0x@gmail.com. Rien n'est envoyé tant que l'utilisateur n'envoie pas le mail lui-même.</li>
+<li><b>Liens externes</b> (Tailscale, assistants IA, sites de pilotes NVIDIA/AMD, OpenRGB…) : ils s'ouvrent dans le navigateur, uniquement au clic. Le site visité applique alors ses propres règles.</li>
+<li><b>Home Assistant, Proxmox</b> : uniquement les adresses du réseau local saisies par l'utilisateur ; les jetons sont chiffrés (DPAPI).</li>
 </ul>
 <p>La boîte à outils lance des commandes Windows (DISM, SFC, winget, Windows Update) sur demande et après autorisation de l'utilisateur. Elle tente de créer un point de restauration avant les réparations, si Windows l'autorise.</p>
-<p>Le bouton « Copier un rapport de bug » ne transmet rien : il copie un texte sans nom, nom du PC ni adresse IP, que l'utilisateur colle lui-même où il veut.</p>
+<p>Le bouton « Copier un rapport de bug » ne transmet rien : il copie un texte sans nom, nom du PC ni adresse IP, que l'utilisateur colle lui-même où il veut.</p>
 
-<h2>Données personnelles : Av0X Impact</h2>
-<p>Av0X Impact, conçue et développée par Av0X Studio, fonctionne hors ligne : elle ne demande pas l'accès à Internet. Elle ne crée pas de compte, ne contient ni publicité ni traceur, et n'envoie aucune donnée à l'éditeur : les séances restent sur le téléphone, sauf si l'utilisateur choisit de les partager ou de les exporter. Les photos de cartons servent seulement à lire les impacts : elles ne sont pas conservées par l'application.</p>
+<h2>Données personnelles : Av0X Impact</h2>
+<p>Av0X Impact, conçue et développée par Av0X Studio, fonctionne hors ligne : elle ne demande pas l'accès à Internet. Elle ne crée pas de compte, ne contient ni publicité ni traceur, et n'envoie aucune donnée à l'éditeur : les séances restent sur le téléphone, sauf si l'utilisateur choisit de les partager ou de les exporter. Les photos de cartons servent seulement à lire les impacts : elles ne sont pas conservées par l'application.</p>
 <p>La base de l'application (séances, armes, cartons, impacts, notes) peut être copiée dans la sauvegarde Android de l'utilisateur (compte Google) si cette sauvegarde est activée sur son téléphone, ou transférée vers un nouveau téléphone. Cette sauvegarde est gérée par Google et se désactive dans les réglages d'Android. Détails dans la <a href="impact-confidentialite.html">politique de confidentialité d'Av0X Impact</a>.</p>
 
-<h2>Droits des personnes</h2>
-<p>Pour toute question sur les données, ou pour exercer ses droits d'accès, de rectification ou d'effacement (RGPD), il suffit d'écrire au contact indiqué ci-dessus. L'éditeur ne détient aucune donnée venant des applications ; les seules données qu'il reçoit sont les messages envoyés à cette adresse (messagerie Google), utilisés uniquement pour répondre et jamais transmis à des tiers. Il est aussi possible de saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
+<h2>Messages envoyés au studio et droits des personnes</h2>
+<p>Les seules données personnelles que reçoit l'éditeur sont les messages envoyés à support.av0x@gmail.com : ton adresse e-mail et ce que tu écris.</p>
+<ul>
+<li><b>Responsable :</b> Av0X Studio, joignable à cette même adresse.</li>
+<li><b>But :</b> te répondre et corriger les problèmes signalés (intérêt légitime de l'éditeur). Tu n'es jamais obligé d'écrire.</li>
+<li><b>Durée :</b> un an au plus après la fin de l'échange, puis suppression.</li>
+<li><b>Destinataires :</b> l'éditeur, et Google comme fournisseur de la messagerie Gmail, qui peut traiter des données hors de l'Union européenne selon ses <a href="https://policies.google.com/privacy/frameworks?hl=fr" rel="noopener">cadres de transfert</a>. Rien n'est vendu ni transmis à d'autres.</li>
+</ul>
+<p>Tu peux demander l'accès à tes données, leur rectification, leur effacement, la limitation de leur traitement, ou t'opposer à leur utilisation, en écrivant à la même adresse. Tu peux aussi adresser une réclamation à la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.</p>
 
 <h2>Signaler un problème</h2>
-<p>Pour signaler un contenu, un fichier suspect ou une copie modifiée d'Av0X Core, il suffit d'écrire au contact indiqué ci-dessus. Le seul fichier officiel est celui publié sur la page « Releases » du dépôt GitHub d'Av0X Core, dont l'empreinte SHA-256 est indiquée dans la section « Installer » du site.</p>
+<p>Pour signaler un contenu, un fichier suspect ou une copie modifiée d'Av0X Core, il suffit d'écrire au contact indiqué ci-dessus. Le seul fichier officiel est celui publié sur la page « Releases » du dépôt GitHub d'Av0X Core, dont l'empreinte SHA-256 est indiquée dans la section « Installer » du site.</p>
 </main>
-<footer>Av0X Studio · fait maison · version bêta · <a href="./">Av0X Studio</a> · <a href="core.html">Av0X Core</a> · <a href="impact.html">Av0X Impact</a> · <a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a> · <a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">☕ Soutenir Av0X</a> · Mentions légales</footer>
+<!--pied-->
+<footer class="pied">
+  <div class="pied-marque">
+    <a href="./"><img src="images/pied-studio-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Studio"><span>Le studio : toutes les applis Av0X.</span></a>
+    <a href="core.html"><img src="images/pied-core-blanc.webp" width="94" height="54" loading="lazy" alt="Av0X Core"><span>Les widgets et la boîte à outils pour Windows.</span></a>
+    <a href="impact.html"><img src="images/pied-impact-blanc.webp" width="96" height="54" loading="lazy" alt="Av0X Impact"><span>L'appli de tir pour Android, en bêta.</span></a>
+  </div>
+  <nav class="pied-cols" aria-label="Plan du site">
+    <div><b>Logiciels</b><ul><li><a href="core.html">Av0X Core</a></li><li><a href="gaming.html">Core Gaming</a></li><li><a href="pro.html">Core Pro</a></li><li><a href="edge.html">Widget Xeneon Edge</a></li><li><a href="impact.html">Av0X Impact</a></li></ul></div>
+    <div><b>Guides</b><ul><li><a href="guide-widgets-windows-11.html">Widgets sur Windows 11</a></li><li><a href="guide-pc-lent.html">PC lent : que faire ?</a></li><li><a href="guide-reparer-windows.html">Réparer Windows</a></li><li><a href="guide-temperature-fps.html">Températures et FPS</a></li></ul></div>
+    <div><b>Le studio</b><ul><li><a href="./#studio">Qui sommes-nous</a></li><li><a href="./#nouveautes">Nouveautés</a></li><li><a href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">Soutenir Av0X</a></li><li><a href="mailto:support.av0x@gmail.com">Signaler un bug</a></li></ul></div>
+    <div><b>Légal</b><ul><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#donnees">Données personnelles</a></li><li><a href="impact-confidentialite.html">Confidentialité d'Impact</a></li></ul></div>
+  </nav>
+  <p class="pied-fin">Av0X Studio (Avox) · fait maison · version bêta. Windows est une marque de Microsoft ; Corsair, iCUE et Xeneon Edge sont des marques de Corsair ; Android est une marque de Google. Av0X Studio n'est affilié à aucune de ces entreprises.</p>
+  <div class="liens-float"><a class="kofi-float tiktok-float" href="https://www.tiktok.com/@av0x.studio" target="_blank" rel="noopener" aria-label="Av0X Studio sur TikTok (nouvel onglet)"><img src="images/tiktok.svg" alt="" width="22" height="22"></a><a class="kofi-float" href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener" aria-label="Soutenir Av0X Studio sur Ko-fi (nouvel onglet)"><img src="images/kofi-cup.png" alt="" width="28" height="22"><span>Soutenir</span></a></div>
+</footer>
+<!--/pied-->
 </body>
 </html>

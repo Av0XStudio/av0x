@@ -1,9 +1,9 @@
 /* Av0X Studio : intro d'ouverture de l'accueil, version laser (prototype retenu, voir 09-dev/_notes-site/intro-protos-2026-12-16/prototypes/).
    Visible seulement quand intro.js pose .splash-on sur <html>. Le dessin (laser, étincelles, X qui rétrécit, logo) est piloté
    par intro.js image par image ; ici : décor, tailles et sortie. On n'anime que transform, opacity, clip-path.
-   Timeline (secondes après démarrage) : .25-1.65 le laser trace le contour · 1.25-2.05 la peinture remplit le X ·
+   Timeline (en demi-secondes : intro.js joue le dessin à vitesse double) : .25-1.65 le laser trace le contour · 1.25-2.05 la peinture remplit le X ·
    2.25-2.95 le X rétrécit sur sa place dans le logo · 2.7-3.35 « Av » et « STUDIO » se dévoilent de part et d'autre ·
-   3.0-3.3 le X orange s'efface sur le X du logo · 3.85 sortie (fondu .35 s) = 4,2 s. */
+   3.0-3.3 le X orange s'efface sur le X du logo · 3.9 sortie (fondu .35 s), soit 2,3 s en tout. */
 .splash{display:none}
 .splash-on body{overflow:hidden}
 .splash-on .splash{display:block;position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer;touch-action:manipulation;background:var(--bg,#0a0908)}
