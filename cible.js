@@ -57,6 +57,7 @@
       p.setAttribute("d", `M${x - 3} ${y - 3}l6 6m0-6l-6 6`);
       g.append(c, p); tirs.append(g);
       coups.push(score(x, y));
+      if (coups[coups.length - 1] >= 10) ECLAT(g);
       if (fini()) lache();
       affiche();
     };

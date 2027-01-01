@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Av0X Core : widgets et boîte à outils gratuits pour Windows</title>
@@ -38,6 +38,7 @@
 <script src="effets.js" defer></script>
 <script src="vitrine-core.js" defer></script>
 <script src="compteur.js" defer></script>
+<script src="boucle.js" defer></script>
 <link rel="stylesheet" href="accueil.css">
 <link rel="stylesheet" href="commun.css">
 </head>
@@ -169,6 +170,11 @@
           <p>Pour le faire à la main : <a href="guide-pc-lent.html">PC lent, que faire ?</a> ou <a href="guide-reparer-windows.html">réparer Windows avec SFC et DISM</a>.</p>
         </div>
       </div>
+      <figure class="shot">
+        <video class="boucle v-large" src="images/core/un-bouton.mp4" poster="images/core/un-bouton.jpg" width="1480" height="720" controls muted loop playsinline preload="none" aria-label="Vidéo muette : un clic sur « Mon PC a un problème », six contrôles défilent, l'appli signale un disque presque plein et trois mises à jour, demande l'accord, puis affiche Terminé"></video>
+        <video class="boucle v-tel" src="images/core/un-bouton-tel.mp4" poster="images/core/un-bouton-tel.jpg" width="720" height="1066" controls muted loop playsinline preload="none" aria-label="Vidéo muette : un clic sur « Mon PC a un problème », six contrôles défilent, l'appli signale un disque presque plein et trois mises à jour, demande l'accord, puis affiche Terminé"></video>
+        <figcaption>Du clic à la réparation. Fenêtre redessinée pour la démonstration, exemple fictif et temps accéléré : en vrai, c'est plus long.</figcaption>
+      </figure>
     </section>
 
     <section id="versions" aria-labelledby="t-versions">

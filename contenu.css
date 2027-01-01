@@ -5,6 +5,9 @@
 section{margin:36px 0}
 .shot{margin:16px 0}
 .shot img,.shot video{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+/* vidéo large sur ordinateur, verticale sur téléphone (le texte y reste lisible) */
+.shot .v-tel{display:none}
+@media (max-width:700px){.shot .v-large{display:none}.shot .v-tel{display:block;max-width:400px;margin:0 auto}}
 .shot figcaption{color:var(--sub);font-size:.9rem;margin-top:6px;text-align:center}
 .duo{display:grid;gap:16px;grid-template-columns:1fr}
 .grille{display:grid;gap:12px;grid-template-columns:1fr;margin:16px 0}

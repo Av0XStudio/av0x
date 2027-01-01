@@ -32,7 +32,7 @@ const star=document.querySelector(".star"),bubble=document.querySelector(".bubbl
 const lines=["Salut !","Je surveille ton PC.","Bilan : 92/100 !","Clique sur Télécharger !","Ça lag ? On teste.","60 copains m'attendent.","0 € et zéro pub."];
 let li=0,bt;
 function talk(){jump(star.querySelector(".sp,.bob"));bubble.textContent=lines[li++%lines.length];bubble.classList.add("show");clearTimeout(bt);bt=setTimeout(()=>bubble.classList.remove("show"),2200)}
-star.addEventListener("click",talk);
+star.addEventListener("click",talk);star.addEventListener("click",()=>ECLAT(star));
 star.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();talk()}});
 setTimeout(talk,900);
 
@@ -49,7 +49,7 @@ MASCOTS.forEach(m=>{
   const b=document.createElement("button");b.className="m";b.type="button";b.dataset.f=m.f;
   b.innerHTML=`<span class="sp"></span><b></b> <small></small>`;b.querySelector("b").textContent=m.n;b.querySelector("small").textContent=m.t;
   mount(b.querySelector(".sp"),m);
-  b.addEventListener("click",()=>{jump(b.querySelector(".sp"));info.textContent=`> ${m.n} : ${m.d}`});
+  b.addEventListener("click",()=>{jump(b.querySelector(".sp"));ECLAT(b.querySelector(".sp"));info.textContent=`> ${m.n} : ${m.d}`});
   grid.appendChild(b);
 });
 fams.forEach((f,i)=>{

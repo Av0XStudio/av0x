@@ -192,7 +192,7 @@
   m.addEventListener("focus", () => { if (x < 0) { x = 8; montre(false); } });
   m.addEventListener("click", () => {
     if (bureau.classList.contains("enjeu")) return;
-    clin([sp], 380);
+    clin([sp], 380); ECLAT(m);
     if (vit() && etat === "marche") { etat = "air"; vy = 470; vx = 0; x = Math.max(0, x); }
   });
   glisse(m, () => { etat = "tenu"; m.classList.add("tenu"); trace = []; return [x, y]; }, (dx, dy, [x0, y0]) => {
