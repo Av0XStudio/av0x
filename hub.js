@@ -1,4 +1,4 @@
-// Av0X Studio : accueil. Parallaxe du X, braises, apparitions au défilement, mini-démo Core, bouton pause.
+// Av0X Studio : accueil. Parallaxe du X, braises, apparitions au défilement, aperçus de Core, bouton pause.
 // Chargé dans <head> sans defer : pose .anim-off / .rev-on avant le premier affichage (pas de saut visuel).
 // Sans ce script la page reste complète et lisible (rien n'est caché, rien ne bouge).
 (() => {
@@ -14,21 +14,11 @@
   document.addEventListener("DOMContentLoaded", () => {
     const $ = s => document.querySelector(s);
 
-    // --- Apparition au défilement + chiffres qui montent ---
-    const compte = el => {
-      const n = +el.dataset.n, t0 = performance.now(), DUREE = 900;
-      const pas = t => {
-        const k = Math.min(1, (t - t0) / DUREE);
-        el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3)));
-        if (k < 1) requestAnimationFrame(pas);
-      };
-      el.textContent = "0"; requestAnimationFrame(pas);
-    };
+    // --- Apparition au défilement ---
     if (doc.classList.contains("rev-on")) {
       const obs = new IntersectionObserver(es => es.forEach(e => {
         if (!e.isIntersecting) return;
         e.target.classList.add("vu"); obs.unobserve(e.target);
-        if (anime) e.target.querySelectorAll("[data-n]").forEach(compte);
       }), { threshold: .15 });
       document.querySelectorAll(".rev").forEach(el => obs.observe(el));
     }
@@ -42,19 +32,12 @@
         const r = scene.getBoundingClientRect();
         scene.style.setProperty("--px", ((cx - r.left) / r.width * 2 - 1).toFixed(3));
         scene.style.setProperty("--py", ((cy - r.top) / r.height * 2 - 1).toFixed(3));
-        scene.style.setProperty("--mx", (cx - r.left) + "px");
-        scene.style.setProperty("--my", (cy - r.top) + "px");
       };
-      const bouge = e => { if (!anime) return; cx = e.clientX; cy = e.clientY; scene.classList.add("actif"); raf = raf || requestAnimationFrame(place); };
-      const repos = () => { scene.classList.remove("actif"); scene.style.setProperty("--px", 0); scene.style.setProperty("--py", 0); };
+      const bouge = e => { if (!anime) return; cx = e.clientX; cy = e.clientY; raf = raf || requestAnimationFrame(place); };
+      const repos = () => { scene.style.setProperty("--px", 0); scene.style.setProperty("--py", 0); };
       scene.addEventListener("pointermove", bouge);
       scene.addEventListener("pointerleave", repos);
       scene.addEventListener("pointercancel", repos);
-      scene.addEventListener("pointerdown", e => {
-        if (!anime) return;
-        bouge(e);
-        scene.classList.remove("pulse"); void scene.offsetWidth; scene.classList.add("pulse"); // relance l'onde
-      });
 
       // Laser : un point lumineux parcourt le contour du X (getPointAtLength), avec une traînée (dashoffset) et des étincelles.
       // Toutes les 6 à 8 s, au clic, et une première fois à la fin de l'arrivée du héros (donc après l'intro).
@@ -113,19 +96,12 @@
       }
     }
 
-    // --- Reconstitution de l'appli Core (vitrine-core.css) : CPU/RAM d'exemple qui bougent, choix Gaming / Pro ---
+    // --- Reconstitution de l'appli Core (vitrine-core.css) : CPU/RAM d'exemple qui bougent, ---
     // La classe .fx déclenche les animations de vitrine-core.css (entrée, reflet) : posée quand l'encart est visible.
     const pan = $("#pan");
     if (pan) {
       let visible = false;
-      const ed = $("#panEd"), ws = pan.querySelectorAll(".ap-w");
-      const rejoue = w => { w.classList.remove("fx"); void w.offsetWidth; if (anime) w.classList.add("fx"); };  // relance l'entrée
-      ed.hidden = false;
-      ed.addEventListener("click", e => {
-        const b = e.target.closest("button"); if (!b) return;
-        ed.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
-        ws.forEach(w => { w.hidden = w.id !== "pan-" + b.dataset.ed; if (!w.hidden) rejoue(w); });
-      });
+      const ws = pan.querySelectorAll(".ap-w");
       const vals = { cpu: [16, 4, 4, 70], ram: [36, 2, 20, 60] };   // départ, amplitude, min, max
       const montre = () => { for (const k in vals) {
         const t = Math.round(vals[k][0]) + " %";

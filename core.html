@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Av0X Core : widgets et boîte à outils gratuits pour Windows</title>
@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="vitrine-core.css">
 <script src="mascottes.js" defer></script>
 <script src="vitrine-core.js" defer></script>
+<script src="compteur.js" defer></script>
 <link rel="stylesheet" href="accueil.css">
 <link rel="stylesheet" href="commun.css">
 </head>
@@ -190,6 +191,7 @@
     <section id="telecharger" aria-labelledby="t-dl">
       <p class="eyebrow">Windows 10 et 11, version bêta</p>
       <h2 id="t-dl">Télécharger Av0X Core</h2>
+      <p class="compteur" id="compteur"><b></b> téléchargements sur GitHub, toutes versions confondues</p>
       <p>Pas d'abonnement, pas de pub, pas de version bridée. Aucune donnée n'est envoyée à l'auteur. Tu es sur ton téléphone ? Envoie-toi le lien de cette page et ouvre-le sur ton PC.</p>
       <div class="cards">
         <div class="card"><h3>Av0X Core Gaming</h3><p>Thèmes animés, mascottes, mode jeu.</p><a class="btn" href="https://github.com/Av0XStudio/av0x/releases/latest/download/Av0X-Setup.exe">Télécharger Gaming</a><p class="mini">Av0X-Setup.exe, 82 Mo. <a href="gaming.html#installer">Installer et vérifier le fichier</a></p></div>

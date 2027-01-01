@@ -35,7 +35,6 @@
 <script src="mascottes.js" defer></script>
 <script src="vitrine-core.js" defer></script>
 <script src="hub.js"></script>
-<script src="edge.js" defer></script>
 </head>
 <body>
 <div class="splash" aria-hidden="true">
@@ -71,13 +70,18 @@
 <!--/nav-->
 <main id="main">
 
-<section class="wrap hero" aria-labelledby="titre">
-  <div class="x-scene" id="xScene">
+<!-- Premier écran : la coupure clair / braise des bannières du studio, le X à cheval, et les trois produits -->
+<section class="hero" aria-labelledby="titre">
+  <div class="h-clair">
+    <div class="hero-txt">
+      <h1 class="arr" id="titre"><span class="eyebrow">Av0X Studio, logiciels gratuits pour Windows et Android</span> <span class="accroche">Faits maison. <span>Nés de vrais besoins.</span></span></h1>
+      <p class="lead arr">Des widgets et une boîte à outils pour ton PC, un widget pour l'écran Xeneon Edge, une appli pour le tir sportif. Sans pub et sans compte.</p>
+      <p class="actions arr"><a class="btn btn-grand" href="core.html#telecharger">Télécharger Av0X Core</a></p>
+    </div>
+  </div>
+  <div class="h-noir" id="xScene">
     <div class="braises" aria-hidden="true"></div>
-    <div class="x-spot" aria-hidden="true"></div>
-    <div class="x-wrap">
-      <div class="x-glow" aria-hidden="true"></div>
-      <span class="x-ring" aria-hidden="true"></span>
+    <div class="x-wrap" aria-hidden="true">
       <div class="x-fig">
         <img class="x-img" src="images/intro/x.webp" width="418" height="520" alt="">
         <!-- Contour du X (tracé potrace de l'image, même repère 418x520) : discret en permanence, le laser le parcourt de temps en temps -->
@@ -86,64 +90,25 @@
         <span class="etincelles" aria-hidden="true"></span>
       </div>
     </div>
-  </div>
-  <div class="hero-txt">
-    <h1 class="arr" id="titre"><span class="eyebrow">Av0X Studio, logiciels gratuits pour Windows et Android</span> <span class="accroche">Faits maison. <span>Nés de vrais besoins.</span></span></h1>
-    <p class="lead arr">Des widgets et une boîte à outils pour ton PC, un widget pour l'écran Xeneon Edge, une appli pour le tir sportif. Sans pub, sans compte, et rien n'est envoyé au studio.</p>
-    <p class="actions arr">
-      <a class="btn btn-grand" href="core.html#telecharger">Télécharger Av0X Core</a>
-      <a class="lien-sec" href="#projets">Voir tous les logiciels</a>
-    </p>
+    <ul class="produits">
+      <li class="pr pr-core arr"><a href="#core"><img src="images/core-panneau.webp" width="988" height="406" alt=""><span>Av0X Core</span></a></li>
+      <li class="pr pr-edge arr"><a href="#edge"><img src="images/edge/core.webp" width="1600" height="439" alt=""><span>Widget Xeneon Edge</span></a></li>
+      <li class="pr pr-impact arr"><a href="#impact"><img src="images/impact/saisie.webp" width="400" height="800" alt=""><span>Av0X Impact</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section class="wrap" id="projets" aria-labelledby="t-projets">
-  <h2 id="t-projets" class="rev">Pour ton PC, ton écran tactile et ton stand de tir</h2>
-
-  <article class="vit vit-core rev">
-    <div class="vit-txt">
-      <h3><img class="wordmark" src="images/logo-core-blanc.webp" width="640" height="363" alt="Av0X Core" loading="lazy"></h3>
-      <p class="eyebrow">Windows 10 et 11 · <span class="badge">BÊTA</span></p>
-      <p>Ton PC en un coup d'œil : un panneau de widgets près de l'horloge, et une boîte à outils qui cherche ce qui cloche et répare. Deux versions, Gaming pour jouer et Pro pour travailler.</p>
-      <ul class="chiffres" aria-label="En bref">
-        <li><b data-n="2">2</b> versions : Gaming et Pro</li>
-        <li><b data-n="60">60</b> mascottes en version Gaming</li>
-        <li><b>0</b> compte à créer</li>
-      </ul>
-      <p class="actions"><a class="btn btn-grand" href="core.html">Découvrir Av0X Core</a></p>
-    </div>
-    <div class="vit-vis">
-      <div class="pan" id="pan" role="group" aria-label="Aperçu du panneau Av0X Core, reconstitué d'après son code, valeurs d'exemple">
-        <div class="pan-ed" id="panEd" hidden>
-          <button type="button" data-ed="gaming" aria-pressed="true">Gaming</button>
-          <button type="button" data-ed="pro" aria-pressed="false">Pro</button>
-        </div>
-        <!-- Aperçus décoratifs, reconstitués d'après le code WPF (vitrine-core.css). Gaming : thème Classique, vue Miniature (réglages par défaut). Pro : thème Papier, vue Développé (réglages par défaut). -->
-        <div class="ap-w" id="pan-gaming">
-          <div class="vc-bureau" aria-hidden="true">
-            <div class="vg" id="vg" data-t="braise">
-              <span class="vg-fx" aria-hidden="true"></span>
-              <div class="vg-mh"><span class="vg-mt">Av0X Core</span><span class="vg-mx"><svg class="vg-ic pin"><use href="#i-pin"/></svg><svg class="vg-ic"><use href="#i-x"/></svg></span></div>
-              <div class="vg-mr">
-                <span class="vg-sp" id="vgMascot"></span>
-                <svg class="vg-ic"><use href="#i-nuage"/></svg><span class="vg-mi">12°</span>
-                <span class="vg-mc">Claude<span class="vg-mb"><i>5 h<b><u class="b42"></u></b></i><i>7 j<b><u class="b18"></u></b></i></span></span>
-                <span class="vg-mi"><svg class="vg-ic"><use href="#i-horloge"/></svg>3 h 05</span>
-              </div>
-              <div class="vg-mr">
-                <svg class="vg-ic big"><use href="#i-ampoule"/></svg>
-                <span class="vg-mi two">CPU <span data-live="cpu">16 %</span><br>RAM <span data-live="ram">36 %</span></span>
-                <span class="vg-mi two">↓ 3 Ko/s<br>↑ 0 Ko/s</span>
-                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-outils"/></svg>Outils</span>
-                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-jeux"/></svg>Jeux</span>
-                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-eclair"/></svg>Mode jeu</span>
-              </div>
-              <span class="vg-mp">+</span>
-            </div>
-            <div class="vc-tb"><i class="d"><s></s><s></s><s></s><s></s></i><i></i><i></i><i></i><span class="av"></span><time>14:32<b>16/12/2026</b></time></div>
-          </div>
-        </div>
-        <div class="ap-w" id="pan-pro" hidden>
+<div id="projets">
+<section class="wrap s-core" id="core" aria-labelledby="t-core">
+  <div class="tete-s rev">
+    <h2 id="t-core"><img class="wordmark" src="images/logo-core-blanc.webp" width="640" height="363" alt="Av0X Core" loading="lazy"></h2>
+    <p>Un panneau de widgets près de l'horloge, et une boîte à outils qui cherche ce qui cloche dans ton PC et répare. Pour Windows 10 et 11, en bêta. <a href="core.html">Tout voir sur Av0X Core</a></p>
+  </div>
+  <div class="duo" id="pan">
+    <article class="face face-pro rev">
+      <h3>Pro, pour travailler</h3>
+      <p>Thèmes sobres, prochaine réunion, fuseaux horaires, suivi du temps.</p>
+      <div class="ap-w" id="pan-pro">
           <div class="vc-bureau" aria-hidden="true">
             <div class="vc" data-t="papier">
               <div class="vc-h"><svg class="vc-em" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#module"/></svg><span class="vc-t">Av0X Core Pro</span><b class="vc-hh">14:32</b><span class="vc-ib"><svg><use href="#i-agrandir"/></svg></span><span class="vc-ib"><svg><use href="#i-pin"/></svg></span><span class="vc-ib x"><svg><use href="#i-x"/></svg></span></div>
@@ -167,42 +132,74 @@
             <div class="vc-tb"><i class="d"><s></s><s></s><s></s><s></s></i><i></i><i></i><i></i><span class="av"></span><time>14:32<b>16/12/2026</b></time></div>
           </div>
         </div>
-        <p class="pan-note">Reconstitution de l'appli d'après son code, valeurs d'exemple</p>
+      <p class="liens"><a href="pro.html">Découvrir la version Pro</a></p>
+    </article>
+    <article class="face face-gaming rev">
+      <h3>Gaming, pour jouer</h3>
+      <p>Thèmes animés, 60 mascottes, mode jeu et raccourcis vers tes jeux.</p>
+      <div class="ap-w" id="pan-gaming">
+          <div class="vc-bureau" aria-hidden="true">
+            <div class="vg" id="vg" data-t="braise">
+              <span class="vg-fx" aria-hidden="true"></span>
+              <div class="vg-mh"><span class="vg-mt">Av0X Core</span><span class="vg-mx"><svg class="vg-ic pin"><use href="#i-pin"/></svg><svg class="vg-ic"><use href="#i-x"/></svg></span></div>
+              <div class="vg-mr">
+                <span class="vg-sp" id="vgMascot"></span>
+                <svg class="vg-ic"><use href="#i-nuage"/></svg><span class="vg-mi">12°</span>
+                <span class="vg-mc">Claude<span class="vg-mb"><i>5 h<b><u class="b42"></u></b></i><i>7 j<b><u class="b18"></u></b></i></span></span>
+                <span class="vg-mi"><svg class="vg-ic"><use href="#i-horloge"/></svg>3 h 05</span>
+              </div>
+              <div class="vg-mr">
+                <svg class="vg-ic big"><use href="#i-ampoule"/></svg>
+                <span class="vg-mi two">CPU <span data-live="cpu">16 %</span><br>RAM <span data-live="ram">36 %</span></span>
+                <span class="vg-mi two">↓ 3 Ko/s<br>↑ 0 Ko/s</span>
+                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-outils"/></svg>Outils</span>
+                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-jeux"/></svg>Jeux</span>
+                <span class="vg-mi bt"><svg class="vg-ic"><use href="#i-eclair"/></svg>Mode jeu</span>
+              </div>
+              <span class="vg-mp">+</span>
+            </div>
+            <div class="vc-tb"><i class="d"><s></s><s></s><s></s><s></s></i><i></i><i></i><i></i><span class="av"></span><time>14:32<b>16/12/2026</b></time></div>
+          </div>
+        </div>
+      <p class="liens"><a href="gaming.html">Découvrir la version Gaming</a></p>
+    </article>
+  </div>
+  <p class="pan-note">Aperçus reconstitués d'après le code de l'appli, valeurs d'exemple.</p>
+</section>
+
+<section class="s-edge" id="edge" aria-labelledby="t-edge">
+  <div class="wrap">
+    <div class="tete-s rev">
+      <h2 id="t-edge">Ton Xeneon Edge, à ton goût</h2>
+      <p>Températures, FPS, Discord, musique, météo et tes sites favoris sur l'écran tactile de Corsair. 8 cartes, 23 thèmes, 14 effets animés. Le widget est inclus dans Av0X Core. <a href="edge.html">Voir le widget Xeneon Edge</a></p>
+    </div>
+    <!-- Choix du thème en CSS seul (:has) : sans JS, clavier compris -->
+    <fieldset class="themes rev">
+      <legend>Essaie un thème</legend>
+      <div class="ecran-edge">
+        <img class="e-points" src="images/edge/core.webp" width="1600" height="439" alt="Le widget en thème Points : mascotte, températures, FPS, heure et météo sur une seule barre" loading="lazy">
+        <img class="e-cyber" src="images/edge/cyberpunk.webp" width="1600" height="439" alt="Le même widget en thème Cyberpunk" loading="lazy">
+        <img class="e-manga" src="images/edge/manga.webp" width="1600" height="439" alt="Le même widget en thème Manga" loading="lazy">
+        <img class="e-papier" src="images/edge/papier.webp" width="1600" height="439" alt="Le même widget en thème Papier" loading="lazy">
       </div>
-    </div>
-  </article>
+      <div class="choix">
+        <label><input type="radio" name="theme" id="e-points" checked><span>Points</span></label>
+        <label><input type="radio" name="theme" id="e-cyber"><span>Cyberpunk</span></label>
+        <label><input type="radio" name="theme" id="e-manga"><span>Manga</span></label>
+        <label><input type="radio" name="theme" id="e-papier"><span>Papier</span></label>
+      </div>
+    </fieldset>
+  </div>
+</section>
 
-  <article class="vit vit-edge rev">
-    <div class="vit-txt">
-      <h3>Le widget pour le Corsair Xeneon Edge</h3>
-      <p class="eyebrow">iCUE 5 · inclus dans Av0X Core · <span class="badge">BÊTA</span></p>
-      <p>Températures, FPS, Discord, musique, météo et tes sites favoris sur une seule barre tactile. Tu glisses d'une carte à l'autre avec le doigt.</p>
-      <ul class="chiffres" aria-label="En bref">
-        <li><b data-n="23">23</b> thèmes</li>
-        <li><b data-n="8">8</b> cartes tactiles</li>
-        <li><b data-n="14">14</b> effets animés</li>
-      </ul>
-      <p class="actions"><a class="btn btn-grand" href="edge.html">Voir le widget Xeneon Edge</a></p>
-    </div>
-    <figure class="vit-film">
-      <video id="boucle-themes" src="images/edge/themes.mp4" poster="images/edge/themes.jpg" width="1480" height="720" controls muted loop playsinline preload="none" aria-label="Vidéo muette de 14 secondes : le widget passe par sept thèmes Gaming (Manga, Néo-Tokyo, Braise, Abysses, Girly, Cosmos, Aurore boréale), chacun avec sa mascotte et les jauges du PC"></video>
-      <figcaption>Sept des 23 thèmes, données de démonstration.</figcaption>
-    </figure>
-  </article>
-
-  <article class="vit vit-impact inv rev">
-    <div class="vit-txt">
-      <h3><img class="wordmark" src="images/logo-impact-blanc.webp" width="640" height="360" alt="Av0X Impact" loading="lazy"></h3>
-      <p class="eyebrow">Android · tir à 10, 25 et 50 m · <span class="badge">BÊTA</span></p>
-      <p>Relever tes cartons de tir et suivre ta progression. Photographie ton carton ou pointe tes impacts à la main : le score se calcule tout seul.</p>
-      <ul class="chiffres" aria-label="En bref">
-        <li><b data-n="5">5</b> cibles ISSF, de 10 à 50 m</li>
-        <li><b data-n="2">2</b> façons de relever : scan ou saisie</li>
-        <li><b>0</b> compte, 0 pub, 0 accès Internet</li>
-      </ul>
-      <p class="actions"><a class="btn btn-grand" href="impact.html">Découvrir Av0X Impact</a></p>
-    </div>
-    <div class="vit-vis">
+<section class="wrap s-impact" id="impact" aria-labelledby="t-impact">
+  <div class="tete-s rev">
+    <h2 id="t-impact"><img class="wordmark" src="images/logo-impact-blanc.webp" width="640" height="360" alt="Av0X Impact" loading="lazy"></h2>
+    <p>Photographie ton carton de tir ou pointe tes impacts à la main : le score se calcule tout seul, et tu suis ta progression. 5 cibles ISSF, de 10 à 50 m.</p>
+    <p>Pour Android, en bêta. L'appli n'a pas accès à Internet.</p>
+    <p class="actions"><a class="btn btn-grand" href="impact.html">Découvrir Av0X Impact</a></p>
+  </div>
+  <div class="vit-vis rev">
       <svg class="mini-cible" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
         <circle class="r" cx="150" cy="150" r="139.95"/><circle class="r" cx="150" cy="150" r="111.15"/><circle class="r" cx="150" cy="150" r="82.35"/><circle class="r" cx="150" cy="150" r="53.55"/><circle class="r" cx="150" cy="150" r="24.75"/>
         <g class="tour"><circle class="dash" cx="150" cy="150" r="148"/></g>
@@ -215,13 +212,13 @@
         <figure class="tel-m c"><div class="ecran"><img src="images/impact/saisie.webp" width="400" height="800" alt="Saisie d'un carton de pistolet 10 mètres : chaque impact affiche sa valeur, score 63 sur 100" loading="lazy"></div></figure>
         <figure class="tel-m d"><div class="ecran"><img src="images/impact/nouvelleseance.webp" width="400" height="800" alt="Écran Nouvelle séance : choix de l'arme, de la cible et du mode" loading="lazy"></div></figure>
       </div>
-    </div>
-  </article>
+  </div>
 </section>
+</div>
 
 <section class="wrap" id="guides" aria-labelledby="t-guides">
   <h2 id="t-guides" class="rev">Un souci avec Windows ? Commence ici</h2>
-  <ul class="studio-liste">
+  <ul class="rangs">
     <li class="carte-lien rev"><h3><a href="guide-pc-lent.html">Mon PC est lent</a></h3><p>Trouver ce qui le ralentit et faire de la place, sans rien casser.</p></li>
     <li class="carte-lien rev"><h3><a href="guide-reparer-windows.html">Windows bugue</a></h3><p>Réparer les fichiers système avec SFC et DISM, dans le bon ordre.</p></li>
     <li class="carte-lien rev"><h3><a href="guide-temperature-fps.html">Mon PC chauffe ?</a></h3><p>Afficher les températures et les FPS, et savoir les lire.</p></li>
@@ -229,56 +226,33 @@
   </ul>
 </section>
 
-<section class="wrap" id="studio" aria-labelledby="t-studio">
+<div class="wrap bas">
+<section id="studio" aria-labelledby="t-studio">
   <h2 id="t-studio" class="rev">Le studio</h2>
-  <ul class="studio-liste">
-    <li class="rev"><span class="idx" aria-hidden="true">01</span><h3>Fait maison</h3><p>Chaque logiciel est conçu et réalisé à l'atelier. Pour l'instant en version bêta.</p></li>
-    <li class="rev"><span class="idx" aria-hidden="true">02</span><h3>Nés de besoins réels</h3><p>Un panneau de widgets pour le PC, une appli pour le tir sportif.</p></li>
-    <li class="rev"><span class="idx" aria-hidden="true">03</span><h3>Gratuit</h3><p>Av0X Core et Av0X Impact sont gratuits.</p></li>
-    <li class="rev"><span class="idx" aria-hidden="true">04</span><h3>Sans pub, sans compte</h3><p>Pas de publicité, pas de compte à créer, et aucun traceur sur ce site.</p></li>
-  </ul>
+  <p>Av0X Studio conçoit et réalise chaque logiciel à l'atelier, en partant d'un besoin réel. Tout est gratuit, et encore en bêta.</p>
+  <p>Pas de publicité, pas de compte à créer, aucun traceur sur ce site.</p>
+  <p>Un bug, une idée ? <a href="mailto:support.av0x@gmail.com">Écris au studio</a>. Pour donner un coup de pouce, il y a <a href="https://ko-fi.com/av0xstudio" target="_blank" rel="noopener">Ko-fi</a>.</p>
 </section>
 
-<section class="wrap" id="nouveautes" aria-labelledby="t-nouv">
+<section id="nouveautes" aria-labelledby="t-nouv">
   <h2 id="t-nouv" class="rev">Nouveautés</h2>
   <ol class="tl">
-    <li class="rev"><time datetime="2026-12-31">31 décembre 2026</time>
-      <h3><span class="tag tag-core">Core</span> 1.5.0</h3>
-      <p>Un widget iCUE pour l'écran Corsair Xeneon Edge : cartes Mascotte, Discord, Système, Heure et météo, Lecture, Toolbox, Pomodoro et Page web. Les salons vocaux Discord se rejoignent d'un appui, tes sites s'affichent dans la carte, la mascotte ouvre l'IA sur l'Edge, les FPS sont mesurés par iCUE et le volume de Spotify se règle au doigt. Cinq nouveaux thèmes : Manga, Cosmos et Aurore boréale en Gaming, Prune et Moka en Pro. <a href="edge.html">Voir la page Xeneon Edge</a></p></li>
-    <li class="rev"><time datetime="2026-12-18">18 décembre 2026</time>
-      <h3><span class="tag tag-core">Core</span> 1.4.0</h3>
-      <p>Boîte à outils : nouvelle tuile « Écran / carte graphique » (carte désactivée, pilote qui ne se charge plus, relance de la carte en un clic). Réparation automatique plus claire. <a href="core.html">Voir Av0X Core</a></p></li>
-    <li class="rev"><time datetime="2026-12-17">17 décembre 2026</time>
-      <h3><span class="tag tag-core">Core</span> 1.3.0</h3>
-      <p>Mode Expert : outils avancés (désinstallation forcée, pilotes, réparation de Windows Update). La boîte à outils peut s'installer seule. Nouveau thème Liquid Glass. <a href="core.html">Voir Av0X Core</a></p></li>
+    <li><h3>Core 1.5.0</h3><time datetime="2026-12-31">31 décembre 2026</time><p>Le widget pour le Xeneon Edge, et cinq nouveaux thèmes.</p></li>
+    <li><h3>Core 1.4.0</h3><time datetime="2026-12-18">18 décembre 2026</time><p>Boîte à outils : la tuile « Écran / carte graphique ».</p></li>
+    <li><h3>Core 1.3.0</h3><time datetime="2026-12-17">17 décembre 2026</time><p>Le mode Expert et le thème Liquid Glass.</p></li>
   </ol>
   <details class="tl-plus">
-  <summary>Les versions précédentes</summary>
-  <ol class="tl">
-    <li><time datetime="2026-12-17">17 décembre 2026</time>
-      <h3><span class="tag tag-core">Core</span> 1.2.0</h3>
-      <p>La boîte à outils tout-en-un : « Mon PC a un problème », modes Débutant et Expert, constantes du PC, aide au passage à Windows 11. <a href="core.html">Voir Av0X Core</a></p></li>
-    <li><time datetime="2026-12-16">16 décembre 2026</time>
-      <h3><span class="tag">Impact</span> 1.0-beta13</h3>
-      <p>Un bouton « Écrire » dans l'écran À propos pour joindre le support depuis l'appli. <a href="impact.html#installer">Télécharger la bêta</a></p></li>
-    <li><time datetime="2026-12-16">16 décembre 2026</time>
-      <h3><span class="tag tag-core">Core</span> 1.1.1</h3>
-      <p>Un bouton « Écrire à l'équipe » dans Paramètres, page « Aide et mises à jour », pour les versions Gaming et Pro. <a href="core.html">Voir Av0X Core</a></p></li>
-    <li><time datetime="2026-12-16">16 décembre 2026</time>
-      <h3><span class="tag">Impact</span> 1.0-beta12</h3>
-      <p>Première version de l'appli signée avec la clé de publication.</p></li>
-    <li><time datetime="2026-12-16">16 décembre 2026</time>
-      <h3><span class="tag tag-core">Core</span> 1.1.0</h3>
-      <p>Av0X Core en version bêta : Gaming et Pro, gratuits, pour Windows 10 et 11.</p></li>
-  </ol>
+    <summary>Les versions précédentes</summary>
+    <ol class="tl">
+      <li><h3>Core 1.2.0</h3><time datetime="2026-12-17">17 décembre 2026</time><p>La boîte à outils tout-en-un, et l'aide au passage à Windows 11.</p></li>
+      <li><h3>Impact 1.0-beta13</h3><time datetime="2026-12-16">16 décembre 2026</time><p>Un bouton pour écrire au support depuis l'appli.</p></li>
+      <li><h3>Core 1.1.1</h3><time datetime="2026-12-16">16 décembre 2026</time><p>Un bouton « Écrire à l'équipe » dans les paramètres.</p></li>
+      <li><h3>Impact 1.0-beta12</h3><time datetime="2026-12-16">16 décembre 2026</time><p>Première version signée avec la clé de publication.</p></li>
+      <li><h3>Core 1.1.0</h3><time datetime="2026-12-16">16 décembre 2026</time><p>Av0X Core en bêta, en Gaming et en Pro.</p></li>
+    </ol>
   </details>
 </section>
-
-<section class="wrap final rev" aria-labelledby="t-final">
-  <h2 id="t-final">Essaie Av0X Core, c'est gratuit</h2>
-  <p class="lead">Windows 10 et 11, version Gaming ou Pro. Aucun compte à créer, et il se désinstalle comme n'importe quel programme.</p>
-  <p class="actions"><a class="btn btn-grand" href="core.html#telecharger">Télécharger Av0X Core</a></p>
-</section>
+</div>
 </main>
 <!--pied-->
 <footer class="pied">
